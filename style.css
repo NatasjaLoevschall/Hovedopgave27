@@ -1,0 +1,156 @@
+
+/* Fjerner browserens standardafstande */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+
+/* Grundindstillinger for hele hjemmesiden */
+body {
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: white;
+    color: #222;
+}
+
+
+/* Placering af de to felter ved siden af hinanden */
+.panels {
+    display: flex;
+    width: 100%;
+    min-height: 100vh;
+}
+
+
+/* Styling af hvert enkelt felt */
+.panel {
+    position: relative;
+
+    /* Begge felter får samme bredde */
+    flex: 1;
+
+    /* Felterne fylder hele skærmens højde */
+    min-height: 100vh;
+
+    /* Skjuler dele af billedet, der går uden for feltet */
+    overflow: hidden;
+
+    /* Afstand fra kanten til teksten */
+    padding: 28px;
+
+    /* Fjerner understregning fra links */
+    text-decoration: none;
+
+    /* Standard tekstfarve */
+    color: #222;
+
+    /* Lodret skillelinje mellem felterne */
+    border-right: 1px solid #d8d8d8;
+}
+
+
+/* Fjerner skillelinjen efter det sidste felt */
+.panel:last-child {
+    border-right: none;
+}
+
+
+/* Styling af billederne */
+.panel-image {
+    position: absolute;
+
+    /* Billedet dækker hele feltet */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+
+    /* Tilpasser billedet uden at forvrænge det */
+    object-fit: cover;
+
+    /* Billedet er skjult fra starten */
+    opacity: 0;
+
+    /* Giver en blød overgang, når billedet vises */
+    transition: opacity 0.5s ease;
+}
+
+
+/* Hover-effekt: Billedet bliver synligt */
+.panel:hover .panel-image {
+    opacity: 1;
+}
+
+
+/* Styling af den lille tekst øverst */
+.small-label {
+    position: relative;
+
+    /* Sørger for, at teksten ligger oven på billedet */
+    z-index: 1;
+
+    font-size: 12px;
+    letter-spacing: 0.04em;
+}
+
+
+/* Styling af overskriften nederst */
+.panel h1 {
+    position: absolute;
+
+    /* Sørger for, at overskriften ligger foran billedet */
+    z-index: 1;
+
+    /* Afstand fra venstre og nederste kant */
+    left: 28px;
+    bottom: 28px;
+
+    font-size: 32px;
+    font-weight: 400;
+}
+
+
+/* Overskriften bliver hvid, når man holder musen over feltet */
+.panel:hover h1 {
+    color: white;
+}
+
+
+/* Gør layoutet responsivt på mobil */
+@media (max-width: 700px) {
+
+    /* Felterne placeres under hinanden */
+    .panels {
+        flex-direction: column;
+    }
+
+    /* Hvert felt fylder halvdelen af mobilskærmen */
+    .panel {
+        min-height: 50vh;
+
+        /* Fjerner den lodrette skillelinje */
+        border-right: none;
+
+        /* Tilføjer en vandret skillelinje */
+        border-bottom: 1px solid #d8d8d8;
+    }
+
+    /* Fjerner skillelinjen efter sidste felt */
+    .panel:last-child {
+        border-bottom: none;
+    }
+}
+
+
+/* Gør billederne synlige på enheder uden mus */
+@media (hover: none) {
+
+    .panel-image {
+        opacity: 1;
+    }
+
+    .panel h1 {
+        color: white;
+    }
+}
