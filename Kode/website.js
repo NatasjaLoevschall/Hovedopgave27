@@ -18,9 +18,9 @@ if (marquee && !reduceMotion) { // Prevents errors on pages without the marquee 
         // Sets the scroll speed in pixels per second.
         const speed = 250; // Keeps a consistent speed across screen sizes.
         // Tracks the track's horizontal position.
-        let position = 0; // Starts the message at its initial position.
-        // Stores the previous animation timestamp.
-        let previousTime = 0; // Allows elapsed time to be measured between frames.
+        let position = 0; 
+
+        let previousTime = 0; 
         // Defines one frame of the marquee animation.
         function animate(time) { // Receives the browser's current animation timestamp.
             // Calculates elapsed seconds and avoids a large first-frame jump.

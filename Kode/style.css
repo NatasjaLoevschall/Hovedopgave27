@@ -59,8 +59,8 @@
     bottom: clamp(20px, 3vw, 36px); /* Scales the bottom inset with screen size. */
     left: clamp(20px, 3vw, 36px); /* Aligns the title with the logo. */
     z-index: 1; /* Keeps the title in front of the campaign image. */
-    font-size: clamp(1.5rem, 3vw, 2rem); /* Scales the title for viewport width. */
-    font-weight: 400; /* Uses the regular font weight. */
+    font-size: 22px;
+    font-weight: 200; /* Uses the regular font weight. */
 } /* Ends the panel title rule. */
 
 /* Increases title contrast when a panel image is visible. */

@@ -1,19 +1,18 @@
-/* Positions the primary navigation over the hero image. */
-.header { /* Starts the site-header rule. */
-    position: absolute; /* Layers the header over the first campaign image. */
-    inset: 0 0 auto; /* Anchors the header to the viewport's top edge. */
-    z-index: 2; /* Places navigation above the hero image. */
-    padding: 18px clamp(16px, 3vw, 42px); /* Keeps navigation away from screen edges. */
-    color: #fff; /* Makes header labels visible over the hero photograph. */
-} /* Ends the site-header rule. */
 
-/* Aligns the three navigation groups in one row. */
-.site-navigation { /* Starts the main navigation layout. */
-    display: grid; /* Creates left, centered-logo and right columns. */
-    grid-template-columns: 1fr auto 1fr; /* Keeps the logo centered regardless of side content. */
-    align-items: center; /* Vertically centers all navigation items. */
-    min-height: 32px; /* Reserves a stable minimum header height. */
-} /* Ends the main navigation layout. */
+.header { 
+    position: absolute; 
+    inset: 0 0 auto; 
+    z-index: 2; 
+    padding: 18px clamp(16px, 3vw, 42px); 
+    color: #fff; 
+} 
+
+.site-navigation { 
+    display: grid; 
+    grid-template-columns: 1fr auto 1fr; 
+    align-items: center; 
+    min-height: 32px; 
+} 
 
 /* Aligns the shop link on the left. */
 .header-left { /* Starts the left navigation group. */
@@ -154,6 +153,7 @@
     margin: 0; /* Keeps the caption compact. */
 } /* Ends the product-details rule. */
 
+
 /* Creates a spacious viewport for the moving brand message. */
 .marquee { /* Starts the brand-message section rule. */
     display: flex; /* Vertically centers the moving track. */
@@ -231,7 +231,7 @@
 
 
 .pink-section {
-    background-color: #E55E43;
+    background-color: #F8E3A7;
     width: 100%;
     min-height: 600px;
 
@@ -241,7 +241,7 @@
 }
 
 .pink-section img {
-    width: 400px;
+    width: 450px;
     height: auto;
     display: block;
 }
