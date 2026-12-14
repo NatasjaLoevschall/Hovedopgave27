@@ -16,7 +16,7 @@ if (marquee && !reduceMotion) { // Prevents errors on pages without the marquee 
         // Adds the duplicate after the original message.
         marquee.append(copy); // Creates a continuous visual track.
         // Sets the scroll speed in pixels per second.
-        const speed = 230; // Keeps a consistent speed across screen sizes.
+        const speed = 250; // Keeps a consistent speed across screen sizes.
         // Tracks the track's horizontal position.
         let position = 0; // Starts the message at its initial position.
         // Stores the previous animation timestamp.

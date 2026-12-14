@@ -137,13 +137,16 @@
     color: #232323; /* Gives the product details a dark foreground. */
     font-size: 0.8rem; /* Sets a compact caption size. */
     line-height: 1.25; /* Keeps product lines close together. */
+    font-family: "Monument Grotesk Semi-Mono";
+    src: url("fonts/ABCMonumentGroteskSemiMono.woff2") format("woff2");
 } /* Ends the product caption rule. */
 
 /* Adds a little emphasis to product names. */
 .product-info h3 { /* Targets each product title. */
     margin: 0; /* Removes the heading's default outer spacing. */
-    font-size: inherit; /* Matches the caption size. */
-    font-weight: 600; /* Distinguishes the name from details. */
+    font-size: 0.8rem; /* Sets a compact caption size. */
+    font-weight: 400;
+    font-style: normal;
 } /* Ends the product-title rule. */
 
 /* Removes default paragraph spacing from product details. */
@@ -224,6 +227,25 @@
     border-right: 1px solid currentColor; /* Draws the right arrow stroke. */
     transform: rotate(45deg); /* Turns the strokes into a chevron. */
 } /* Ends the campaign-arrow rule. */
+
+
+
+.pink-section {
+    background-color: #E55E43;
+    width: 100%;
+    min-height: 600px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.pink-section img {
+    width: 400px;
+    height: auto;
+    display: block;
+}
+
 
 /* Gives the footer a consistent type style and top inset. */
 .footer { /* Starts the footer rule. */
