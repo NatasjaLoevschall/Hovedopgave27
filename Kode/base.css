@@ -1,0 +1,50 @@
+/* Applies the shared reset to every element. */
+* { /* Starts the shared reset rule. */
+    box-sizing: border-box; /* Includes padding and borders in element sizes. */
+    margin: 0; /* Removes browser-default outer spacing. */
+    padding: 0; /* Removes browser-default inner spacing. */
+} /* Ends the shared reset rule. */
+
+/* Sets the shared site font and base colors. */
+body { /* Starts the shared body rule. */
+    background: #fff; /* Gives every page a white background. */
+    color: #222; /* Sets readable dark text by default. */
+    font-family: "Monument Grotesk", Arial, sans-serif; /* Uses the brand font when available and system fallbacks otherwise. */
+    line-height: 1.4; /* Keeps body text comfortably readable. */
+} /* Ends the shared body rule. */
+
+/* Prevents media from overflowing narrow screens. */
+img, video { /* Targets images and videos on every page. */
+    max-width: 100%; /* Constrains media to its parent width. */
+} /* Ends the shared media rule. */
+
+/* Keeps controls consistent with the site's typography. */
+button, input { /* Targets interactive form controls. */
+    font: inherit; /* Inherits font settings from the surrounding content. */
+} /* Ends the shared control rule. */
+
+/* Makes the keyboard focus indicator visible. */
+:focus-visible { /* Targets elements focused using a keyboard. */
+    outline: 2px solid currentColor; /* Draws a high-contrast focus outline. */
+    outline-offset: 3px; /* Separates the outline from the element edge. */
+} /* Ends the keyboard focus rule. */
+
+/* Provides a reusable visually-hidden heading utility. */
+.visually-hidden { /* Hides text visually without hiding it from assistive technology. */
+    position: absolute; /* Removes the text from normal document flow. */
+    width: 1px; /* Shrinks the text box horizontally. */
+    height: 1px; /* Shrinks the text box vertically. */
+    padding: 0; /* Removes inner spacing from the text box. */
+    margin: -1px; /* Moves the text box out of the visible layout. */
+    overflow: hidden; /* Clips the visually hidden text. */
+    clip: rect(0, 0, 0, 0); /* Supports older screen-reader hiding techniques. */
+    white-space: nowrap; /* Prevents the hidden text from wrapping. */
+    border: 0; /* Removes any visible border from the text box. */
+} /* Ends the visually-hidden utility. */
+
+/* Respects users who prefer reduced motion. */
+@media (prefers-reduced-motion: reduce) { /* Applies motion preferences across the site. */
+    html { /* Targets the document scrolling behavior. */
+        scroll-behavior: auto; /* Disables smooth scrolling for reduced-motion users. */
+    } /* Ends the reduced-motion html rule. */
+} /* Ends the reduced-motion media query. */

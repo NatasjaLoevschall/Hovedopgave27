@@ -1,299 +1,243 @@
-
 <!DOCTYPE html>
 <html lang="da">
 
 <head>
-
-    <!-- Fortæller browseren, at vi bruger danske tegn -->
     <meta charset="UTF-8">
-
-    <!-- Gør hjemmesiden responsiv på forskellige skærme -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <!-- Navnet på hjemmesiden i browserens fane -->
     <title>AY Studios – Website</title>
 
-    <!-- Forbinder HTML med vores CSS-fil -->
+    <link rel="stylesheet" href="base.css">
     <link rel="stylesheet" href="website.css">
-
+    <script src="website.js" defer></script>
 </head>
-
 
 <body>
 
-    <!-- HERO SECTION -->
+    <!-- HEADER MED NAVIGATION OG LOGO -->
+    <header class="header">
+        <nav class="site-navigation" aria-label="Hovednavigation">
+
+            <div class="header-left">
+                <a class="shop-link" href="#products">
+                    SHOP
+                    <span class="arrow" aria-hidden="true"></span>
+                </a>
+            </div>
+
+            <a class="header-logo" href="index.html" aria-label="AY Studios – forsiden">
+                <img src="billeder/aylogo.png" alt="">
+            </a>
+
+            <div class="header-right" role="group" aria-label="Flere menupunkter">
+                <span lang="en">EN</span>
+                <span>SØG</span>
+                <span>KURV (0)</span>
+            </div>
+
+        </nav>
+    </header>
+
     <main>
 
-        <section class="hero">
+        <!-- HERO-SEKTION -->
+        <section class="hero" aria-labelledby="hero-title">
+            <h1 class="visually-hidden" id="hero-title">AY Studios – Follow the sun</h1>
+            <img src="billeder/adamliggerogkigger.png"
+                 alt="Model med solbriller i AY Studios-kampagnen">
+        </section>
 
-            <!-- Ét stort kampagnebillede -->
-            <img src="billeder/adamliggerogkigger.png" alt="AY Studios kampagne">
+        <!-- PRODUKTSEKTION -->
+        <section class="product-section" id="products" aria-labelledby="products-title">
+            <h2 class="visually-hidden" id="products-title">Solbriller og tasker</h2>
 
+            <ul class="product-list">
+                <li class="product">
+                    <article class="product-card">
+                        <span class="product-label">NEW</span>
+                        <figure class="product-image">
+                            <img src="billeder/Axis.png" alt="Axis 20L-rygsæk i chalk">
+                            <figcaption class="product-info">
+                                <h3>Axis 20L / C25 300</h3>
+                                <p>51-21-145 / Chalk</p>
+                                <p>600,00 kr</p>
+                            </figcaption>
+                        </figure>
+                    </article>
+                </li>
+
+                <li class="product">
+                    <article class="product-card">
+                        <span class="product-label">NEW</span>
+                        <figure class="product-image">
+                            <img src="billeder/roam25.png" alt="Roam 25L-rygsæk i sort">
+                            <figcaption class="product-info">
+                                <h3>Axis 25L / T26070</h3>
+                                <p>53-35-9 / Black</p>
+                                <p>800,00 kr</p>
+                            </figcaption>
+                        </figure>
+                    </article>
+                </li>
+
+                <li class="product">
+                    <article class="product-card">
+                        <span class="product-label">NEW</span>
+                        <figure class="product-image">
+                            <img src="billeder/roam.png" alt="Roam-solbriller i army green">
+                            <figcaption class="product-info">
+                                <h3>Roam 25L / C26 200</h3>
+                                <p>51-19-142 / Army Green</p>
+                                <p>800,00 kr</p>
+                            </figcaption>
+                        </figure>
+                    </article>
+                </li>
+            </ul>
+        </section>
+
+        <!-- TEKSTBÅND -->
+        <section class="marquee" aria-label="AY Studios brandbudskab">
+            <div class="marquee-track" id="marquee">
+                <p class="marquee-text">
+                    ANSVARLIGE PRODUKTER TIL DE FREMTIDIGE REJSER — FOLLOW THE SUN
+                </p>
+            </div>
+        </section>
+
+        <!-- KAMPAGNESEKTION -->
+        <section class="campaign-section" aria-labelledby="campaign-title">
+            <h2 class="visually-hidden" id="campaign-title">Udforsk AY Studios-kampagnen</h2>
+
+            <figure class="campaign-image">
+                <img src="billeder/dina.png" alt="Model i AY Studios-kampagnen">
+            </figure>
+
+            <figure class="campaign-image">
+                <img src="billeder/drink.png" alt="Drinks på en solrig rejsedestination">
+            </figure>
+
+            <a href="SS27.html" class="explore-button">
+                EXPLORE SS27-CAMPAIGN
+                <span class="right-arrow" aria-hidden="true"></span>
+            </a>
+        </section>
+
+        <!-- PRODUKTSEKTION MED REJSETASKER -->
+        <section class="product-section" aria-labelledby="travel-products-title">
+            <h2 class="visually-hidden" id="travel-products-title">Rejsetasker</h2>
+
+            <ul class="product-list">
+                <li class="product">
+                    <article class="product-card">
+                        <span class="product-label">NEW</span>
+                        <figure class="product-image">
+                            <img src="billeder/trolley.png" alt="Trolley i sort">
+                            <figcaption class="product-info">
+                                <h3>Trolley / T26070</h3>
+                                <p>53-35-9 / Black</p>
+                                <p>1200,00 kr</p>
+                            </figcaption>
+                        </figure>
+                    </article>
+                </li>
+
+                <li class="product">
+                    <article class="product-card">
+                        <span class="product-label">NEW</span>
+                        <figure class="product-image">
+                            <img src="billeder/trolley2.png" alt="Trolley i sandfarve">
+                            <figcaption class="product-info">
+                                <h3>Trolley / T26070</h3>
+                                <p>53-35-9 / Sand</p>
+                                <p>1200,00 kr</p>
+                            </figcaption>
+                        </figure>
+                    </article>
+                </li>
+
+                <li class="product">
+                    <article class="product-card">
+                        <span class="product-label">NEW</span>
+                        <figure class="product-image">
+                            <img src="billeder/trolley3.png" alt="Trolley i army green">
+                            <figcaption class="product-info">
+                                <h3>Trolley / T26070</h3>
+                                <p>53-35-9 / Army Green</p>
+                                <p>1200,00 kr</p>
+                            </figcaption>
+                        </figure>
+                    </article>
+                </li>
+            </ul>
         </section>
 
     </main>
 
-
-    <!-- HEADER -->
-    <header class="header">
-
-
-        <!-- VENSTRE SIDE: SHOP -->
-        <div class="header-left">
-
-            <a href="#" class="shop-link">
-
-                SHOP
-
-                <!-- Lille pil ved siden af SHOP -->
-                <span class="arrow"></span>
-
-            </a>
-
-        </div>
-
-
-        <!-- MIDTEN: AY STUDIOS LOGO -->
-        <div class="header-logo">
-
-            <!-- Indsætter logoet som en SVG-fil -->
-            <img src="billeder/aylogo.png" alt="AY Studios logo">
-
-        </div>
-
-
-        <!-- HØJRE SIDE: NAVIGATION -->
-        <div class="header-right">
-
-            <a href="#">EN</a>
-
-            <a href="#">SØG</a>
-
-            <a href="#">KURV (0)</a>
-
-        </div>
-
-
-    </header>
-    
-<!-- PRODUKTSEKTION -->
-<section class="product-section">
-
-    <!-- PRODUKT 1 -->
-    <div class="product">
-        <div class="product-image">
-
-            <span class="product-label">NEW</span>
-
-            <img src="billeder/axis.png" alt="Axis 20L backpack">
-
-            <div class="product-info">
-                <p>Axis 20L / C25 300</p>
-                <p>51-21-145 / Chalk</p>
-                <p>600,00 kr</p>
+    <!-- FOOTER MED NYHEDSBREV OG LINKS -->
+    <footer class="footer" id="footer">
+        <section class="newsletter" aria-labelledby="newsletter-title">
+            <div class="newsletter-text">
+                <h2 id="newsletter-title">NYHEDSBREV</h2>
+                <p>
+                    Tilmeld dig vores nyhedsbrev og få inspiration til fri
+                    tænkning og dine kommende rejser i livet. Follow the sun.
+                </p>
             </div>
 
-        </div>
-    </div>
+            <div class="newsletter-form" role="group" aria-labelledby="newsletter-title">
+                <label for="newsletter-name">Dit navn</label>
+                <input id="newsletter-name" name="name" type="text" autocomplete="name">
 
-    <!-- PRODUKT 2 -->
-    <div class="product">
-        <div class="product-image">
+                <label for="newsletter-email">Din email</label>
+                <input id="newsletter-email" name="email" type="email" autocomplete="email">
 
-            <span class="product-label">NEW</span>
-
-            <img src="billeder/roam25.png" alt="roam25">
-
-            <div class="product-info">
-                <p>Axis 25L / T26070</p>
-                <p>53-35-9 / Black</p>
-                <p>800,00 kr</p>
+                <p>Ved tilmelding accepterer du vores <span>fortrolighedspolitik</span>.</p>
+                <button type="button">Tilmeld dig</button>
             </div>
+        </section>
 
-        </div>
-    </div>
+        <nav class="footer-links" aria-label="Information og sociale medier">
+            <section>
+                <h2>KUNDESERVICE</h2>
+                <ul>
+                    <li><span>Forhandlere</span></li>
+                    <li><span>Kontakt os</span></li>
+                    <li><span>Returordre</span></li>
+                    <li><span>Trustpilot</span></li>
+                    <li><span>Handelsbetingelser</span></li>
+                </ul>
+            </section>
 
-    <!-- PRODUKT 3 -->
-    <div class="product">
-        <div class="product-image">
+            <section>
+                <h2>VIRKSOMHEDEN</h2>
+                <ul>
+                    <li><span>Om os</span></li>
+                    <li><span>Presse</span></li>
+                    <li><span>AY Studios X EYDA</span></li>
+                    <li><span>Sitemap</span></li>
+                </ul>
+            </section>
 
-            <span class="product-label">NEW</span>
+            <section>
+                <h2>ETOS</h2>
+                <ul>
+                    <li><span>Follow the sun</span></li>
+                    <li><span>Ansvarlighed og produktion</span></li>
+                    <li><span>Historier</span></li>
+                </ul>
+            </section>
 
-            <img src="billeder/roam.png" alt="Beyond sunglasses">
-
-            <div class="product-info">
-                <p>Roam 25L / C26 200</p>
-                <p>51-19-142 / Army Green</p>
-                <p>800,00 kr</p>
-            </div>
-
-        </div>
-    </div>
-
-</section>
-
-
-
-    <!-- TEKSTBÅND -->
-    <section class="marquee">
-
-        <!-- Indeholder teksten, der skal bevæge sig -->
-        <div class="marquee-track" id="marquee">
-
-            <!-- Den originale tekst -->
-            <span class="marquee-text">
-                ANSVARLIGE PRODUKTER TIL DE FREMTIDIGE REJSER — FOLLOW THE SUN
-            </span>
-
-        </div>
-
-    </section>
-
-<!-- KAMPAGNESEKTION -->
-<section class="campaign-section">
-
-    <!-- VENSTRE BILLEDE -->
-    <div class="campaign-image">
-        <img src="billeder/dina.png" alt="Campaign image left">
-    </div>
-
-    <!-- HØJRE BILLEDE -->
-    <div class="campaign-image">
-        <img src="billeder/drink.png" alt="Campaign image right">
-    </div>
-        <!-- EXPLORE CAMPAIGN KNAP -->
-    <a href="SS27.html" class="explore-button">
-        EXPLORE SS27-CAMPAIGN
-        <span class="right-arrow"></span>
-    </a>
-
-</section>
-<!-- PRODUKTSEKTION -->
-<section class="product-section">
-
-    <!-- PRODUKT 1 -->
-    <div class="product">
-        <div class="product-image">
-
-            <span class="product-label">NEW</span>
-
-            <img src="billeder/trolley.png" alt="Trolley">
-
-            <div class="product-info">
-                <p>Trolley / T26070</p>
-                <p>53-35-9 / Black</p>
-                <p>1200,00 kr</p>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- PRODUKT 2 -->
-    <div class="product">
-        <div class="product-image">
-
-            <span class="product-label">NEW</span>
-
-            <img src="billeder/trolley2.png" alt="Trolley2">
-
-            <div class="product-info">
-                <p>Trolley / T26070</p>
-                <p>53-35-9 / Sand</p>
-                <p>1200,00 kr</p>
-            </div>
-
-        </div>
-    </div>
-
-    <!-- PRODUKT 3 -->
-    <div class="product">
-        <div class="product-image">
-
-            <span class="product-label">NEW</span>
-
-            <img src="billeder/trolley3.png" alt="Trolley3">
-
-            <div class="product-info">
-                <p>Trolley / T26070</p>
-                <p>53-35-9 / Army Green</p>
-                <p>1200,00 kr</p>
-            </div>
-
-        </div>
-    </div>
-
-</section>
-<!-- FOOTER -->
-<footer class="footer">
-
-    <!-- NYHEDSBREV -->
-    <div class="newsletter">
-
-        <div class="newsletter-text">
-            <p>NYHEDSBREV</p>
-
-            <p>
-                Tilmeld dig vores nyhedsbrev og få inspiration til fri
-                tænkning og dine kommende rejser i livet. Follow the sun.
-            </p>
-        </div>
-
-        <div class="newsletter-form">
-            <input type="text" placeholder="Dit navn">
-            <input type="email" placeholder="Din email">
-
-            <p>
-                Ved tilmelding accepterer du vores
-                <a href="#">fortrolighedspolitik</a>
-            </p>
-
-            <button type="button">Tilmeld dig</button>
-        </div>
-
-    </div>
-
-
-    <!-- FOOTER LINKS -->
-    <div class="footer-links">
-
-        <div>
-            <p>KUNDESERVICE</p>
-            <a href="#">Forhandlere</a>
-            <a href="#">Kontakt os</a>
-            <a href="#">Returordre</a>
-            <a href="#">Trustpilot</a>
-            <a href="#">Handelsbetingelser</a>
-        </div>
-
-        <div>
-            <p>VIRKSOMHEDEN</p>
-            <a href="#">Om os</a>
-            <a href="#">Presse</a>
-            <a href="#">AY Studios X EYDA</a>
-            <a href="#">Sitemap</a>
-        </div>
-
-        <div>
-            <p>ETOS</p>
-            <a href="#">Follow the sun</a>
-            <a href="#">Ansvarlighed og produktion</a>
-            <a href="#">Historier</a>
-        </div>
-
-        <div>
-            <p>FØLG OS</p>
-            <a href="#">Instagram</a>
-            <a href="#">Linkedin</a>
-            <a href="#">Facebook</a>
-        </div>
-
-    </div>
-
-</footer>
-
-<script src="website.js"></script>
-</section>
-
+            <section>
+                <h2>FØLG OS</h2>
+                <ul>
+                    <li><a href="instagram.html">Instagram</a></li>
+                    <li><span>LinkedIn</span></li>
+                    <li><span>Facebook</span></li>
+                </ul>
+            </section>
+        </nav>
+    </footer>
 
 </body>
 </html>

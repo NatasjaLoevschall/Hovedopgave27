@@ -1,63 +1,251 @@
-
 <!DOCTYPE html>
 <html lang="da">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AY Studios Instagram</title>
+        <link rel="stylesheet" href="base.css">
+        <link rel="stylesheet" href="instagram.css">
+        <script src="instagram-grid.js" defer></script>
+    </head>
+    <body>
 
-    <title>AY Studios Instagram</title>
+        <!-- INSTAGRAM-PROFIL -->
+        <header class="instagram-profile" aria-labelledby="profile-username">
 
-    <link rel="stylesheet" href="instagram.css">
-</head>
+            <!-- PROFILOPLYSNINGER -->
+            <div class="profile-top">
 
-<body>
+                <!-- PROFILBILLEDE -->
+                <div class="profile-picture">
+                    <div class="profile-picture-inner">
+                        <img src="billeder/logosort.png" alt="AY Studios logo">
+                    </div>
+                </div>
 
-    <!-- INSTAGRAM PROFIL -->
-    <section class="instagram-profile">
+                <!-- PROFILINFORMATION -->
+                <div class="profile-content">
+                    <div class="profile-header">
+                        <h1 id="profile-username">ay__________studios</h1>
+                        <span aria-hidden="true">⚙</span>
+                    </div>
+                    <p>AY Studios ®</p>
 
-        <!-- ØVERSTE DEL -->
-        <div class="profile-top">
+                    <!-- PROFILSTATISTIK -->
+                    <dl class="profile-stats" aria-label="Profilstatistik">
+                        <div><dt>opslag</dt><dd><strong>240</strong></dd></div>
+                        <div><dt>følgere</dt><dd><strong>9.739</strong></dd></div>
+                        <div><dt>fulgte</dt><dd><strong>1.021</strong></dd></div>
+                    </dl>
 
-            <!-- PROFILBILLEDE -->
-            <div class="profile-picture">
-                <div class="profile-picture-inner">
-                    <img src="billeder/logosort.png" alt="AY Studios logo">
+                    <!-- PROFILBESKRIVELSE -->
+                    <div class="profile-description">
+                        <span>Brand</span>
+                        <p>Sunglasses and travel bags for the exciting journeys ahead. Follow the sun.</p>
+                        <strong>↗ aystudios.com og 1 mere</strong>
+                    </div>
                 </div>
             </div>
 
-            <!-- PROFILINFORMATION -->
-            <div class="profile-content">
-
-                <div class="profile-header">
-                    <h2>ay__________studios</h2>
-                    <span>⚙</span>
-                </div>
-
-                <p>AY Studios ®</p>
-
-                <div class="profile-stats">
-                    <span><strong>240</strong> opslag</span>
-                    <span><strong>9.739</strong> følgere</span>
-                    <span><strong>1.021</strong> fulgte</span>
-                </div>
-
-                <div class="profile-description">
-                    <span>Brand</span>
-                    <p>Sunglasses and travel bags for the exciting journeys ahead. Follow the sun.</p>
-                    <strong>↗ aystudios.com og 1 mere</strong>
-                </div>
-
+            <!-- PROFILKNAPPER -->
+            <div class="profile-buttons">
+                <button type="button">Følg</button>
+                <button type="button">Besked</button>
             </div>
+        </header>
 
-        </div>
+        <!-- OPSLAG OG POPUP -->
+        <main>
 
-        <!-- KNAPPER I FULD BREDDE -->
-        <div class="profile-buttons">
-            <button>Følg</button>
-            <button>Besked</button>
-        </div>
+            <!-- INSTAGRAM-GITTER -->
+            <section class="instagram-grid" aria-labelledby="posts-heading">
+                <h2 class="visually-hidden" id="posts-heading">Opslag fra AY Studios</h2>
 
-    </section>
+                <!-- OPSLAG 1 -->
+                <button class="post" type="button" data-type="image" data-src="billeder/gras.png" aria-label="Åbn Instagram-opslag 1">
+                    <img src="billeder/gras.png" alt="">
+                </button>
 
-</body>
+                <!-- OPSLAG 2 -->
+                <button class="post" type="button" data-type="image" data-src="billeder/dina10.png" data-images='["billeder/dina10.png","billeder/dina11.png"]' aria-label="Åbn Instagram-opslag 2">
+                    <img src="billeder/dina10.png" alt="">
+                </button>
+
+                <!-- OPSLAG 3 -->
+                <button class="post video-post" type="button" data-type="video" data-src="video/vandeplanter.mp4" data-poster="billeder/vander.png" aria-label="Afspil Instagram-video 3">
+                    <img src="billeder/vander.png" alt="">
+                </button>
+
+                <!-- OPSLAG 4 -->
+                <button class="post" type="button" data-type="image" data-src="billeder/adam2.png" data-images='["billeder/adam2.png","billeder/adam3.png"]' aria-label="Åbn Instagram-opslag 4">
+                    <img src="billeder/adam2.png" alt="">
+                </button>
+
+                <!-- OPSLAG 5 -->
+                <button class="post" type="button" data-type="image" data-src="billeder/adam4.png" data-images='["billeder/adam4.png","billeder/adam5.png"]' aria-label="Åbn Instagram-opslag 5">
+                    <img src="billeder/adam4.png" alt="">
+                </button>
+
+                <!-- OPSLAG 6 -->
+                <button class="post video-post" type="button" data-type="video" data-src="video/dinawalk.mp4" data-poster="billeder/vander.png" aria-label="Afspil Instagram-video 6">
+                    <img src="billeder/vander.png" alt="">
+                </button>
+
+                <!-- OPSLAG 7 -->
+                <button class="post" type="button" data-type="image" data-src="billeder/drink2.png" aria-label="Åbn Instagram-opslag 7">
+                    <img src="billeder/drink2.png" alt="">
+                </button>
+
+                <!-- OPSLAG 8 -->
+                <button class="post" type="button" data-type="image" data-src="billeder/avis1.png" data-images='["billeder/avis1.png","billeder/avis2.png","billeder/avis3.png"]' aria-label="Åbn Instagram-opslag 8">
+                    <img src="billeder/avis1.png" alt="">
+                </button>
+
+                <!-- OPSLAG 9 -->
+                <button class="post" type="button" data-type="image" data-src="billeder/stol.png" aria-label="Åbn Instagram-opslag 9">
+                    <img src="billeder/stol.png" alt="">
+                </button>
+
+                <!-- OPSLAG 10 -->
+                <button class="post video-post" type="button" data-type="video" data-src="video/kryds2.mp4" data-poster="billeder/parasol.png" aria-label="Afspil Instagram-video 10">
+                    <img src="billeder/parasol.png" alt="">
+                </button>
+
+                <!-- OPSLAG 11 -->
+                <button class="post" type="button" data-type="image" data-src="billeder/adam6.png" data-images='["billeder/adam6.png","billeder/adam7.png"]' aria-label="Åbn Instagram-opslag 11">
+                    <img src="billeder/adam6.png" alt="">
+                </button>
+
+                <!-- OPSLAG 12 -->
+                <button class="post" type="button" data-type="image" data-src="billeder/radio.png" aria-label="Åbn Instagram-opslag 12">
+                    <img src="billeder/radio.png" alt="">
+                </button>
+
+                <!-- OPSLAG 13 -->
+                <button class="post" type="button" data-type="image" data-src="billeder/adam8.png" data-images='["billeder/adam8.png","billeder/adam9.png"]' aria-label="Åbn Instagram-opslag 13">
+                    <img src="billeder/adam8.png" alt="">
+                </button>
+
+                <!-- OPSLAG 14 -->
+                <button class="post video-post" type="button" data-type="video" data-src="video/avis.mp4" data-poster="billeder/vander.png" aria-label="Afspil Instagram-video 14">
+                    <img src="billeder/vander.png" alt="">
+                </button>
+
+                <!-- OPSLAG 15 -->
+                <button class="post" type="button" data-type="image" data-src="billeder/dina1.png" data-images='["billeder/dina1.png","billeder/dina2.png","billeder/dina3.png"]' aria-label="Åbn Instagram-opslag 15">
+                    <img src="billeder/dina1.png" alt="">
+                </button>
+
+                <!-- OPSLAG 16 -->
+                <button class="post" type="button" data-type="image" data-src="billeder/dina4.png" data-images='["billeder/dina4.png","billeder/dina5.png"]' aria-label="Åbn Instagram-opslag 16">
+                    <img src="billeder/dina4.png" alt="">
+                </button>
+
+                <!-- OPSLAG 17 -->
+                <button class="post" type="button" data-type="image" data-src="billeder/stol2.png" aria-label="Åbn Instagram-opslag 17">
+                    <img src="billeder/stol2.png" alt="">
+                </button>
+
+                <!-- OPSLAG 18 -->
+                <button class="post" type="button" data-type="image" data-src="billeder/parasol.png" data-images='["billeder/parasol.png","billeder/parasol2.png"]' aria-label="Åbn Instagram-opslag 18">
+                    <img src="billeder/parasol.png" alt="">
+                </button>
+
+                <!-- OPSLAG 19 -->
+                <button class="post" type="button" data-type="image" data-src="billeder/dina12.png" aria-label="Åbn Instagram-opslag 19">
+                    <img src="billeder/dina12.png" alt="">
+                </button>
+
+                <!-- OPSLAG 20 -->
+                <button class="post video-post" type="button" data-type="video" data-src="video/smoking.mp4" data-poster="billeder/vander.png" aria-label="Afspil Instagram-video 20">
+                    <img src="billeder/vander.png" alt="">
+                </button>
+
+                <!-- OPSLAG 21 -->
+                <button class="post video-post" type="button" data-type="video" data-src="video/laundry.mp4" data-poster="billeder/hang.png" aria-label="Afspil Instagram-video 21">
+                    <img src="billeder/hang.png" alt="">
+                </button>
+
+                <!-- OPSLAG 22 -->
+                <button class="post" type="button" data-type="image" data-src="billeder/dina14.png" data-images='["billeder/dina14.png","billeder/dina15.png"]' aria-label="Åbn Instagram-opslag 22">
+                    <img src="billeder/dina14.png" alt="">
+                </button>
+
+                <!-- OPSLAG 23 -->
+                <button class="post" type="button" data-type="image" data-src="billeder/dina19.png" data-images='["billeder/dina19.png","billeder/dina21.png"]' aria-label="Åbn Instagram-opslag 23">
+                    <img src="billeder/dina19.png" alt="">
+                </button>
+
+                <!-- OPSLAG 24 -->
+                <button class="post" type="button" data-type="image" data-src="billeder/adam12.png" data-images='["billeder/adam12.png","billeder/adam11.png","billeder/adam10.png"]' aria-label="Åbn Instagram-opslag 24">
+                    <img src="billeder/adam12.png" alt="">
+                </button>
+
+            </section>
+
+        </main>
+
+        <!-- POPUP / OPSLAG -->
+        <dialog class="post-modal" id="postModal" aria-labelledby="modal-username">
+            <button class="close-modal" id="closeModal" type="button" aria-label="Luk opslag">×</button>
+            <button class="modal-arrow modal-prev" id="prevPost" type="button" aria-label="Forrige opslag">‹</button>
+            <button class="modal-arrow modal-next" id="nextPost" type="button" aria-label="Næste opslag">›</button>
+
+            <!-- POPUP-INDHOLD -->
+            <div class="modal-content">
+
+                <!-- BILLEDE ELLER VIDEO -->
+                <div class="modal-media">
+                    <img id="modalImage" src="" alt="Instagram-opslag">
+                    <video id="modalVideo" playsinline>
+                        <source id="modalVideoSource" src="" type="video/mp4">
+                    </video>
+                    <button class="gallery-arrow gallery-next" id="nextSlide" type="button" aria-label="Næste billede">›</button>
+                </div>
+
+                <!-- OPSLAGSINFORMATION -->
+                <aside class="modal-info" aria-label="Opslagsinformation">
+
+                    <!-- PROFILHEADER -->
+                    <header class="modal-header">
+                        <div class="modal-profile">
+                            <img src="billeder/logosort.png" alt="AY Studios logo">
+                            <strong id="modal-username">ay________studios</strong>
+                        </div>
+                        <span class="modal-more" aria-hidden="true">•••</span>
+                    </header>
+
+                    <!-- OPSLAGSTEKST -->
+                    <article class="modal-caption">
+                        <img src="billeder/logosort.png" alt="AY Studios logo">
+                        <div class="modal-caption-text">
+                            <strong>ay________studios</strong>
+                            <span id="modalCaption">Life is happening now. Chase the sun, collect moments.</span>
+                            <p class="modal-hashtags">#followthesun #travelbags #journey #sunglasses</p>
+                            <p class="modal-date">8. november · Se oversættelse</p>
+                        </div>
+                    </article>
+                    <div class="modal-spacer" aria-hidden="true"></div>
+
+                    <!-- INTERAKTIONER OG KOMMENTAR -->
+                    <footer class="modal-footer">
+                        <div class="modal-actions" aria-hidden="true">
+                            <span>♡</span>
+                            <span>○</span>
+                            <span>↗</span>
+                            <span class="modal-bookmark">♧</span>
+                        </div>
+                        <p class="modal-likes">Synes godt om fra <strong>AY Studios</strong> og andre</p>
+                        <p class="modal-bottom-date">8. november</p>
+                        <label class="modal-comment">
+                            <span aria-hidden="true">☺</span>
+                            <span class="visually-hidden">Tilføj en kommentar</span>
+                            <input type="text" placeholder="Tilføj en kommentar ...">
+                        </label>
+                    </footer>
+                </aside>
+            </div>
+        </dialog>
+
+    </body>
 </html>

@@ -1,68 +1,31 @@
-
 <!DOCTYPE html>
 <html lang="da">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>AY Studios – Campaign</title>
+        <link rel="stylesheet" href="base.css">
+        <link rel="stylesheet" href="style.css">
+    </head>
+    <body>
 
-<head>
-    <!-- Fortæller browseren, at vi bruger danske tegn -->
-    <meta charset="UTF-8">
+        <!-- MAININDHOLD -->
+        <main class="panels" aria-label="AY Studios kampagner">
+            <h1 class="visually-hidden">AY Studios-kampagner</h1>
 
-    <!-- Gør hjemmesiden responsiv, så den tilpasser sig skærmstørrelsen -->
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+            <!-- INSTAGRAM-KAMPAGNE -->
+            <a href="instagram.html" class="panel" aria-label="Se Instagram-kampagnen">
+                <img src="billeder/dina33.png" class="panel-image" alt="" aria-hidden="true">
+                <img src="billeder/aylogo.png" class="logo" alt="AY Studios">
+                <h2>INSTAGRAM</h2>
+            </a>
 
-    <!-- Navnet på hjemmesiden i browserens fane -->
-    <title>AY Studios – Campaign</title>
-
-    <!-- Forbinder HTML med vores CSS-fil -->
-    <link rel="stylesheet" href="style.css">
-
-    <!-- Forbinder HTML med vores JavaScript-fil -->
-    <script src="script.js" defer></script>
-
-</head>
-
-<body>
-
-    <!-- Main indeholder hjemmesidens primære indhold -->
-    <main class="panels">
-
-        <!-- Første felt: Instagram -->
-        <a href="instagram.html" class="panel">
-
-            <!-- Billedet, som vises ved hover -->
-            <img src="billeder/dina33.png"
-                 class="panel-image"
-                 alt="Instagram kampagne">
-
-            <!-- AY Studios logo -->
-            <img src="billeder/aylogo.png"
-             class="logo"
-             alt="AY Studios logo">
-
-            <!-- Overskrift nederst i feltet -->
-            <h1>INSTAGRAM</h1>
-
-        </a>
-
-
-        <!-- Andet felt: Website -->
-        <a href="website.html" class="panel">
-
-            <!-- Billedet, som vises ved hover -->
-            <img src="billeder/adamliggerogkigger.png"
-                 class="panel-image"
-                 alt="Website kampagne">
-
-             <!-- AY Studios logo -->
-            <img src="billeder/aylogo.png"
-             class="logo"
-             alt="AY Studios logo">
-
-            <!-- Overskrift nederst i feltet -->
-            <h1>WEBSITE</h1>
-
-        </a>
-
-    </main>
-
-</body>
+            <!-- WEBSITE-KAMPAGNE -->
+            <a href="website.html" class="panel" aria-label="Se website-kampagnen">
+                <img src="billeder/adamliggerogkigger.png" class="panel-image" alt="" aria-hidden="true">
+                <img src="billeder/aylogo.png" class="logo" alt="AY Studios">
+                <h2>WEBSITE</h2>
+            </a>
+        </main>
+    </body>
 </html>
