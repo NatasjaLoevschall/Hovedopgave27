@@ -1,0 +1,529 @@
+/* Centers the profile and preserves the requested space above the grid. */
+.instagram-profile { /* Starts the profile-header layout. */
+    width: calc(100% - 32px); /* Leaves a safe inset on narrow screens. */
+    max-width: 700px; /* Keeps the profile section compact on desktop. */
+    margin: 30px auto 50px; /* Centers the profile and separates it from the grid. */
+} /* Ends the profile-header layout. */
+
+/* Places the circular logo beside the profile details. */
+.profile-top { /* Starts the profile information grid. */
+    display: grid; /* Places the image and account details in columns. */
+    grid-template-columns: minmax(110px, 190px) minmax(0, 1fr); /* Allows the logo column to shrink on small screens. */
+    align-items: center; /* Vertically aligns the logo and account details. */
+    gap: clamp(16px, 3vw, 25px); /* Scales the gap between the profile columns. */
+} /* Ends the profile information grid. */
+
+/* Creates the round border around the profile logo. */
+.profile-picture { /* Starts the profile logo frame. */
+    width: 100%; /* Fills the available logo column. */
+    max-width: 190px; /* Prevents the logo from becoming oversized. */
+    aspect-ratio: 1; /* Keeps the logo frame square. */
+    padding: 3px; /* Separates the image from the outline. */
+    border: 1px solid #e5e5e5; /* Draws a subtle circular outline. */
+    border-radius: 50%; /* Rounds the frame into a circle. */
+    background: #fff; /* Keeps the frame interior white. */
+} /* Ends the profile logo frame. */
+
+/* Centers and clips the profile logo inside its frame. */
+.profile-picture-inner { /* Starts the inner profile image frame. */
+    display: flex; /* Enables two-axis image centering. */
+    width: 100%; /* Fills the outer logo frame. */
+    height: 100%; /* Fills the outer logo frame vertically. */
+    align-items: center; /* Centers the logo vertically. */
+    justify-content: center; /* Centers the logo horizontally. */
+    overflow: hidden; /* Clips the image to the circular frame. */
+    border-radius: 50%; /* Keeps the inner frame circular. */
+} /* Ends the inner profile image frame. */
+
+/* Fits the brand logo inside the circular profile image. */
+.profile-picture-inner img { /* Targets the logo inside its frame. */
+    width: 85%; /* Leaves white space around the logo. */
+    height: 85%; /* Preserves room around the logo vertically. */
+    object-fit: contain; /* Keeps the logo's full shape visible. */
+} /* Ends the profile logo image rule. */
+
+/* Aligns the account name and decorative settings symbol. */
+.profile-header { /* Starts the profile title row. */
+    display: flex; /* Places the account name and symbol in a row. */
+    align-items: center; /* Aligns both items vertically. */
+    gap: 12px; /* Separates the account name from the symbol. */
+} /* Ends the profile title row. */
+
+/* Styles the account name without default heading spacing. */
+.profile-header h1 { /* Targets the profile's main heading. */
+    min-width: 0; /* Allows the heading to shrink in narrow columns. */
+    margin: 0; /* Removes browser-default heading spacing. */
+    overflow-wrap: anywhere; /* Prevents the long account name from overflowing. */
+    font-size: clamp(1.05rem, 3vw, 1.5rem); /* Scales the account name to screen width. */
+    font-weight: 500; /* Keeps the profile title visually balanced. */
+} /* Ends the profile heading rule. */
+
+/* Adds space around the short brand line under the username. */
+.profile-content > p { /* Targets the direct brand-description paragraph. */
+    margin: 12px 0; /* Separates the brand line from adjacent profile content. */
+} /* Ends the brand-description spacing rule. */
+
+/* Arranges profile totals in a responsive row. */
+.profile-stats { /* Starts the profile statistics list. */
+    display: flex; /* Places the statistics side by side. */
+    flex-wrap: wrap; /* Allows totals to wrap on narrow screens. */
+    gap: 8px 20px; /* Adds row and column spacing between totals. */
+    margin: 15px 0 25px; /* Separates statistics from nearby profile content. */
+    padding: 0; /* Removes description-list browser spacing. */
+    font-size: 0.875rem; /* Keeps statistics compact. */
+} /* Ends the profile statistics list. */
+
+/* Places each statistic value beside its label. */
+.profile-stats div { /* Targets a value-label pair. */
+    display: flex; /* Places the value and label in a row. */
+    gap: 4px; /* Adds a small space between value and label. */
+    flex-direction: row-reverse; /* Shows the numeric value before its description. */
+} /* Ends each profile statistic pair. */
+
+/* Removes default description-list spacing. */
+.profile-stats dt, .profile-stats dd { /* Targets statistic terms and descriptions. */
+    margin: 0; /* Prevents browser-default description-list offsets. */
+} /* Ends the statistic-list spacing rule. */
+
+/* Styles the profile category label. */
+.profile-description > span { /* Targets the category above the description. */
+    color: #737373; /* Distinguishes the category from the main text. */
+} /* Ends the profile category rule. */
+
+/* Adds a small gap around the brand description. */
+.profile-description p { /* Targets the brand description paragraph. */
+    margin: 5px 0; /* Separates the description from adjacent text. */
+} /* Ends the brand description spacing rule. */
+
+/* Keeps the website label compact. */
+.profile-description strong { /* Targets the profile website text. */
+    font-size: 0.875rem; /* Reduces emphasis compared with the username. */
+} /* Ends the profile website text rule. */
+
+/* Places the profile actions side by side. */
+.profile-buttons { /* Starts the profile action layout. */
+    display: flex; /* Places the follow and message buttons in one row. */
+    gap: 10px; /* Separates the two buttons. */
+    width: 100%; /* Fills the profile width. */
+    margin-top: 30px; /* Separates actions from the profile details. */
+} /* Ends the profile action layout. */
+
+/* Styles the profile action buttons consistently. */
+.profile-buttons button { /* Targets follow and message controls. */
+    flex: 1; /* Gives both controls equal width. */
+    min-width: 0; /* Allows controls to shrink on mobile. */
+    padding: 14px; /* Creates a comfortable touch target. */
+    border: 0; /* Removes browser-default button borders. */
+    border-radius: 12px; /* Rounds the button corners. */
+    background: #f0f0f3; /* Gives both actions a subtle background. */
+    cursor: pointer; /* Indicates that the controls are interactive. */
+} /* Ends the profile action button rule. */
+
+/* Displays the posts as a four-column grid on larger screens. */
+.instagram-grid { /* Starts the Instagram post-grid layout. */
+    display: grid; /* Arranges post buttons in rows and columns. */
+    grid-template-columns: repeat(4, minmax(0, 1fr)); /* Creates four equal desktop columns. */
+    gap: 2px; /* Separates adjacent post thumbnails. */
+    width: 100%; /* Uses all available page width. */
+    max-width: 1200px; /* Keeps the full grid from becoming too wide. */
+    margin: 0 auto 30px; /* Centers the grid and adds space below it. */
+    padding: 2px; /* Adds a narrow inset around the thumbnails. */
+} /* Ends the Instagram post-grid layout. */
+
+/* Makes each post button a portrait-shaped thumbnail. */
+.post { /* Starts the individual post button rule. */
+    position: relative; /* Anchors any post overlays to the thumbnail. */
+    display: block; /* Lets the button fill its grid cell. */
+    width: 100%; /* Fills the available grid-cell width. */
+    min-width: 0; /* Allows the button to shrink without grid overflow. */
+    padding: 0; /* Removes browser-default button padding. */
+    overflow: hidden; /* Clips each thumbnail to its fixed ratio. */
+    border: 0; /* Removes browser-default button borders. */
+    background: transparent; /* Keeps the grid background visible around the image. */
+    aspect-ratio: 3 / 4; /* Matches the requested 1080-by-1440 post ratio. */
+    cursor: pointer; /* Indicates that the post opens in a modal. */
+} /* Ends the individual post button rule. */
+
+/* Fills each post thumbnail without distorting its image. */
+.post img { /* Targets the image inside a post button. */
+    display: block; /* Removes the inline image baseline gap. */
+    width: 100%; /* Fills the thumbnail width. */
+    height: 100%; /* Fills the thumbnail height. */
+    object-fit: cover; /* Crops the image to the post ratio. */
+} /* Ends the post thumbnail image rule. */
+
+/* Styles the native dialog as a full-screen dimmed backdrop. */
+.post-modal { /* Starts the post dialog rule. */
+    position: fixed; /* Anchors the dialog to the viewport. */
+    inset: 0; /* Stretches the dialog across the viewport. */
+    display: none; /* Hides the dialog until it is opened. */
+    align-items: center; /* Centers the post content vertically. */
+    justify-content: center; /* Centers the post content horizontally. */
+    width: 100%; /* Fills the viewport width. */
+    height: 100vh; /* Provides a full-height fallback. */
+    height: 100dvh; /* Fills the dynamic mobile viewport. */
+    max-width: none; /* Removes the browser's default dialog width limit. */
+    max-height: none; /* Removes the browser's default dialog height limit. */
+    margin: auto; /* Centers the full-screen dialog box. */
+    padding: 24px; /* Keeps the post content away from the screen edges. */
+    overflow: hidden; /* Clips the dark overlay to the viewport. */
+    border: 0; /* Removes the browser's default dialog border. */
+    background: rgb(0 0 0 / 70%); /* Dims the page behind the post. */
+    color: #222; /* Sets the dialog's default foreground color. */
+} /* Ends the post dialog rule. */
+
+/* Shows the dialog only while it is open. */
+.post-modal[open] { /* Targets the native dialog's open state. */
+    display: flex; /* Enables centered dialog-content alignment. */
+} /* Ends the open-dialog rule. */
+
+/* Leaves the dialog's own dim layer in control of the backdrop. */
+.post-modal::backdrop { /* Targets the browser's native dialog backdrop. */
+    background: transparent; /* Prevents a second overlay from darkening the page. */
+} /* Ends the dialog-backdrop rule. */
+
+/* Places media and post details side by side in the modal. */
+.modal-content { /* Starts the modal content layout. */
+    display: flex; /* Places media and information in adjacent columns. */
+    width: max-content; /* Lets the media and info determine the content width. */
+    max-width: 95vw; /* Keeps the dialog content inside the viewport. */
+    height: min(85vh, 960px); /* Limits the desktop modal height. */
+    overflow: hidden; /* Clips overflowing content to the modal bounds. */
+    background: #fff; /* Gives the post details a white surface. */
+} /* Ends the modal content layout. */
+
+/* Centers selected media and provides its dark background. */
+.modal-media { /* Starts the modal media region. */
+    position: relative; /* Anchors the image carousel arrow over the media. */
+    display: flex; /* Centers the selected image or video. */
+    flex: 0 1 auto; /* Allows media width to fit its aspect ratio. */
+    align-items: center; /* Centers the media vertically. */
+    justify-content: center; /* Centers the media horizontally. */
+    min-width: 0; /* Allows the media region to shrink if necessary. */
+    height: 100%; /* Matches the modal content height. */
+    overflow: hidden; /* Clips media and controls to the media region. */
+    background: #111; /* Fills letterboxed areas with a dark color. */
+} /* Ends the modal media region. */
+
+/* Fits image posts to the modal's portrait image ratio. */
+.modal-media img { /* Targets the selected image in the modal. */
+    width: auto; /* Lets the image preserve its natural width. */
+    height: 100%; /* Scales the image to the modal height. */
+    aspect-ratio: 3 / 4; /* Matches the portrait Instagram image shape. */
+    object-fit: contain; /* Shows the full image without cropping. */
+} /* Ends the modal image rule. */
+
+/* Fits videos to a vertical social-video ratio. */
+.modal-media video { /* Targets the selected video in the modal. */
+    width: auto; /* Lets the video preserve its natural width. */
+    height: 100%; /* Scales the video to the modal height. */
+    aspect-ratio: 9 / 16; /* Keeps vertical videos in their original format. */
+    object-fit: contain; /* Shows the full video without cropping. */
+} /* Ends the modal video rule. */
+
+/* Places the post details in a fixed-width information panel. */
+.modal-info { /* Starts the modal information column. */
+    display: flex; /* Enables the header, caption and footer column layout. */
+    flex: 0 1 450px; /* Keeps the details column near the original width. */
+    flex-direction: column; /* Stacks details from top to bottom. */
+    width: min(450px, 42vw); /* Adapts the information panel to desktop width. */
+    min-width: 300px; /* Preserves readable details on medium screens. */
+    height: 100%; /* Matches the media height. */
+    min-height: 0; /* Allows the information column to fit the modal. */
+    overflow: hidden; /* Clips overflow to the information panel. */
+    background: #fff; /* Keeps Instagram-like details on a white surface. */
+    color: #262626; /* Uses a near-black text color. */
+    font-family: Arial, sans-serif; /* Matches familiar social-media interface text. */
+    font-size: 0.875rem; /* Sets the panel's base text size. */
+} /* Ends the modal information column. */
+
+/* Aligns the account identity and more-options symbol. */
+.modal-header { /* Starts the modal header rule. */
+    display: flex; /* Places account details and options in a row. */
+    flex: 0 0 auto; /* Prevents the header from shrinking. */
+    align-items: center; /* Vertically aligns the header contents. */
+    justify-content: space-between; /* Separates account and options. */
+    padding: 14px 16px; /* Adds space around the header contents. */
+    border-bottom: 1px solid #efefef; /* Separates the header from the caption. */
+} /* Ends the modal header rule. */
+
+/* Aligns the account logo and username. */
+.modal-profile { /* Starts the modal account identity rule. */
+    display: flex; /* Places logo and name side by side. */
+    align-items: center; /* Vertically centers the logo and name. */
+    gap: 12px; /* Separates the logo from the username. */
+    min-width: 0; /* Allows the username to shrink if necessary. */
+} /* Ends the modal account identity rule. */
+
+/* Frames the small account logo with a thin circular ring. */
+.modal-profile img, .modal-caption > img { /* Targets both logos in the modal. */
+    flex: 0 0 40px; /* Keeps each logo at a stable size. */
+    width: 40px; /* Sets the logo width. */
+    height: 40px; /* Sets the logo height. */
+    border: 1px solid #d9d9d9; /* Draws the requested thin logo ring. */
+    border-radius: 50%; /* Makes the logo frame circular. */
+    object-fit: cover; /* Fills the circular frame. */
+} /* Ends the modal logo rule. */
+
+/* Keeps the account name from shrinking into the logo. */
+.modal-profile strong { /* Targets the username in the modal header. */
+    font-weight: 600; /* Adds modest emphasis to the account name. */
+} /* Ends the modal username rule. */
+
+/* Styles the decorative more-options symbol. */
+.modal-more { /* Targets the three-dot symbol. */
+    font-size: 1.375rem; /* Makes the symbol legible at a glance. */
+} /* Ends the more-options symbol rule. */
+
+/* Aligns the logo and caption text. */
+.modal-caption { /* Starts the caption article rule. */
+    display: flex; /* Places the logo beside the caption text. */
+    flex: 0 0 auto; /* Prevents caption content from shrinking vertically. */
+    align-items: flex-start; /* Aligns the logo with the caption's first line. */
+    gap: 12px; /* Separates the logo and caption text. */
+    width: 100%; /* Uses the full information-panel width. */
+    padding: 16px; /* Adds space around the caption. */
+} /* Ends the caption article rule. */
+
+/* Lets caption text use all remaining panel width. */
+.modal-caption-text { /* Starts the caption text column. */
+    flex: 1; /* Uses remaining horizontal space. */
+    min-width: 0; /* Allows long text to wrap instead of overflowing. */
+    line-height: 1.5; /* Improves readability of the caption. */
+} /* Ends the caption text column. */
+
+/* Separates the username from caption text. */
+.modal-caption-text strong { /* Targets the caption author name. */
+    margin-right: 4px; /* Adds a small gap after the username. */
+    font-weight: 600; /* Emphasizes the caption author. */
+} /* Ends the caption author rule. */
+
+/* Styles the example post hashtags. */
+.modal-hashtags { /* Targets the caption's hashtags. */
+    margin: 12px 0 8px; /* Separates hashtags from adjacent caption content. */
+    color: #5265bd; /* Uses a link-like blue-violet color. */
+    line-height: 1.5; /* Keeps hashtag lines easy to read. */
+} /* Ends the hashtag rule. */
+
+/* Styles the small date and translation text. */
+.modal-date { /* Targets the date below the caption. */
+    margin-top: 8px; /* Separates the date from the hashtags. */
+    color: #737373; /* Lowers emphasis for supporting text. */
+    font-size: 0.75rem; /* Keeps the date smaller than the caption. */
+} /* Ends the caption date rule. */
+
+/* Fills free space between the caption and post controls. */
+.modal-spacer { /* Starts the flexible spacer rule. */
+    flex: 1 1 auto; /* Pushes the footer to the bottom of the panel. */
+} /* Ends the flexible spacer rule. */
+
+/* Separates post interactions from the caption area. */
+.modal-footer { /* Starts the modal footer rule. */
+    flex: 0 0 auto; /* Keeps interaction content at its natural height. */
+    border-top: 1px solid #efefef; /* Adds a divider above the footer. */
+} /* Ends the modal footer rule. */
+
+/* Arranges the decorative interaction symbols in a row. */
+.modal-actions { /* Starts the interaction-symbol row. */
+    display: flex; /* Places symbols side by side. */
+    align-items: center; /* Vertically aligns each symbol. */
+    gap: 18px; /* Separates the symbols. */
+    padding: 12px 16px 8px; /* Adds space around the symbol row. */
+    font-size: 1.5625rem; /* Sets the symbols' visual size. */
+} /* Ends the interaction-symbol row. */
+
+/* Pushes the bookmark symbol to the far edge. */
+.modal-bookmark { /* Targets the final decorative interaction symbol. */
+    margin-left: auto; /* Moves the symbol to the right of the row. */
+} /* Ends the bookmark symbol rule. */
+
+/* Styles the example like text. */
+.modal-likes { /* Targets the likes summary. */
+    margin: 0; /* Removes default paragraph spacing. */
+    padding: 0 16px 8px; /* Aligns the text with the interaction row. */
+    font-size: 0.8125rem; /* Sets a compact summary size. */
+} /* Ends the likes summary rule. */
+
+/* Styles the example date in the modal footer. */
+.modal-bottom-date { /* Targets the footer date. */
+    margin: 0; /* Removes default paragraph spacing. */
+    padding: 0 16px 12px; /* Aligns the date with nearby content. */
+    color: #737373; /* Uses a muted date color. */
+    font-size: 0.75rem; /* Keeps the date smaller than the caption. */
+} /* Ends the footer date rule. */
+
+/* Aligns the comment icon, label and text field. */
+.modal-comment { /* Starts the comment field row. */
+    display: flex; /* Places the icon and field in one row. */
+    align-items: center; /* Vertically centers the comment row contents. */
+    gap: 10px; /* Separates the decorative icon from the input. */
+    padding: 14px 16px; /* Makes the comment row comfortable to use. */
+    border-top: 1px solid #efefef; /* Separates the input from the footer details. */
+    color: #737373; /* Uses a muted color for the decorative icon. */
+} /* Ends the comment field row. */
+
+/* Lets the comment input fill the remaining row width. */
+.modal-comment input { /* Targets the comment text field. */
+    flex: 1; /* Uses remaining horizontal space. */
+    min-width: 0; /* Prevents the input from overflowing the panel. */
+    border: 0; /* Removes the browser-default input border. */
+    outline: none; /* Uses the shared keyboard focus outline instead. */
+    font-size: 0.8125rem; /* Sets the comment input size. */
+} /* Ends the comment input rule. */
+
+/* Styles the controls for switching between posts. */
+.modal-arrow { /* Starts the outer post-navigation button rule. */
+    position: absolute; /* Anchors the control to the dialog backdrop. */
+    top: 50%; /* Vertically centers the post-navigation control. */
+    z-index: 2; /* Places the control above the modal content. */
+    width: 42px; /* Sets a comfortable pointer target width. */
+    height: 42px; /* Sets a comfortable pointer target height. */
+    transform: translateY(-50%); /* Centers the button around the midpoint. */
+    border: 0; /* Removes the browser-default button border. */
+    border-radius: 50%; /* Gives the control a circular background. */
+    background: #fff; /* Makes the control visible on the dark overlay. */
+    color: #111; /* Contrasts the arrow with its white circle. */
+    font-size: 1.5rem; /* Sets the arrow size. */
+    cursor: pointer; /* Indicates that the control can be activated. */
+} /* Ends the post-navigation button rule. */
+
+/* Lightens post-navigation controls on hover. */
+.modal-arrow:hover { /* Targets post-navigation controls under a pointer. */
+    background: #eee; /* Adds a subtle hover state. */
+} /* Ends the post-navigation hover rule. */
+
+/* Positions the previous-post control on the left. */
+.modal-prev { /* Targets the previous-post button. */
+    left: 20px; /* Insets the button from the dialog edge. */
+} /* Ends the previous-post position rule. */
+
+/* Positions the next-post control on the right. */
+.modal-next { /* Targets the next-post button. */
+    right: 20px; /* Inset the button from the dialog edge. */
+} /* Ends the next-post position rule. */
+
+/* Places the close control at the dialog's top-right corner. */
+.close-modal { /* Starts the dialog close button rule. */
+    position: absolute; /* Anchors the control to the dialog. */
+    top: 12px; /* Insets the button from the top edge. */
+    right: 16px; /* Insets the button from the right edge. */
+    z-index: 3; /* Keeps the button above all other dialog controls. */
+    width: 40px; /* Provides a comfortable touch target width. */
+    height: 40px; /* Provides a comfortable touch target height. */
+    border: 0; /* Removes the browser-default button border. */
+    background: transparent; /* Keeps the close control's background clear. */
+    color: #fff; /* Contrasts the close symbol with the dim backdrop. */
+    font-size: 2rem; /* Makes the close symbol easy to see. */
+    cursor: pointer; /* Indicates that the close control is interactive. */
+} /* Ends the dialog close button rule. */
+
+/* Places the carousel control over the right edge of image posts. */
+.gallery-arrow { /* Starts the image-carousel button rule. */
+    position: absolute; /* Anchors the button over the selected media. */
+    top: 50%; /* Centers the button vertically over the image. */
+    right: 4px; /* Places the button near the right image edge. */
+    z-index: 1; /* Keeps the button above the selected image. */
+    display: none; /* Hides the control when a post has one image. */
+    align-items: center; /* Centers the arrow vertically in its circle. */
+    justify-content: center; /* Centers the arrow horizontally in its circle. */
+    width: 24px; /* Sets a compact circular button width. */
+    height: 24px; /* Sets a compact circular button height. */
+    padding: 0; /* Removes browser-default button padding. */
+    transform: translateY(-50%); /* Centers the control on the image midpoint. */
+    border: 0; /* Removes the browser-default button border. */
+    border-radius: 50%; /* Draws the circular button background. */
+    background: rgb(255 255 255 / 80%); /* Adds a light translucent background. */
+    color: #555; /* Gives the arrow sufficient contrast. */
+    font-family: Arial, sans-serif; /* Keeps the arrow glyph predictable. */
+    font-size: 23px; /* Keeps the arrow large enough to see. */
+    line-height: 1; /* Removes excess line-height from the arrow. */
+    text-indent: -1px; /* Optically centers the right-chevron glyph. */
+    cursor: pointer; /* Indicates that the image can be changed. */
+} /* Ends the image-carousel button rule. */
+
+/* Brightens the carousel control when hovered. */
+.gallery-arrow:hover { /* Targets the image-carousel control under a pointer. */
+    background: rgb(255 255 255 / 95%); /* Makes the circle more opaque on hover. */
+} /* Ends the carousel hover rule. */
+
+/* Reduces grid columns and profile spacing on tablets. */
+@media (max-width: 700px) { /* Applies the tablet and phone Instagram layout. */
+    .instagram-profile { /* Targets the profile header on narrow screens. */
+        margin-bottom: 36px; /* Keeps clear separation before the post grid. */
+    } /* Ends the narrow profile spacing rule. */
+    .instagram-grid { /* Targets the post grid on narrow screens. */
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Shows two posts per row. */
+    } /* Ends the narrow post-grid rule. */
+    .modal-content { /* Targets the selected post and its details. */
+        flex-direction: column; /* Stacks media above post information. */
+        width: 100%; /* Uses the dialog's available width. */
+        max-width: 500px; /* Keeps mobile post content from becoming too wide. */
+        height: min(94dvh, 900px); /* Fits the content within the dynamic viewport. */
+        max-height: 94dvh; /* Prevents content from exceeding the screen. */
+        overflow-y: auto; /* Allows post details to scroll when they are taller than the screen. */
+        overflow-x: hidden; /* Prevents horizontal scrolling in the mobile modal. */
+        scrollbar-width: none; /* Hides the scrollbar without disabling scrolling. */
+    } /* Ends the narrow modal-content rule. */
+    .modal-content::-webkit-scrollbar { /* Targets the mobile modal scrollbar in WebKit browsers. */
+        display: none; /* Hides the scrollbar while preserving touch scrolling. */
+    } /* Ends the narrow modal scrollbar rule. */
+    .modal-media { /* Targets the selected media on narrow screens. */
+        flex: 0 0 auto; /* Preserves the media's aspect ratio. */
+        width: 100%; /* Fills the modal width. */
+        height: auto; /* Lets the selected media determine its height. */
+        aspect-ratio: 3 / 4; /* Reserves a portrait frame for image posts. */
+    } /* Ends the narrow modal-media rule. */
+    .modal-media.video-media { /* Targets the media region when a video post is open. */
+        aspect-ratio: 9 / 16; /* Reserves a matching vertical video frame. */
+    } /* Ends the narrow video-media rule. */
+    .modal-media img { /* Targets the selected image on narrow screens. */
+        width: 100%; /* Fills the portrait frame width. */
+        height: auto; /* Preserves the image ratio. */
+        aspect-ratio: 3 / 4; /* Keeps image posts in the portrait ratio. */
+    } /* Ends the narrow modal-image rule. */
+    .modal-media video { /* Targets the selected video on narrow screens. */
+        width: 100%; /* Fills the available modal width. */
+        height: auto; /* Preserves the video's intrinsic height. */
+        aspect-ratio: 9 / 16; /* Keeps vertical videos in their original ratio. */
+    } /* Ends the narrow modal-video rule. */
+    .modal-info { /* Targets the post details below media. */
+        flex: 1 0 auto; /* Allows the details to fill leftover modal height. */
+        width: 100%; /* Fills the modal width. */
+        min-width: 0; /* Removes the desktop minimum width. */
+        min-height: 320px; /* Preserves room for the caption and footer. */
+        height: auto; /* Allows the details to grow with their content. */
+    } /* Ends the narrow modal-info rule. */
+    .modal-arrow { /* Targets the previous- and next-post controls on mobile. */
+        display: none; /* Hides the large post-navigation arrows on mobile. */
+    } /* Ends the narrow modal-arrow rule. */
+    .modal-prev { /* Targets the previous-post control on small screens. */
+        left: 6px; /* Moves the control away from the phone's edge. */
+    } /* Ends the narrow previous-post rule. */
+    .modal-next { /* Targets the next-post control on small screens. */
+        right: 6px; /* Moves the control away from the phone's edge. */
+    } /* Ends the narrow next-post rule. */
+} /* Ends the tablet and phone media query. */
+
+/* Tightens the profile layout on very narrow phones. */
+@media (max-width: 420px) { /* Applies the smallest phone layout. */
+    .modal-content { /* Shrinks the post popup on phone-sized screens. */
+        width: calc(100% - 32px); /* Leaves extra space at the sides of the popup. */
+        max-width: 300px; /* Keeps the popup compact on phones. */
+        height: min(75dvh, 620px); /* Reduces the popup height on phones. */
+        max-height: 75dvh; /* Keeps the popup within the phone viewport. */
+    } /* Ends the narrow-phone modal rule. */
+    .profile-top { /* Targets the profile picture and content columns. */
+        grid-template-columns: 82px minmax(0, 1fr); /* Shrinks the logo column to protect text width. */
+        gap: 12px; /* Reduces the gap between profile columns. */
+    } /* Ends the narrow profile grid rule. */
+    .profile-stats { /* Targets the profile totals. */
+        gap: 6px 12px; /* Fits totals into smaller available width. */
+        font-size: 0.8rem; /* Reduces statistics text size slightly. */
+    } /* Ends the narrow profile-statistics rule. */
+    .profile-picture { /* Targets the profile logo frame. */
+        padding: 2px; /* Reduces the logo frame inset. */
+    } /* Ends the narrow profile-picture rule. */
+    .profile-buttons button { /* Targets profile actions on very small screens. */
+        padding: 12px 8px; /* Preserves usable buttons without crowding the row. */
+    } /* Ends the narrow profile-button rule. */
+} /* Ends the narrow-phone media query. */

@@ -1,0 +1,103 @@
+/* Places the two campaign links side by side. */
+.panels { /* Starts the landing-page panel layout. */
+    display: flex; /* Places each campaign panel in a flex row. */
+    width: 100%; /* Uses the full available page width. */
+    min-height: 100vh; /* Fills the viewport on browsers without small viewport units. */
+    min-height: 100svh; /* Fills the visible viewport on mobile browsers. */
+} /* Ends the landing-page panel layout. */
+
+/* Styles each full-height campaign link. */
+.panel { /* Starts the campaign link rule. */
+    position: relative; /* Anchors the image, logo and title inside the link. */
+    flex: 1 1 50%; /* Gives both campaign links equal width. */
+    min-width: 0; /* Allows the panels to shrink without overflowing. */
+    min-height: 100vh; /* Fills the viewport on older browsers. */
+    min-height: 100svh; /* Fills the visible viewport on modern browsers. */
+    padding: clamp(20px, 3vw, 36px); /* Scales the panel inset with screen size. */
+    overflow: hidden; /* Clips campaign images to the panel bounds. */
+    isolation: isolate; /* Keeps the panel image behind its text and logo. */
+    border-right: 1px solid #d8d8d8; /* Separates adjacent panels. */
+    color: #222; /* Sets the default panel text color. */
+    text-decoration: none; /* Removes link underlines from the panel. */
+} /* Ends the campaign link rule. */
+
+/* Removes the separator from the final desktop panel. */
+.panel:last-child { /* Targets only the final campaign link. */
+    border-right: 0; /* Prevents a line at the outside edge. */
+} /* Ends the final-panel rule. */
+
+/* Positions and prepares each campaign photograph. */
+.panel-image { /* Starts the campaign image rule. */
+    position: absolute; /* Places the image behind the panel content. */
+    inset: 0; /* Stretches the image to all four panel edges. */
+    z-index: -1; /* Keeps the image behind the logo and title. */
+    width: 100%; /* Fills the panel width. */
+    height: 100%; /* Fills the panel height. */
+    object-fit: cover; /* Fills the panel without distorting the image. */
+    opacity: 0; /* Hides the image until the panel is active. */
+    transition: opacity 0.5s ease; /* Fades the image in and out smoothly. */
+} /* Ends the campaign image rule. */
+
+/* Reveals the campaign image on hover and keyboard focus. */
+.panel:hover .panel-image, .panel:focus-visible .panel-image { /* Targets active and keyboard-focused panels. */
+    opacity: 1; /* Makes the campaign image visible. */
+} /* Ends the active image rule. */
+
+/* Positions the AY Studios logo in each panel. */
+.logo { /* Starts the logo rule. */
+    position: absolute; /* Places the logo independently of the title. */
+    top: clamp(20px, 3vw, 36px); /* Aligns the logo with the panel inset. */
+    left: clamp(20px, 3vw, 36px); /* Aligns the logo to the panel's left edge. */
+    z-index: 1; /* Keeps the logo in front of the campaign image. */
+    width: clamp(72px, 8vw, 100px); /* Scales the logo for smaller screens. */
+    height: auto; /* Preserves the logo's original proportions. */
+} /* Ends the logo rule. */
+
+/* Positions and sizes each campaign title. */
+.panel h2 { /* Starts the panel title rule. */
+    position: absolute; /* Anchors the title near the panel's bottom edge. */
+    bottom: clamp(20px, 3vw, 36px); /* Scales the bottom inset with screen size. */
+    left: clamp(20px, 3vw, 36px); /* Aligns the title with the logo. */
+    z-index: 1; /* Keeps the title in front of the campaign image. */
+    font-size: 22px;
+    font-weight: 200; /* Uses the regular font weight. */
+} /* Ends the panel title rule. */
+
+/* Increases title contrast when a panel image is visible. */
+.panel:hover h2, .panel:focus-visible h2 { /* Targets active and keyboard-focused panels. */
+    color: #fff; /* Changes the title to white over the photograph. */
+} /* Ends the active title rule. */
+
+/* Stacks the landing panels on narrow screens. */
+@media (max-width: 700px) { /* Applies the mobile landing-page layout. */
+    .panels { /* Targets the landing-page panel container. */
+        flex-direction: column; /* Places the campaign links one above another. */
+    } /* Ends the mobile panel-container rule. */
+    .panel { /* Targets each mobile campaign link. */
+        flex: 1 1 50%; /* Shares the available height evenly between links. */
+        min-height: 50vh; /* Sets a half-viewport minimum on older browsers. */
+        min-height: 50svh; /* Sets a half-visible-viewport minimum on mobile. */
+        border-right: 0; /* Removes the desktop vertical divider. */
+        border-bottom: 1px solid #d8d8d8; /* Separates stacked panels. */
+    } /* Ends the mobile panel rule. */
+    .panel:last-child { /* Targets the final mobile panel. */
+        border-bottom: 0; /* Removes the divider at the bottom of the page. */
+    } /* Ends the final mobile panel rule. */
+} /* Ends the mobile layout query. */
+
+/* Keeps images and titles visible on touch devices without hover. */
+@media (hover: none) { /* Applies styles on devices without hover input. */
+    .panel-image { /* Targets campaign images on touch devices. */
+        opacity: 1; /* Shows the campaign image without requiring hover. */
+    } /* Ends the touch image rule. */
+    .panel h2 { /* Targets panel titles on touch devices. */
+        color: #fff; /* Keeps titles visible over always-visible images. */
+    } /* Ends the touch title rule. */
+} /* Ends the touch-device query. */
+
+/* Removes image fading when reduced motion is requested. */
+@media (prefers-reduced-motion: reduce) { /* Applies the user's motion preference. */
+    .panel-image { /* Targets the animated campaign image. */
+        transition: none; /* Removes the opacity transition. */
+    } /* Ends the reduced-motion image rule. */
+} /* Ends the reduced-motion query. */
