@@ -461,7 +461,12 @@
         height: min(94dvh, 900px); /* Fits the content within the dynamic viewport. */
         max-height: 94dvh; /* Prevents content from exceeding the screen. */
         overflow-y: auto; /* Allows post details to scroll when they are taller than the screen. */
+        overflow-x: hidden; /* Prevents horizontal scrolling in the mobile modal. */
+        scrollbar-width: none; /* Hides the scrollbar without disabling scrolling. */
     } /* Ends the narrow modal-content rule. */
+    .modal-content::-webkit-scrollbar { /* Targets the mobile modal scrollbar in WebKit browsers. */
+        display: none; /* Hides the scrollbar while preserving touch scrolling. */
+    } /* Ends the narrow modal scrollbar rule. */
     .modal-media { /* Targets the selected media on narrow screens. */
         flex: 0 0 auto; /* Preserves the media's aspect ratio. */
         width: 100%; /* Fills the modal width. */
@@ -488,6 +493,9 @@
         min-height: 320px; /* Preserves room for the caption and footer. */
         height: auto; /* Allows the details to grow with their content. */
     } /* Ends the narrow modal-info rule. */
+    .modal-arrow { /* Targets the previous- and next-post controls on mobile. */
+        display: none; /* Hides the large post-navigation arrows on mobile. */
+    } /* Ends the narrow modal-arrow rule. */
     .modal-prev { /* Targets the previous-post control on small screens. */
         left: 6px; /* Moves the control away from the phone's edge. */
     } /* Ends the narrow previous-post rule. */
@@ -498,6 +506,12 @@
 
 /* Tightens the profile layout on very narrow phones. */
 @media (max-width: 420px) { /* Applies the smallest phone layout. */
+    .modal-content { /* Shrinks the post popup on phone-sized screens. */
+        width: calc(100% - 32px); /* Leaves extra space at the sides of the popup. */
+        max-width: 300px; /* Keeps the popup compact on phones. */
+        height: min(75dvh, 620px); /* Reduces the popup height on phones. */
+        max-height: 75dvh; /* Keeps the popup within the phone viewport. */
+    } /* Ends the narrow-phone modal rule. */
     .profile-top { /* Targets the profile picture and content columns. */
         grid-template-columns: 82px minmax(0, 1fr); /* Shrinks the logo column to protect text width. */
         gap: 12px; /* Reduces the gap between profile columns. */
