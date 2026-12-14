@@ -5,15 +5,20 @@
     padding: 0;
     box-sizing: border-box;
 }
-
-
-/* Grundindstillinger for hele hjemmesiden */
-body {
-    font-family: Arial, Helvetica, sans-serif;
-    background-color: white;
-    color: #222;
+/* Indlæser Monument Grotesk Regular */
+@font-face {
+    font-family: "Monument Grotesk";
+    src: url("fonts/MonumentGrotesk-Regular.woff2") format("woff2");
+    font-weight: 400;
+    font-style: normal;
 }
 
+/* Bruger fonten på hjemmesiden */
+body {
+    font-family: "Monument Grotesk", sans-serif;
+    font-weight: 500;
+    background-color: white;
+}
 
 /* Placering af de to felter ved siden af hinanden */
 .panels {
@@ -83,15 +88,16 @@ body {
 }
 
 
-/* Styling af den lille tekst øverst */
-.small-label {
-    position: relative;
-
-    /* Sørger for, at teksten ligger oven på billedet */
+/* Styling af AY Studios logo */
+.logo {
+    position: absolute;
     z-index: 1;
 
-    font-size: 12px;
-    letter-spacing: 0.04em;
+    top: 28px;
+    left: 28px;
+
+    width: 100px;
+    height: auto;
 }
 
 
