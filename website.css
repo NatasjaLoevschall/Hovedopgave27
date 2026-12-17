@@ -229,25 +229,6 @@
 } /* Afslutter den aktuelle CSS-regel. */
 
 
-
-.pink-section { /* Bestemmer udseendet for .pink-section. */
-    background-color: #F8E3A7; /* Sætter baggrundsfarven: #F8E3A7. */
-    width: 100%; /* Sætter elementets bredde: 100%. */
-    min-height: 600px; /* Sætter elementets mindste højde: 600px. */
-
-    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
-    justify-content: center; /* Fordeler elementerne langs layoutets hovedretning: center. */
-    align-items: center; /* Justerer elementerne på tværs af layoutets retning: center. */
-} /* Afslutter den aktuelle CSS-regel. */
-
-.pink-section img { /* Bestemmer udseendet for .pink-section img. */
-    width: 450px; /* Sætter elementets bredde: 450px. */
-    height: auto; /* Sætter elementets højde: auto. */
-    display: block; /* Bestemmer hvordan elementets indhold placeres: block. */
-} /* Afslutter den aktuelle CSS-regel. */
-
-
-
 .footer { /* Bestemmer udseendet for .footer. */
     padding-top: clamp(48px, 8vw, 90px); /* Sætter CSS-egenskaben padding-top: clamp(48px, 8vw, 90px). */
     font-size: 0.875rem; /* Sætter tekstens størrelse: 0.875rem. */
