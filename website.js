@@ -1,47 +1,47 @@
-// Finds the moving brand-message track in the page.
-const marquee = document.querySelector("#marquee"); // Stores the track element or null when it is absent.
-// Checks whether the visitor prefers reduced motion.
-const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; // Stores the current motion preference.
 
-// Starts the animation only when its required elements exist and motion is allowed.
-if (marquee && !reduceMotion) { // Prevents errors on pages without the marquee and respects accessibility settings.
-    // Finds the original brand-message text.
-    const text = marquee.querySelector(".marquee-text"); // Keeps a reference to the original text for measuring its width.
-    // Continues only when the original message exists.
-    if (text) { // Avoids cloning or animating a missing message.
-        // Creates a second copy so the marquee can loop without an empty gap.
-        const copy = text.cloneNode(true); // Duplicates the original message and its styling.
-        // Hides the duplicate from screen readers.
-        copy.setAttribute("aria-hidden", "true"); // Prevents the same text from being announced twice.
-        // Adds the duplicate after the original message.
-        marquee.append(copy); // Creates a continuous visual track.
-        // Sets the scroll speed in pixels per second.
-        const speed = 250; // Keeps a consistent speed across screen sizes.
-        // Tracks the track's horizontal position.
-        let position = 0; 
+const marquee = document.querySelector("#marquee"); // Finder det nødvendige element på siden.
 
-        let previousTime = 0; 
-        // Defines one frame of the marquee animation.
-        function animate(time) { // Receives the browser's current animation timestamp.
-            // Calculates elapsed seconds and avoids a large first-frame jump.
-            const elapsed = previousTime === 0 ? 0 : (time - previousTime) / 1000; // Converts the timestamp difference into seconds.
-            // Saves this frame's time for the next update.
-            previousTime = time; // Keeps the speed independent of frame rate.
-            // Moves the message to the left.
-            position -= speed * elapsed; // Applies the configured speed over elapsed time.
-            // Measures one original message including its trailing space.
-            const textWidth = text.getBoundingClientRect().width; // Gets the distance needed for a seamless repeat.
-            // Resets the position when the original message has moved out of view.
-            if (textWidth > 0 && Math.abs(position) >= textWidth) { // Guards against an unmeasured or empty message.
-                // Advances the track by one message width.
-                position += textWidth; // Continues the loop without an empty gap.
-            } // Closes the position-reset condition.
-            // Applies the updated horizontal position to the track.
-            marquee.style.transform = `translateX(${position}px)`; // Moves both copies as one continuous strip.
-            // Requests the next animation frame.
-            window.requestAnimationFrame(animate); // Lets the browser schedule the following update efficiently.
-        } // Closes the animation function.
-        // Starts the marquee animation.
-        window.requestAnimationFrame(animate); // Begins the frame-by-frame movement.
-    } // Closes the original-message condition.
-} // Closes the animation and motion-preference condition.
+const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; // Tjekker browserens indstilling for reduceret bevægelse.
+
+
+if (marquee && !reduceMotion) { // Kører kun animationen, hvis båndet findes, og brugeren ikke har valgt mindre bevægelse.
+
+    const text = marquee.querySelector(".marquee-text"); // Henter den oprindelige tekst i bevægelsesbåndet.
+
+    if (text) { // Fortsætter kun, hvis der findes en tekst, der kan kopieres.
+
+        const copy = text.cloneNode(true); // Laver en kopi af teksten, så båndet kan fortsætte uden et tomt mellemrum.
+
+        copy.setAttribute("aria-hidden", "true"); // Skjuler kopien for skærmlæsere, så teksten ikke bliver læst op to gange.
+
+        marquee.append(copy); // Sætter tekstkopien efter originalen, så båndet kan køre i ring.
+
+        const speed = 250; // Bestemmer hvor hurtigt teksten bevæger sig.
+
+        let position = 0; // Holder styr på tekstbåndets vandrette placering.
+
+        let previousTime = 0; // Gemmer tidspunktet fra den forrige animationsramme.
+
+        function animate(time) { // Flytter tekstbåndet lidt for hver animationsramme.
+
+            const elapsed = previousTime === 0 ? 0 : (time - previousTime) / 1000; // Beregner hvor lang tid der er gået siden forrige animationsramme.
+
+            previousTime = time; // Gemmer tidspunktet, så næste rammes tidsforskel kan beregnes.
+
+            position -= speed * elapsed; // Flytter teksten mod venstre med den valgte hastighed.
+
+            const textWidth = text.getBoundingClientRect().width; // Måler tekstens bredde for at lave et jævnt loop.
+
+            if (textWidth > 0 && Math.abs(position) >= textWidth) { // Starter båndet forfra, når teksten er flyttet en hel tekstbredde.
+
+                position += textWidth; // Flytter båndet én tekstbredde frem, så bevægelsen kan fortsætte uden mellemrum.
+            } // Afslutter den aktuelle kodeblok eller hændelseslytter.
+
+            marquee.style.transform = `translateX(${position}px)`; // Flytter hele tekstbåndet til den nye vandrette placering.
+
+            window.requestAnimationFrame(animate); // Beder browseren om at køre animationen igen ved næste skærmopdatering.
+        } // Afslutter den aktuelle kodeblok eller hændelseslytter.
+
+        window.requestAnimationFrame(animate); // Beder browseren om at køre animationen igen ved næste skærmopdatering.
+    } // Afslutter den aktuelle kodeblok eller hændelseslytter.
+} // Afslutter den aktuelle kodeblok eller hændelseslytter.

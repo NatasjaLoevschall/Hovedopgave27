@@ -1,246 +1,246 @@
-<!DOCTYPE html>
-<html lang="da">
+<!DOCTYPE html> <!-- Fortæller browseren, at dokumentet bruger HTML5. -->
+<html lang="da"> <!-- Starter HTML-dokumentet og angiver sproget. -->
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<head> <!-- Samler sidens metadata og ressourcer. -->
+    <meta charset="UTF-8"> <!-- Angiver metadata, som browseren bruger. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"> <!-- Angiver metadata, som browseren bruger. -->
 
-    <title>AY Studios – Website</title>
+    <title>AY Studios – Website</title> <!-- Sætter sidens titel i browserfanen. -->
 
-    <link rel="stylesheet" href="base.css">
-    <link rel="stylesheet" href="website.css">
-    <script src="website.js" defer></script>
-</head>
+    <link rel="stylesheet" href="base.css"> <!-- Henter sidens eksterne typografiark. -->
+    <link rel="stylesheet" href="website.css"> <!-- Henter sidens eksterne typografiark. -->
+    <script src="website.js" defer></script> <!-- Indlæser sidens JavaScript. -->
+</head> <!-- Afslutter head-elementet. -->
 
-<body>
+<body> <!-- Indeholder alt det synlige sideindhold. -->
 
-    <!-- HEADER MED NAVIGATION OG LOGO -->
-    <header class="header">
-        <nav class="site-navigation" aria-label="Hovednavigation">
 
-            <div class="header-left">
-                <a class="shop-link" href="#products">
+    <header class="header"> <!-- Samler sidens indledende indhold. -->
+        <nav class="site-navigation" aria-label="Hovednavigation"> <!-- Samler links til sidens navigation. -->
+
+            <div class="header-left"> <!-- Samler relaterede elementer i en beholder. -->
+                <a class="shop-link" href="#products"> <!-- Opretter et link til den angivne side eller sektion. -->
                     SHOP
-                    <span class="arrow" aria-hidden="true"></span>
-                </a>
-            </div>
+                    <span class="arrow" aria-hidden="true"></span> <!-- Markerer et mindre stykke tekst. -->
+                </a> <!-- Afslutter a-elementet. -->
+            </div> <!-- Afslutter div-elementet. -->
 
-            <a class="header-logo" href="index.html" aria-label="AY Studios – forsiden">
-                <img src="billeder/aylogo.png" alt="">
-            </a>
+            <a class="header-logo" href="index.html" aria-label="AY Studios – forsiden"> <!-- Opretter et link til den angivne side eller sektion. -->
+                <img src="billeder/aylogo.png" alt=""> <!-- Viser et billede og angiver dets kilde og alternative tekst. -->
+            </a> <!-- Afslutter a-elementet. -->
 
-            <div class="header-right" role="group" aria-label="Flere menupunkter">
-                <span lang="en">EN</span>
-                <span>SØG</span>
-                <span>KURV (0)</span>
-            </div>
+            <div class="header-right" role="group" aria-label="Flere menupunkter"> <!-- Samler relaterede elementer i en beholder. -->
+                <span lang="en">EN</span> <!-- Markerer et mindre stykke tekst. -->
+                <span>SØG</span> <!-- Markerer et mindre stykke tekst. -->
+                <span>KURV (0)</span> <!-- Markerer et mindre stykke tekst. -->
+            </div> <!-- Afslutter div-elementet. -->
 
-        </nav>
-    </header>
+        </nav> <!-- Afslutter nav-elementet. -->
+    </header> <!-- Afslutter header-elementet. -->
 
-    <main>
+    <main> <!-- Indeholder sidens vigtigste indhold. -->
 
-        <!-- HERO-SEKTION -->
-        <section class="hero" aria-labelledby="hero-title">
-            <h1 class="visually-hidden" id="hero-title">AY Studios – Follow the sun</h1>
+
+        <section class="hero" aria-labelledby="hero-title"> <!-- Samler indhold, der hører til samme emne. -->
+            <h1 class="visually-hidden" id="hero-title">AY Studios – Follow the sun</h1> <!-- Viser sidens vigtigste overskrift. -->
             <img src="billeder/adamliggerogkigger.png"
                  alt="Model med solbriller i AY Studios-kampagnen">
-        </section>
+        </section> <!-- Afslutter section-elementet. -->
 
-        <!-- PRODUKTSEKTION -->
-        <section class="product-section" id="products" aria-labelledby="products-title">
-            <h2 class="visually-hidden" id="products-title">Solbriller og tasker</h2>
 
-            <ul class="product-list">
-                <li class="product">
-                    <article class="product-card">
-                        <span class="product-label">NEW</span>
-                        <figure class="product-image">
-                            <img src="billeder/Axis.png" alt="Axis 20L-rygsæk i chalk">
-                            <figcaption class="product-info">
-                                <h3>Axis 20L / C25 300</h3>
-                                <p>51-21-145 / Chalk</p>
-                                <p>600,00 kr</p>
-                            </figcaption>
-                        </figure>
-                    </article>
-                </li>
+        <section class="product-section" id="products" aria-labelledby="products-title"> <!-- Samler indhold, der hører til samme emne. -->
+            <h2 class="visually-hidden" id="products-title">Solbriller og tasker</h2> <!-- Viser en overskrift for dette afsnit. -->
 
-                <li class="product">
-                    <article class="product-card">
-                        <span class="product-label">NEW</span>
-                        <figure class="product-image">
-                            <img src="billeder/roam25.png" alt="Roam 25L-rygsæk i sort">
-                            <figcaption class="product-info">
-                                <h3>Axis 25L / T26070</h3>
-                                <p>53-35-9 / Black</p>
-                                <p>800,00 kr</p>
-                            </figcaption>
-                        </figure>
-                    </article>
-                </li>
+            <ul class="product-list"> <!-- Opretter en liste uden nummerering. -->
+                <li class="product"> <!-- Opretter et punkt i listen. -->
+                    <article class="product-card"> <!-- Samler et selvstændigt indholdsområde. -->
+                        <span class="product-label">NEW</span> <!-- Markerer et mindre stykke tekst. -->
+                        <figure class="product-image"> <!-- Samler et billede eller andet visuelt indhold. -->
+                            <img src="billeder/Axis.png" alt="Axis 20L-rygsæk i chalk"> <!-- Viser et billede og angiver dets kilde og alternative tekst. -->
+                            <figcaption class="product-info"> <!-- Viser en beskrivelse af indholdet i figuren. -->
+                                <h3>Axis 20L / C25 300</h3> <!-- Viser en underoverskrift. -->
+                                <p>51-21-145 / Chalk</p> <!-- Viser et tekstafsnit. -->
+                                <p>600,00 kr</p> <!-- Viser et tekstafsnit. -->
+                            </figcaption> <!-- Afslutter figcaption-elementet. -->
+                        </figure> <!-- Afslutter figure-elementet. -->
+                    </article> <!-- Afslutter article-elementet. -->
+                </li> <!-- Afslutter li-elementet. -->
 
-                <li class="product">
-                    <article class="product-card">
-                        <span class="product-label">NEW</span>
-                        <figure class="product-image">
-                            <img src="billeder/roam.png" alt="Roam-solbriller i army green">
-                            <figcaption class="product-info">
-                                <h3>Roam 25L / C26 200</h3>
-                                <p>51-19-142 / Army Green</p>
-                                <p>800,00 kr</p>
-                            </figcaption>
-                        </figure>
-                    </article>
-                </li>
-            </ul>
-        </section>
+                <li class="product"> <!-- Opretter et punkt i listen. -->
+                    <article class="product-card"> <!-- Samler et selvstændigt indholdsområde. -->
+                        <span class="product-label">NEW</span> <!-- Markerer et mindre stykke tekst. -->
+                        <figure class="product-image"> <!-- Samler et billede eller andet visuelt indhold. -->
+                            <img src="billeder/roam25.png" alt="Roam 25L-rygsæk i sort"> <!-- Viser et billede og angiver dets kilde og alternative tekst. -->
+                            <figcaption class="product-info"> <!-- Viser en beskrivelse af indholdet i figuren. -->
+                                <h3>Axis 25L / T26070</h3> <!-- Viser en underoverskrift. -->
+                                <p>53-35-9 / Black</p> <!-- Viser et tekstafsnit. -->
+                                <p>800,00 kr</p> <!-- Viser et tekstafsnit. -->
+                            </figcaption> <!-- Afslutter figcaption-elementet. -->
+                        </figure> <!-- Afslutter figure-elementet. -->
+                    </article> <!-- Afslutter article-elementet. -->
+                </li> <!-- Afslutter li-elementet. -->
 
-        <!-- TEKSTBÅND -->
-        <section class="marquee" aria-label="AY Studios brandbudskab">
-            <div class="marquee-track" id="marquee">
-                <p class="marquee-text">
+                <li class="product"> <!-- Opretter et punkt i listen. -->
+                    <article class="product-card"> <!-- Samler et selvstændigt indholdsområde. -->
+                        <span class="product-label">NEW</span> <!-- Markerer et mindre stykke tekst. -->
+                        <figure class="product-image"> <!-- Samler et billede eller andet visuelt indhold. -->
+                            <img src="billeder/roam.png" alt="Roam-solbriller i army green"> <!-- Viser et billede og angiver dets kilde og alternative tekst. -->
+                            <figcaption class="product-info"> <!-- Viser en beskrivelse af indholdet i figuren. -->
+                                <h3>Roam 25L / C26 200</h3> <!-- Viser en underoverskrift. -->
+                                <p>51-19-142 / Army Green</p> <!-- Viser et tekstafsnit. -->
+                                <p>800,00 kr</p> <!-- Viser et tekstafsnit. -->
+                            </figcaption> <!-- Afslutter figcaption-elementet. -->
+                        </figure> <!-- Afslutter figure-elementet. -->
+                    </article> <!-- Afslutter article-elementet. -->
+                </li> <!-- Afslutter li-elementet. -->
+            </ul> <!-- Afslutter ul-elementet. -->
+        </section> <!-- Afslutter section-elementet. -->
+
+
+        <section class="marquee" aria-label="AY Studios brandbudskab"> <!-- Samler indhold, der hører til samme emne. -->
+            <div class="marquee-track" id="marquee"> <!-- Samler relaterede elementer i en beholder. -->
+                <p class="marquee-text"> <!-- Viser et tekstafsnit. -->
                     ANSVARLIGE PRODUKTER TIL DE FREMTIDIGE REJSER — FOLLOW THE SUN
-                </p>
-            </div>
-        </section>
+                </p> <!-- Afslutter p-elementet. -->
+            </div> <!-- Afslutter div-elementet. -->
+        </section> <!-- Afslutter section-elementet. -->
 
-        <!-- KAMPAGNESEKTION -->
-        <section class="campaign-section" aria-labelledby="campaign-title">
-            <h2 class="visually-hidden" id="campaign-title">Udforsk AY Studios-kampagnen</h2>
 
-            <figure class="campaign-image">
-                <img src="billeder/dina.png" alt="Model i AY Studios-kampagnen">
-            </figure>
+        <section class="campaign-section" aria-labelledby="campaign-title"> <!-- Samler indhold, der hører til samme emne. -->
+            <h2 class="visually-hidden" id="campaign-title">Udforsk AY Studios-kampagnen</h2> <!-- Viser en overskrift for dette afsnit. -->
 
-            <figure class="campaign-image">
-                <img src="billeder/drink.png" alt="Drinks på en solrig rejsedestination">
-            </figure>
+            <figure class="campaign-image"> <!-- Samler et billede eller andet visuelt indhold. -->
+                <img src="billeder/dina.png" alt="Model i AY Studios-kampagnen"> <!-- Viser et billede og angiver dets kilde og alternative tekst. -->
+            </figure> <!-- Afslutter figure-elementet. -->
 
-            <a href="instagram.html" class="explore-button">
+            <figure class="campaign-image"> <!-- Samler et billede eller andet visuelt indhold. -->
+                <img src="billeder/drink.png" alt="Drinks på en solrig rejsedestination"> <!-- Viser et billede og angiver dets kilde og alternative tekst. -->
+            </figure> <!-- Afslutter figure-elementet. -->
+
+            <a href="instagram.html" class="explore-button"> <!-- Opretter et link til den angivne side eller sektion. -->
                 EXPLORE SS27-CAMPAIGN
-                <span class="right-arrow" aria-hidden="true"></span>
-            </a>
-        </section>
+                <span class="right-arrow" aria-hidden="true"></span> <!-- Markerer et mindre stykke tekst. -->
+            </a> <!-- Afslutter a-elementet. -->
+        </section> <!-- Afslutter section-elementet. -->
 
-        <!-- PRODUKTSEKTION MED REJSETASKER -->
-        <section class="product-section" aria-labelledby="travel-products-title">
-            <h2 class="visually-hidden" id="travel-products-title">Rejsetasker</h2>
 
-            <ul class="product-list">
-                <li class="product">
-                    <article class="product-card">
-                        <span class="product-label">NEW</span>
-                        <figure class="product-image">
-                            <img src="billeder/trolley.png" alt="Trolley i sort">
-                            <figcaption class="product-info">
-                                <h3>Trolley / T26070</h3>
-                                <p>53-35-9 / Black</p>
-                                <p>1200,00 kr</p>
-                            </figcaption>
-                        </figure>
-                    </article>
-                </li>
+        <section class="product-section" aria-labelledby="travel-products-title"> <!-- Samler indhold, der hører til samme emne. -->
+            <h2 class="visually-hidden" id="travel-products-title">Rejsetasker</h2> <!-- Viser en overskrift for dette afsnit. -->
 
-                <li class="product">
-                    <article class="product-card">
-                        <span class="product-label">NEW</span>
-                        <figure class="product-image">
-                            <img src="billeder/trolley2.png" alt="Trolley i sandfarve">
-                            <figcaption class="product-info">
-                                <h3>Trolley / T26070</h3>
-                                <p>53-35-9 / Sand</p>
-                                <p>1200,00 kr</p>
-                            </figcaption>
-                        </figure>
-                    </article>
-                </li>
+            <ul class="product-list"> <!-- Opretter en liste uden nummerering. -->
+                <li class="product"> <!-- Opretter et punkt i listen. -->
+                    <article class="product-card"> <!-- Samler et selvstændigt indholdsområde. -->
+                        <span class="product-label">NEW</span> <!-- Markerer et mindre stykke tekst. -->
+                        <figure class="product-image"> <!-- Samler et billede eller andet visuelt indhold. -->
+                            <img src="billeder/trolley.png" alt="Trolley i sort"> <!-- Viser et billede og angiver dets kilde og alternative tekst. -->
+                            <figcaption class="product-info"> <!-- Viser en beskrivelse af indholdet i figuren. -->
+                                <h3>Trolley / T26070</h3> <!-- Viser en underoverskrift. -->
+                                <p>53-35-9 / Black</p> <!-- Viser et tekstafsnit. -->
+                                <p>1200,00 kr</p> <!-- Viser et tekstafsnit. -->
+                            </figcaption> <!-- Afslutter figcaption-elementet. -->
+                        </figure> <!-- Afslutter figure-elementet. -->
+                    </article> <!-- Afslutter article-elementet. -->
+                </li> <!-- Afslutter li-elementet. -->
 
-                <li class="product">
-                    <article class="product-card">
-                        <span class="product-label">NEW</span>
-                        <figure class="product-image">
-                            <img src="billeder/trolley3.png" alt="Trolley i army green">
-                            <figcaption class="product-info">
-                                <h3>Trolley / T26070</h3>
-                                <p>53-35-9 / Army Green</p>
-                                <p>1200,00 kr</p>
-                            </figcaption>
-                        </figure>
-                    </article>
-                </li>
-            </ul>
-        </section>
-        <section class="pink-section">
-            <img src="billeder/followthesungul.svg" alt="Beskrivelse af billedet">
-        </section>
+                <li class="product"> <!-- Opretter et punkt i listen. -->
+                    <article class="product-card"> <!-- Samler et selvstændigt indholdsområde. -->
+                        <span class="product-label">NEW</span> <!-- Markerer et mindre stykke tekst. -->
+                        <figure class="product-image"> <!-- Samler et billede eller andet visuelt indhold. -->
+                            <img src="billeder/trolley2.png" alt="Trolley i sandfarve"> <!-- Viser et billede og angiver dets kilde og alternative tekst. -->
+                            <figcaption class="product-info"> <!-- Viser en beskrivelse af indholdet i figuren. -->
+                                <h3>Trolley / T26070</h3> <!-- Viser en underoverskrift. -->
+                                <p>53-35-9 / Sand</p> <!-- Viser et tekstafsnit. -->
+                                <p>1200,00 kr</p> <!-- Viser et tekstafsnit. -->
+                            </figcaption> <!-- Afslutter figcaption-elementet. -->
+                        </figure> <!-- Afslutter figure-elementet. -->
+                    </article> <!-- Afslutter article-elementet. -->
+                </li> <!-- Afslutter li-elementet. -->
 
-    </main>
+                <li class="product"> <!-- Opretter et punkt i listen. -->
+                    <article class="product-card"> <!-- Samler et selvstændigt indholdsområde. -->
+                        <span class="product-label">NEW</span> <!-- Markerer et mindre stykke tekst. -->
+                        <figure class="product-image"> <!-- Samler et billede eller andet visuelt indhold. -->
+                            <img src="billeder/trolley3.png" alt="Trolley i army green"> <!-- Viser et billede og angiver dets kilde og alternative tekst. -->
+                            <figcaption class="product-info"> <!-- Viser en beskrivelse af indholdet i figuren. -->
+                                <h3>Trolley / T26070</h3> <!-- Viser en underoverskrift. -->
+                                <p>53-35-9 / Army Green</p> <!-- Viser et tekstafsnit. -->
+                                <p>1200,00 kr</p> <!-- Viser et tekstafsnit. -->
+                            </figcaption> <!-- Afslutter figcaption-elementet. -->
+                        </figure> <!-- Afslutter figure-elementet. -->
+                    </article> <!-- Afslutter article-elementet. -->
+                </li> <!-- Afslutter li-elementet. -->
+            </ul> <!-- Afslutter ul-elementet. -->
+        </section> <!-- Afslutter section-elementet. -->
+        <section class="pink-section"> <!-- Samler indhold, der hører til samme emne. -->
+            <img src="billeder/followthesungul.svg" alt="Beskrivelse af billedet"> <!-- Viser et billede og angiver dets kilde og alternative tekst. -->
+        </section> <!-- Afslutter section-elementet. -->
 
-    <!-- FOOTER MED NYHEDSBREV OG LINKS -->
-    <footer class="footer" id="footer">
-        <section class="newsletter" aria-labelledby="newsletter-title">
-            <div class="newsletter-text">
-                <h2 id="newsletter-title">NYHEDSBREV</h2>
-                <p>
+    </main> <!-- Afslutter main-elementet. -->
+
+
+    <footer class="footer" id="footer"> <!-- Samler sidens afsluttende indhold. -->
+        <section class="newsletter" aria-labelledby="newsletter-title"> <!-- Samler indhold, der hører til samme emne. -->
+            <div class="newsletter-text"> <!-- Samler relaterede elementer i en beholder. -->
+                <h2 id="newsletter-title">NYHEDSBREV</h2> <!-- Viser en overskrift for dette afsnit. -->
+                <p> <!-- Viser et tekstafsnit. -->
                     Tilmeld dig vores nyhedsbrev og få inspiration til fri
                     tænkning og dine kommende rejser i livet. Follow the sun.
-                </p>
-            </div>
+                </p> <!-- Afslutter p-elementet. -->
+            </div> <!-- Afslutter div-elementet. -->
 
-            <div class="newsletter-form" role="group" aria-labelledby="newsletter-title">
-                <label for="newsletter-name">Dit navn</label>
-                <input id="newsletter-name" name="name" type="text" autocomplete="name">
+            <div class="newsletter-form" role="group" aria-labelledby="newsletter-title"> <!-- Samler relaterede elementer i en beholder. -->
+                <label for="newsletter-name">Dit navn</label> <!-- Knytter en tekst til et formularfelt. -->
+                <input id="newsletter-name" name="name" type="text" autocomplete="name"> <!-- Opretter et felt, hvor brugeren kan skrive. -->
 
-                <label for="newsletter-email">Din email</label>
-                <input id="newsletter-email" name="email" type="email" autocomplete="email">
+                <label for="newsletter-email">Din email</label> <!-- Knytter en tekst til et formularfelt. -->
+                <input id="newsletter-email" name="email" type="email" autocomplete="email"> <!-- Opretter et felt, hvor brugeren kan skrive. -->
 
-                <p>Ved tilmelding accepterer du vores <span>fortrolighedspolitik</span>.</p>
-                <button type="button">Tilmeld dig</button>
-            </div>
-        </section>
+                <p>Ved tilmelding accepterer du vores <span>fortrolighedspolitik</span>.</p> <!-- Viser et tekstafsnit. -->
+                <button type="button">Tilmeld dig</button> <!-- Opretter en knap, som brugeren kan aktivere. -->
+            </div> <!-- Afslutter div-elementet. -->
+        </section> <!-- Afslutter section-elementet. -->
 
-        <nav class="footer-links" aria-label="Information og sociale medier">
-            <section>
-                <h2>KUNDESERVICE</h2>
-                <ul>
-                    <li><span>Forhandlere</span></li>
-                    <li><span>Kontakt os</span></li>
-                    <li><span>Returordre</span></li>
-                    <li><span>Trustpilot</span></li>
-                    <li><span>Handelsbetingelser</span></li>
-                </ul>
-            </section>
+        <nav class="footer-links" aria-label="Information og sociale medier"> <!-- Samler links til sidens navigation. -->
+            <section> <!-- Samler indhold, der hører til samme emne. -->
+                <h2>KUNDESERVICE</h2> <!-- Viser en overskrift for dette afsnit. -->
+                <ul> <!-- Opretter en liste uden nummerering. -->
+                    <li><span>Forhandlere</span></li> <!-- Opretter et punkt i listen. -->
+                    <li><span>Kontakt os</span></li> <!-- Opretter et punkt i listen. -->
+                    <li><span>Returordre</span></li> <!-- Opretter et punkt i listen. -->
+                    <li><span>Trustpilot</span></li> <!-- Opretter et punkt i listen. -->
+                    <li><span>Handelsbetingelser</span></li> <!-- Opretter et punkt i listen. -->
+                </ul> <!-- Afslutter ul-elementet. -->
+            </section> <!-- Afslutter section-elementet. -->
 
-            <section>
-                <h2>VIRKSOMHEDEN</h2>
-                <ul>
-                    <li><span>Om os</span></li>
-                    <li><span>Presse</span></li>
-                    <li><span>AY Studios X EYDA</span></li>
-                    <li><span>Sitemap</span></li>
-                </ul>
-            </section>
+            <section> <!-- Samler indhold, der hører til samme emne. -->
+                <h2>VIRKSOMHEDEN</h2> <!-- Viser en overskrift for dette afsnit. -->
+                <ul> <!-- Opretter en liste uden nummerering. -->
+                    <li><span>Om os</span></li> <!-- Opretter et punkt i listen. -->
+                    <li><span>Presse</span></li> <!-- Opretter et punkt i listen. -->
+                    <li><span>AY Studios X EYDA</span></li> <!-- Opretter et punkt i listen. -->
+                    <li><span>Sitemap</span></li> <!-- Opretter et punkt i listen. -->
+                </ul> <!-- Afslutter ul-elementet. -->
+            </section> <!-- Afslutter section-elementet. -->
 
-            <section>
-                <h2>ETOS</h2>
-                <ul>
-                    <li><span>Follow the sun</span></li>
-                    <li><span>Ansvarlighed og produktion</span></li>
-                    <li><span>Historier</span></li>
-                </ul>
-            </section>
+            <section> <!-- Samler indhold, der hører til samme emne. -->
+                <h2>ETOS</h2> <!-- Viser en overskrift for dette afsnit. -->
+                <ul> <!-- Opretter en liste uden nummerering. -->
+                    <li><span>Follow the sun</span></li> <!-- Opretter et punkt i listen. -->
+                    <li><span>Ansvarlighed og produktion</span></li> <!-- Opretter et punkt i listen. -->
+                    <li><span>Historier</span></li> <!-- Opretter et punkt i listen. -->
+                </ul> <!-- Afslutter ul-elementet. -->
+            </section> <!-- Afslutter section-elementet. -->
 
-            <section>
-                <h2>FØLG OS</h2>
-                <ul>
-                    <li><a href="instagram.html">Instagram</a></li>
-                    <li><span>LinkedIn</span></li>
-                    <li><span>Facebook</span></li>
-                </ul>
-            </section>
-        </nav>
-    </footer>
+            <section> <!-- Samler indhold, der hører til samme emne. -->
+                <h2>FØLG OS</h2> <!-- Viser en overskrift for dette afsnit. -->
+                <ul> <!-- Opretter en liste uden nummerering. -->
+                    <li><a href="instagram.html">Instagram</a></li> <!-- Opretter et punkt i listen. -->
+                    <li><span>LinkedIn</span></li> <!-- Opretter et punkt i listen. -->
+                    <li><span>Facebook</span></li> <!-- Opretter et punkt i listen. -->
+                </ul> <!-- Afslutter ul-elementet. -->
+            </section> <!-- Afslutter section-elementet. -->
+        </nav> <!-- Afslutter nav-elementet. -->
+    </footer> <!-- Afslutter footer-elementet. -->
 
-</body>
-</html>
+</body> <!-- Afslutter body-elementet. -->
+</html> <!-- Afslutter html-elementet. -->

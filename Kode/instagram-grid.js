@@ -1,190 +1,190 @@
-// Finds every keyboard-accessible post button in the grid.
-const posts = Array.from(document.querySelectorAll(".post")); // Stores the posts in display order for modal navigation.
-// Finds the native dialog used to display a selected post.
-const modal = document.querySelector("#postModal"); // Stores the dialog element.
-// Finds the image element used by image posts.
-const modalImage = document.querySelector("#modalImage"); // Stores the image shown in the modal.
-// Finds the video player used by video posts.
-const modalVideo = document.querySelector("#modalVideo"); // Stores the video shown in the modal.
-// Finds the video source nested inside the player.
-const modalVideoSource = document.querySelector("#modalVideoSource"); // Stores the replaceable video source element.
-// Finds the wrapper that receives video-specific mobile styling.
-const modalMedia = document.querySelector(".modal-media"); // Stores the media region around the selected post.
-// Finds the close button inside the dialog.
-const closeModalButton = document.querySelector("#closeModal"); // Stores the modal close control.
-// Finds the buttons that navigate between posts.
-const nextPostButton = document.querySelector("#nextPost"); // Stores the next-post control.
-const previousPostButton = document.querySelector("#prevPost"); // Stores the previous-post control.
-// Finds the button that navigates between carousel images.
-const nextSlideButton = document.querySelector("#nextSlide"); // Stores the next-image control.
-// Tracks which post is currently open.
-let currentPostIndex = 0; // Starts at the first post until a post is selected.
-// Tracks which image is selected within a carousel.
-let currentSlideIndex = 0; // Starts at the first image in each carousel.
-// Stores all image paths for the currently selected post.
-let currentImages = []; // Remains empty while a video post is selected.
 
-// Wraps a post index so navigation continues at either end of the grid.
-function wrapPostIndex(index) { // Receives a requested post position.
-    // Calculates a positive position even when navigating backward.
-    return (index + posts.length) % posts.length; // Keeps the selected index inside the post list.
-} // Ends the post-index helper.
+const posts = Array.from(document.querySelectorAll(".post")); // Finder alle opslag med klassen .post og samler dem i en liste, så JavaScript kan åbne dem og kende deres rækkefølge.
 
-// Displays the requested image in the current carousel.
-function showSlide(index) { // Receives the zero-based image position.
-    // Saves the selected image position.
-    currentSlideIndex = index; // Keeps keyboard and button navigation synchronized.
-    // Updates the visible image source.
-    modalImage.src = currentImages[currentSlideIndex]; // Displays the selected carousel image.
-    // Shows the image arrow only when there is more than one image.
-    nextSlideButton.style.display = currentImages.length > 1 ? "flex" : "none"; // Hides an unusable arrow on single-image posts.
-} // Ends the carousel display helper.
+const modal = document.querySelector("#postModal"); // Finder dialogvinduet, der åbnes, når man klikker på et opslag.
 
-// Moves forward or backward through the current carousel.
-function changeSlide(direction) { // Receives 1 for next or -1 for previous.
-    // Stops if the current post is not an image carousel.
-    if (currentImages.length < 2) { // Prevents invalid image indexing for single images and videos.
-        return; // Leaves the current media unchanged.
-    } // Ends the carousel guard.
-    // Wraps the new position around the carousel ends.
-    const nextIndex = (currentSlideIndex + direction + currentImages.length) % currentImages.length; // Keeps navigation within the image list.
-    // Displays the newly selected carousel image.
-    showSlide(nextIndex); // Updates both the image and its current index.
-} // Ends the carousel navigation helper.
+const modalImage = document.querySelector("#modalImage"); // Finder billedfeltet inde i dialogvinduet, hvor et opslag kan vises.
 
-// Opens a post in the modal and selects its media.
-function showPost(index) { // Receives the post position to display.
-    // Saves the selected post position while wrapping at the grid edges.
-    currentPostIndex = wrapPostIndex(index); // Makes previous/next post navigation loop.
-    // Selects the post element from the grid.
-    const post = posts[currentPostIndex]; // Reads media data from the selected button.
-    // Reads the post's declared media type.
-    const type = post.dataset.type; // Chooses whether the modal shows an image or video.
-    // Stops any video left from the previous post.
-    modalVideo.pause(); // Prevents background playback while changing posts.
-    // Hides the image carousel arrow until the selected media is known.
-    nextSlideButton.style.display = "none"; // Prevents a stale arrow from appearing on videos.
-    // Resets the carousel position for the selected post.
-    currentSlideIndex = 0; // Starts each image post from its first slide.
-    // Loads the selected post as an image or a video.
-    if (type === "image") { // Handles image posts and image carousels.
-        // Loads the declared carousel list or falls back to the thumbnail source.
-        currentImages = post.dataset.images ? JSON.parse(post.dataset.images) : [post.dataset.src]; // Supports one or many images per post.
-        // Rejects malformed carousel data instead of silently showing an invalid image.
-        if (!Array.isArray(currentImages) || currentImages.length === 0) { // Verifies the configured image list.
-            throw new Error(`Instagram-opslag ${currentPostIndex + 1} mangler gyldige billeder.`); // Reports the broken post configuration.
-        } // Ends the image-list validation.
-        // Removes video-specific sizing from the media wrapper.
-        modalMedia.classList.remove("video-media"); // Restores the image aspect ratio on mobile.
-        // Shows the image and hides the video player.
-        modalImage.style.display = "block"; // Makes the selected image visible.
-        modalVideo.style.display = "none"; // Hides any previously selected video.
-        // Displays the first image and updates the carousel arrow.
-        showSlide(0); // Initializes the current post's image carousel.
-    } else if (type === "video") { // Handles video posts.
-        // Clears image state so keyboard arrows navigate between posts.
-        currentImages = []; // Prevents video posts from being treated as image carousels.
-        // Applies the vertical video ratio on mobile.
-        modalMedia.classList.add("video-media"); // Makes the media wrapper match the video's shape.
-        // Hides the image and shows the video player.
-        modalImage.style.display = "none"; // Removes the previous image from view.
-        modalVideo.style.display = "block"; // Makes the selected video visible.
-        // Uses the selected post's poster when one is provided.
-        if (post.dataset.poster) { // Checks whether the post has a video thumbnail.
-            modalVideo.poster = post.dataset.poster; // Shows the matching thumbnail before playback.
-        } else { // Handles video posts without a poster.
-            modalVideo.removeAttribute("poster"); // Prevents a poster from an earlier video remaining visible.
-        } // Ends the poster selection.
-        // Loads the selected video file into the player.
-        modalVideoSource.src = post.dataset.src; // Points the player to the selected post's video.
-        // Enables continuous playback for each video post.
-        modalVideo.loop = true; // Restarts the video automatically at its end.
-        // Loads the newly assigned source before playback.
-        modalVideo.load(); // Resets the player to the selected video.
-    } else { // Handles unsupported or missing media types.
-        // Reports the invalid post type so it can be corrected.
-        throw new Error(`Ukendt medietype på Instagram-opslag ${currentPostIndex + 1}.`); // Avoids a success-shaped empty modal.
-    } // Ends the media-type selection.
-    // Opens the dialog if it is not already open.
-    if (!modal.open) { // Avoids calling showModal twice during post navigation.
-        modal.showModal(); // Opens the accessible native dialog.
-    } // Ends the dialog-open guard.
-    // Starts video playback in response to the user's post click.
-    if (type === "video") { // Runs playback only for a video post.
-        modalVideo.play().catch(function(error) { // Handles browser or media errors explicitly.
-            console.error("Videoen kunne ikke startes:", error); // Reports playback failures for debugging.
-        }); // Ends the video playback failure handler.
-    } // Ends the video-playback condition.
-} // Ends the post display helper.
+const modalVideo = document.querySelector("#modalVideo"); // Finder videoafspilleren, som bruges, når opslaget er en video.
 
-// Opens the selected grid post when its button is activated.
-posts.forEach(function(post, index) { // Visits each post button and its position.
-    // Connects the button activation to the modal display helper.
-    post.addEventListener("click", function() { // Supports both pointer and keyboard activation.
-        // Opens the post associated with this grid button.
-        showPost(index); // Loads media and opens the dialog.
-    }); // Ends the post activation listener.
-}); // Ends the post-button setup.
+const modalVideoSource = document.querySelector("#modalVideoSource"); // Finder videoens kildeelement, hvor stien til den valgte videofil sættes.
 
-// Moves to the next image when the carousel arrow is activated.
-nextSlideButton.addEventListener("click", function() { // Listens for activation of the image arrow.
-    // Displays the following carousel image.
-    changeSlide(1); // Wraps to the first image when the carousel ends.
-}); // Ends the carousel button listener.
+const modalMedia = document.querySelector(".modal-media"); // Finder beholderen omkring billedet eller videoen, så den kan få det rigtige format.
 
-// Moves to the following post when its navigation button is activated.
-nextPostButton.addEventListener("click", function() { // Listens for the next-post control.
-    // Opens the next post in grid order.
-    showPost(currentPostIndex + 1); // Wraps to the first post after the last.
-}); // Ends the next-post button listener.
+const closeModalButton = document.querySelector("#closeModal"); // Finder krydsknappen, som lukker dialogvinduet.
 
-// Moves to the previous post when its navigation button is activated.
-previousPostButton.addEventListener("click", function() { // Listens for the previous-post control.
-    // Opens the previous post in grid order.
-    showPost(currentPostIndex - 1); // Wraps to the last post before the first.
-}); // Ends the previous-post button listener.
+const nextPostButton = document.querySelector("#nextPost"); // Finder pilen, der åbner næste opslag i rækken.
+const previousPostButton = document.querySelector("#prevPost"); // Finder pilen, der åbner forrige opslag i rækken.
 
-// Closes the dialog when the close button is activated.
-closeModalButton.addEventListener("click", function() { // Listens for the visible close control.
-    // Closes the native dialog and triggers its close event.
-    modal.close(); // Lets the close handler stop video playback.
-}); // Ends the close-button listener.
+const nextSlideButton = document.querySelector("#nextSlide"); // Finder pilen, der skifter mellem billeder i et opslag med flere billeder.
 
-// Stops video playback whenever the native dialog closes.
-modal.addEventListener("close", function() { // Handles the close button, Escape key and scripted closes.
-    // Pauses the video so it cannot play behind the page.
-    modalVideo.pause(); // Stops video playback after the dialog closes.
-}); // Ends the dialog close listener.
+let currentPostIndex = 0; // Gemmer nummeret på det opslag, der vises lige nu; det bruges til at finde næste og forrige opslag.
 
-// Closes the dialog when the user clicks its backdrop.
-modal.addEventListener("click", function(event) { // Checks clicks inside the full-screen dialog.
-    // Ignores clicks on content and controls.
-    if (event.target === modal) { // Runs only when the backdrop itself receives the click.
-        // Closes the dialog and lets the close event pause media.
-        modal.close(); // Returns the visitor to the grid.
-    } // Ends the backdrop-click condition.
-}); // Ends the backdrop-click listener.
+let currentSlideIndex = 0; // Gemmer nummeret på billedet, der vises lige nu i opslagets billedserie.
 
-// Supports previous and next navigation with the keyboard.
-document.addEventListener("keydown", function(event) { // Watches keyboard input while the page is open.
-    // Leaves cursor movement available while typing a comment.
-    if (event.target instanceof HTMLInputElement) { // Avoids hijacking left and right arrows inside the input.
-        return; // Preserves the comment field's normal keyboard behavior.
-    } // Ends the input-focus guard.
-    // Handles navigation only while the post dialog is open.
-    if (modal.open && event.key === "ArrowRight") { // Detects right-arrow navigation in the dialog.
-        // Changes carousel images when the post has multiple images.
-        if (currentImages.length > 1) { // Keeps keyboard behavior aligned with carousel controls.
-            changeSlide(1); // Advances to the following image.
-        } else { // Navigates to another post when no carousel is active.
-            showPost(currentPostIndex + 1); // Advances to the next post.
-        } // Ends right-arrow behavior.
-    } else if (modal.open && event.key === "ArrowLeft") { // Detects left-arrow navigation in the dialog.
-        // Changes carousel images when the post has multiple images.
-        if (currentImages.length > 1) { // Keeps keyboard behavior aligned with carousel controls.
-            changeSlide(-1); // Returns to the preceding image.
-        } else { // Navigates to another post when no carousel is active.
-            showPost(currentPostIndex - 1); // Returns to the previous post.
-        } // Ends left-arrow behavior.
-    } // Ends keyboard navigation.
-}); // Ends the keyboard listener.
+let currentImages = []; // Gemmer filstierne til billederne i det åbne opslag; listen er tom, når opslaget er en video.
+
+
+function wrapPostIndex(index) { // Holder opslagsskiftet inden for listen, så næste efter sidste opslag bliver det første og omvendt.
+
+    return (index + posts.length) % posts.length; // Bruger resten efter division til at lave et gyldigt opslagnummer, også når index er negativt.
+} // Afslutter funktionen, der får opslagsskiftet til at fortsætte rundt i en cirkel.
+
+
+function showSlide(index) { // Viser ét bestemt billede fra det opslag, der allerede er åbent.
+
+    currentSlideIndex = index; // Gemmer billedets nummer, så knapper og piletaster ved, hvilket billede der vises.
+
+    modalImage.src = currentImages[currentSlideIndex]; // Henter billedfilens sti fra listen og sætter den som kilden til billedet i dialogvinduet.
+
+    nextSlideButton.style.display = currentImages.length > 1 ? "flex" : "none"; // Viser pilen, hvis opslaget har flere billeder; ellers skjules pilen, fordi der ikke er noget at bladre til.
+} // Afslutter funktionen, der opdaterer billedet og pilens synlighed.
+
+
+function changeSlide(direction) { // Skifter billedet i det åbne opslag; direction er 1 frem eller -1 tilbage.
+
+    if (currentImages.length < 2) { // Tjekker om der er færre end to billeder, hvor et skift ikke giver mening.
+        return; // Stopper funktionen her, så den ikke prøver at vise et billede, der ikke findes.
+    } // Afslutter tjekket for om opslaget overhovedet har flere billeder.
+
+    const nextIndex = (currentSlideIndex + direction + currentImages.length) % currentImages.length; // Regner nummeret på det næste billede ud og hopper tilbage til starten, hvis man går forbi sidste billede.
+
+    showSlide(nextIndex); // Sender det nye billednummer videre, så det rigtige billede bliver vist.
+} // Afslutter funktionen, der beregner og viser næste eller forrige billede.
+
+
+function showPost(index) { // Åbner opslaget på den ønskede plads i listen og viser dets billeder eller video.
+
+    currentPostIndex = wrapPostIndex(index); // Sikrer først, at opslagets nummer passer til listen, også ved skift forbi listens start eller slutning.
+
+    const post = posts[currentPostIndex]; // Henter selve opslagets knap fra listen; dens data-attributter indeholder mediefilernes oplysninger.
+
+    const type = post.dataset.type; // Læser mærket data-type fra opslagets HTML-knap; mærket fortæller, om opslaget indeholder et billede eller en video.
+
+    modalVideo.pause(); // Sætter en eventuel video fra det forrige opslag på pause, så den ikke fortsætter i baggrunden.
+
+    nextSlideButton.style.display = "none"; // Skjuler billedpilen med det samme, så den ikke kort vises på et opslag uden flere billeder.
+
+    currentSlideIndex = 0; // Starter altid på første billede, når et nyt opslag åbnes.
+
+    if (type === "image") { // Vælger billedvisningen, når opslaget indeholder et billede.
+
+        currentImages = post.dataset.images ? JSON.parse(post.dataset.images) : [post.dataset.src]; // Hvis knappen har en liste med billeder, laves HTML-teksten om til en JavaScript-liste; ellers laves en liste med opslagets ene billedsti.
+
+        if (!Array.isArray(currentImages) || currentImages.length === 0) { // Kontrollerer, at billeddataene faktisk er en liste, og at listen indeholder mindst ét billede.
+            throw new Error(`Instagram-opslag ${currentPostIndex + 1} mangler gyldige billeder.`); // Stopper med en tydelig fejl i stedet for at åbne et tomt eller ødelagt opslag.
+        } // Afslutter kontrollen af billedlisten.
+
+        modalMedia.classList.remove("video-media"); // Fjerner videoens særlige størrelsesformat, så billedet får den normale billedramme.
+
+        modalImage.style.display = "block"; // Gør billedfeltet synligt i dialogvinduet.
+        modalVideo.style.display = "none"; // Skjuler videoafspilleren, så billedet ikke vises sammen med en gammel video.
+
+        showSlide(0); // Viser listens første billede og opdaterer samtidig den aktuelle billedposition.
+    } else if (type === "video") { // Gør klar til at vise video, hvis opslagets type er video.
+
+        currentImages = []; // Tømmer billedlisten, så tastaturstyringen ved, at der ikke er en billedserie at skifte i.
+
+        modalMedia.classList.add("video-media"); // Tilføjer CSS-klassen, der giver medieområdet videoens stående format.
+
+        modalImage.style.display = "none"; // Skjuler billedet fra det forrige opslag.
+        modalVideo.style.display = "block"; // Gør videoafspilleren synlig i dialogvinduet.
+
+        if (post.dataset.poster) { // Tjekker om videoopslaget har et miniaturebillede.
+            modalVideo.poster = post.dataset.poster; // Viser opslagets miniaturebillede, før videoen starter.
+        } else { // Bruges, når opslaget ikke har angivet et miniaturebillede til videoen.
+            modalVideo.removeAttribute("poster"); // Fjerner et eventuelt miniaturebillede fra den forrige video, så det ikke bliver vist ved en fejl.
+        } // Afslutter valget af videoens miniaturebillede.
+
+        modalVideoSource.src = post.dataset.src; // Sætter videoafspillerens kilde til videofilen, der hører til dette opslag.
+
+        modalVideo.loop = true; // Får videoen til automatisk at starte forfra, når den når slutningen.
+
+        modalVideo.load(); // Beder browseren om at hente den nye videofil, som lige er valgt.
+    } else { // Bruges, hvis opslaget hverken er markeret som billede eller video.
+
+        throw new Error(`Ukendt medietype på Instagram-opslag ${currentPostIndex + 1}.`); // Stopper med en tydelig fejl, så en forkert medietype ikke giver et tomt dialogvindue.
+    } // Afslutter valget mellem billede, video og en ugyldig medietype.
+
+    if (!modal.open) { // Tjekker om dialogvinduet er lukket, så showModal ikke kaldes på et vindue, der allerede er åbent.
+        modal.showModal(); // Åbner dialogvinduet oven på siden og viser det valgte opslag.
+    } // Afslutter kontrollen af, om dialogvinduet skal åbnes.
+
+    if (type === "video") { // Starter kun afspilning her, hvis det valgte opslag er en video.
+        modalVideo.play().catch(function(error) { // Beder browseren starte videoen; hvis den ikke kan afspilles, sendes fejlen videre til funktionen nedenunder.
+            console.error("Videoen kunne ikke startes:", error); // Skriver fejlårsagen i udviklerkonsollen, hvis browseren ikke kan afspille videoen.
+        }); // Afslutter fejlhåndteringen for videoafspilningen.
+    } // Afslutter kontrollen af, om opslaget er en video.
+} // Afslutter funktionen, der skifter indholdet i dialogvinduet til et valgt opslag.
+
+
+posts.forEach(function(post, index) { // Går alle opslag igennem ét ad gangen; post er opslaget, og index er dets nummer i listen.
+
+    post.addEventListener("click", function() { // Lytter efter klik på opslagets knap, så et klik kan åbne det.
+
+        showPost(index); // Åbner det opslag, man klikkede på, ved at sende dets nummer til showPost.
+    }); // Afslutter klik-lytteren for dette opslag.
+}); // Afslutter gennemgangen, hvor alle opslag får deres egen klik-lytter.
+
+
+nextSlideButton.addEventListener("click", function() { // Lytter efter klik på pilen til næste billede.
+
+    changeSlide(1); // Sender 1 til funktionen for at bede den gå ét billede frem.
+}); // Afslutter klik-lytteren for næste-billede-pilen.
+
+
+nextPostButton.addEventListener("click", function() { // Lytter efter klik på pilen til næste opslag.
+
+    showPost(currentPostIndex + 1); // Lægger 1 til det aktuelle opslagnummer og åbner dermed det næste opslag.
+}); // Afslutter klik-lytteren for næste-opslag-pilen.
+
+
+previousPostButton.addEventListener("click", function() { // Lytter efter klik på pilen til forrige opslag.
+
+    showPost(currentPostIndex - 1); // Trækker 1 fra det aktuelle opslagnummer og åbner dermed det forrige opslag.
+}); // Afslutter klik-lytteren for forrige-opslag-pilen.
+
+
+closeModalButton.addEventListener("click", function() { // Lytter efter klik på krydsknappen i dialogvinduet.
+
+    modal.close(); // Lukker dialogvinduet; lukningen håndteres også af close-lytteren nedenfor.
+}); // Afslutter klik-lytteren for krydsknappen.
+
+
+modal.addEventListener("close", function() { // Kører hver gang dialogvinduet lukkes, også hvis brugeren trykker Escape.
+
+    modalVideo.pause(); // Stopper videoen, så lyden eller billedet ikke fortsætter, efter dialogvinduet er væk.
+}); // Afslutter lytteren, der rydder op efter lukning af dialogvinduet.
+
+
+modal.addEventListener("click", function(event) { // Lytter efter klik på dialogen for at kunne lukke den via baggrunden.
+
+    if (event.target === modal) { // Tjekker at selve baggrunden blev klikket, ikke billedet, teksten eller en knap inde i dialogen.
+
+        modal.close(); // Lukker dialogvinduet, fordi brugeren klikkede uden for opslagets indhold.
+    } // Afslutter tjekket af, om klikket ramte baggrunden.
+}); // Afslutter klik-lytteren på dialogvinduet.
+
+
+document.addEventListener("keydown", function(event) { // Lytter efter tastetryk på hele siden, så piletasterne kan styre opslaget.
+
+    if (event.target instanceof HTMLInputElement) { // Tjekker om brugeren skriver i et inputfelt, hvor piletasterne skal flytte markøren.
+        return; // Stopper tastaturstyringen her, så piletasterne ikke skifter opslag, mens man skriver.
+    } // Afslutter kontrollen af, om fokus er i et tekstfelt.
+
+    if (modal.open && event.key === "ArrowRight") { // Reagerer kun, hvis dialogvinduet er åbent, og brugeren trykker på højre pil.
+
+        if (currentImages.length > 1) { // Tjekker om opslaget har flere billeder; så skal pilen skifte billede i stedet for opslag.
+            changeSlide(1); // Går til næste billede i det samme opslag.
+        } else { // Bruges, hvis opslaget kun har ét billede eller er en video.
+            showPost(currentPostIndex + 1); // Går i stedet videre til næste opslag.
+        } // Afslutter valget mellem at skifte billede eller opslag med højre pil.
+    } else if (modal.open && event.key === "ArrowLeft") { // Reagerer kun, hvis dialogvinduet er åbent, og brugeren trykker på venstre pil.
+
+        if (currentImages.length > 1) { // Tjekker om opslaget har flere billeder; så skal pilen skifte billede i stedet for opslag.
+            changeSlide(-1); // Går til forrige billede i det samme opslag.
+        } else { // Bruges, hvis opslaget kun har ét billede eller er en video.
+            showPost(currentPostIndex - 1); // Går i stedet tilbage til forrige opslag.
+        } // Afslutter valget mellem at skifte billede eller opslag med venstre pil.
+    } // Afslutter tastaturkontrollen, der kun virker, mens dialogen er åben.
+}); // Afslutter lytteren for tastetryk på siden.

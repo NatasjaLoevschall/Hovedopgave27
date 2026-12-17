@@ -1,439 +1,439 @@
 
-.header { 
-    position: absolute; 
-    inset: 0 0 auto; 
-    z-index: 2; 
-    padding: 18px clamp(16px, 3vw, 42px); 
-    color: #fff; 
-} 
+.header { /* Bestemmer udseendet for .header. */
+    position: absolute; /* Bestemmer hvordan elementet placeres i forhold til nærmeste placerede forælder: absolute. */
+    inset: 0 0 auto; /* Sætter afstandene til elementets kanter: 0 0 auto. */
+    z-index: 2; /* Bestemmer elementets lag foran eller bag andre elementer: 2. */
+    padding: 18px clamp(16px, 3vw, 42px); /* Sætter afstanden inden i elementet: 18px clamp(16px, 3vw, 42px). */
+    color: #fff; /* Sætter tekstens farve: #fff. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-.site-navigation { 
-    display: grid; 
-    grid-template-columns: 1fr auto 1fr; 
-    align-items: center; 
-    min-height: 32px; 
-} 
-
-/* Aligns the shop link on the left. */
-.header-left { /* Starts the left navigation group. */
-    justify-self: start; /* Places the shop link at the start of its column. */
-} /* Ends the left navigation group. */
-
-/* Aligns the shop label and its decorative arrow. */
-.shop-link { /* Starts the shop link rule. */
-    display: inline-flex; /* Places the label and arrow side by side. */
-    align-items: center; /* Aligns the arrow with the text baseline. */
-    gap: 7px; /* Adds space between the label and arrow. */
-    font-size: 0.8rem; /* Matches the other header labels on desktop. */
-    color: inherit; /* Uses the white header text color. */
-    text-decoration: none; /* Removes the browser's link underline. */
-} /* Ends the shop link rule. */
-
-/* Draws the small arrow beside the shop label. */
-.arrow { /* Starts the shop-arrow rule. */
-    width: 6px; /* Sets the arrow's horizontal size. */
-    height: 6px; /* Sets the arrow's vertical size. */
-    border-right: 1px solid currentColor; /* Draws the arrow's right stroke. */
-    border-bottom: 1px solid currentColor; /* Draws the arrow's lower stroke. */
-    transform: rotate(45deg); /* Turns the two strokes into a chevron. */
-    margin-top: -3px; /* Aligns the chevron with the label. */
-} /* Ends the shop-arrow rule. */
-
-/* Centers the logo in the navigation. */
-.header-logo { /* Starts the logo link rule. */
-    display: flex; /* Enables alignment of the logo image. */
-    justify-content: center; /* Centers the logo horizontally. */
-} /* Ends the logo link rule. */
-
-/* Sets a responsive width for the navigation logo. */
-.header-logo img { /* Starts the logo image rule. */
-    width: clamp(90px, 12vw, 140px); /* Scales the logo within practical limits. */
-    height: auto; /* Preserves the logo's original proportions. */
-} /* Ends the logo image rule. */
-
-/* Aligns the right-side navigation labels. */
-.header-right { /* Starts the right navigation group. */
-    display: flex; /* Places labels in a row. */
-    justify-content: flex-end; /* Aligns labels to the right edge. */
-    gap: clamp(10px, 2vw, 24px); /* Adjusts spacing to screen width. */
-    font-size: 0.8rem; /* Keeps secondary labels visually quiet. */
-} /* Ends the right navigation group. */
-
-/* Fills the first viewport with the hero photograph. */
-.hero { /* Starts the hero section rule. */
-    height: 100vh; /* Provides a viewport-height fallback. */
-    height: 100svh; /* Uses the visible mobile viewport height. */
-    min-height: 480px; /* Keeps the hero usable on short screens. */
-} /* Ends the hero section rule. */
-
-/* Makes the hero image cover the entire hero section. */
-.hero img { /* Starts the hero image rule. */
-    display: block; /* Removes the inline image baseline gap. */
-    width: 100%; /* Fills the hero width. */
-    height: 100%; /* Fills the hero height. */
-    object-fit: cover; /* Crops the image without stretching it. */
-} /* Ends the hero image rule. */
-
-/* Displays products in a three-column grid. */
-.product-section { /* Starts each product section rule. */
-    background: #f5f5f5; /* Gives product photographs a neutral background. */
-} /* Ends the product section rule. */
-
-/* Creates a responsive row of product cards. */
-.product-list { /* Starts the product list layout. */
-    display: grid; /* Places product cards in a grid. */
-    grid-template-columns: repeat(3, minmax(0, 1fr)); /* Creates three equal desktop columns. */
-    list-style: none; /* Removes list bullets from the product grid. */
-} /* Ends the product list layout. */
-
-/* Separates neighboring product cards. */
-.product { /* Starts each product list item rule. */
-    min-width: 0; /* Allows the product column to shrink without overflow. */
-    border-right: 5px solid #fff; /* Creates a narrow gutter between cards. */
-} /* Ends each product list item rule. */
-
-/* Anchors each new-arrival label to its own product card. */
-.product-card { /* Starts the product-card rule. */
-    position: relative; /* Keeps the label inside the product card, not the page header. */
-} /* Ends the product-card rule. */
-
-/* Removes the separator from the last product in each row. */
-.product:last-child { /* Targets the final product list item. */
-    border-right: 0; /* Prevents an extra edge after the final card. */
-} /* Ends the final product rule. */
-
-/* Creates a square image area for each product. */
-.product-image { /* Starts the product figure rule. */
-    position: relative; /* Anchors the label and caption to the photograph. */
-    aspect-ratio: 1 / 1; /* Keeps product photographs square. */
-    overflow: hidden; /* Clips the image to the square area. */
-    background: #f5f5f5; /* Fills any gaps around the product image. */
-} /* Ends the product figure rule. */
-
-/* Fills each product photograph area. */
-.product-image > img { /* Targets the direct image inside a product figure. */
-    width: 100%; /* Fills the figure width. */
-    height: 100%; /* Fills the figure height. */
-    object-fit: cover; /* Crops photographs without distorting them. */
-} /* Ends the product image rule. */
-
-/* Positions the new-arrival label over its product image. */
-.product-label { /* Starts the product label rule. */
-    position: absolute; /* Layers the label over the product photograph. */
-    top: 15px; /* Places the label near the top edge. */
-    left: 18px; /* Places the label near the left edge. */
-    z-index: 1; /* Keeps the label above the photograph. */
-    font-size: 0.875rem; /* Sets a compact label size. */
-} /* Ends the product label rule. */
-
-/* Positions product names, details and prices over the image. */
-.product-info { /* Starts the product caption rule. */
-    position: absolute; /* Anchors the caption at the bottom of the photograph. */
-    right: 12px; /* Keeps the caption inside the right edge. */
-    bottom: 18px; /* Places the caption near the bottom edge. */
-    left: 18px; /* Aligns the caption with the product label. */
-    z-index: 1; /* Keeps product details above the photograph. */
-    color: #232323; /* Gives the product details a dark foreground. */
-    font-size: 0.8rem; /* Sets a compact caption size. */
-    line-height: 1.25; /* Keeps product lines close together. */
-    font-family: "Monument Grotesk Semi-Mono";
-    src: url("fonts/ABCMonumentGroteskSemiMono.woff2") format("woff2");
-} /* Ends the product caption rule. */
-
-/* Adds a little emphasis to product names. */
-.product-info h3 { /* Targets each product title. */
-    margin: 0; /* Removes the heading's default outer spacing. */
-    font-size: 0.8rem; /* Sets a compact caption size. */
-    font-weight: 400;
-    font-style: normal;
-} /* Ends the product-title rule. */
-
-/* Removes default paragraph spacing from product details. */
-.product-info p { /* Targets size, color and price details. */
-    margin: 0; /* Keeps the caption compact. */
-} /* Ends the product-details rule. */
+.site-navigation { /* Bestemmer udseendet for .site-navigation. */
+    display: grid; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet i et gitter: grid. */
+    grid-template-columns: 1fr auto 1fr; /* Bestemmer antallet og størrelsen på gitterets kolonner: 1fr auto 1fr. */
+    align-items: center; /* Justerer elementerne på tværs af layoutets retning: center. */
+    min-height: 32px; /* Sætter elementets mindste højde: 32px. */
+} /* Afslutter den aktuelle CSS-regel. */
 
 
-/* Creates a spacious viewport for the moving brand message. */
-.marquee { /* Starts the brand-message section rule. */
-    display: flex; /* Vertically centers the moving track. */
-    align-items: center; /* Centers the track within the section. */
-    width: 100%; /* Uses the full page width. */
-    min-height: clamp(280px, 42vw, 600px); /* Scales section height with the screen. */
-    overflow: hidden; /* Clips the moving message at the viewport edges. */
-    background: #fff; /* Keeps the brand-message section white. */
-} /* Ends the brand-message section rule. */
+.header-left { /* Bestemmer udseendet for .header-left. */
+    justify-self: start; /* Sætter CSS-egenskaben justify-self: start. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Keeps the original message and its copy in one moving row. */
-.marquee-track { /* Starts the moving text track rule. */
-    display: flex; /* Places repeated messages side by side. */
-    width: max-content; /* Sizes the track to its text content. */
-    will-change: transform; /* Optimizes the animated transform. */
-} /* Ends the moving text track rule. */
 
-/* Styles the brand message at a responsive size. */
-.marquee-text { /* Starts the brand-message text rule. */
-    flex: none; /* Prevents the text from shrinking inside the track. */
-    padding-right: 50vw; /* Leaves space before the repeated copy. */
-    font-size: clamp(2rem, 5vw, 3.5rem); /* Scales the message across screen widths. */
-    font-weight: 400; /* Uses the regular font weight. */
-    white-space: nowrap; /* Keeps the message on one line. */
-} /* Ends the brand-message text rule. */
+.shop-link { /* Bestemmer udseendet for .shop-link. */
+    display: inline-flex; /* Bestemmer hvordan elementets indhold placeres: inline-flex. */
+    align-items: center; /* Justerer elementerne på tværs af layoutets retning: center. */
+    gap: 7px; /* Sætter afstanden mellem elementerne: 7px. */
+    font-size: 0.8rem; /* Sætter tekstens størrelse: 0.8rem. */
+    color: inherit; /* Sætter tekstens farve: inherit. */
+    text-decoration: none; /* Bestemmer tekstens dekoration: none. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Places campaign photographs in two equal columns. */
-.campaign-section { /* Starts the campaign section rule. */
-    position: relative; /* Anchors the campaign link over the images. */
-    display: grid; /* Creates the side-by-side image layout. */
-    grid-template-columns: repeat(2, minmax(0, 1fr)); /* Gives each image half the section width. */
-    width: 100%; /* Makes the image pair span the full available viewport width. */
-    height: 800px; /* Sets the side-by-side campaign images to 900 pixels high. */
-    min-height: 350px; /* Preserves enough image height on shorter screens. */
-    overflow: hidden; /* Clips campaign images to their grid cells. */
-} /* Ends the campaign section rule. */
 
-/* Fills each campaign image cell. */
-.campaign-image { /* Starts the campaign figure rule. */
-    min-width: 0; /* Prevents a figure from forcing the grid wider. */
-    overflow: hidden; /* Crops images within their own cells. */
-} /* Ends the campaign figure rule. */
+.arrow { /* Bestemmer udseendet for .arrow. */
+    width: 6px; /* Sætter elementets bredde: 6px. */
+    height: 6px; /* Sætter elementets højde: 6px. */
+    border-right: 1px solid currentColor; /* Sætter elementets højre kant: 1px solid currentColor. */
+    border-bottom: 1px solid currentColor; /* Sætter elementets nederste kant: 1px solid currentColor. */
+    transform: rotate(45deg); /* Flytter eller ændrer elementets form: rotate(45deg). */
+    margin-top: -3px; /* Sætter CSS-egenskaben margin-top: -3px. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Crops each campaign photograph to fill its cell. */
-.campaign-image img { /* Starts the campaign image rule. */
-    width: 100%; /* Fills the figure width. */
-    height: 100%; /* Fills the figure height. */
-    object-fit: cover; /* Crops without distorting the photograph. */
-    object-position: center top; /* Shows the top part of each source image. */
-} /* Ends the campaign image rule. */
 
-/* Positions the campaign link above both photographs. */
-.explore-button { /* Starts the campaign link rule. */
-    position: absolute; /* Places the link over the campaign images. */
-    top: 25px; /* Sets the link's top inset. */
-    right: 30px; /* Sets the link's right inset. */
-    z-index: 1; /* Keeps the link above the photographs. */
-    display: inline-flex; /* Places the link text and arrow in a row. */
-    align-items: center; /* Vertically aligns the arrow with the text. */
-    gap: 8px; /* Separates the text from its decorative arrow. */
-    color: #fff; /* Keeps the link readable over the photographs. */
-    font-size: 0.8125rem; /* Sets a compact campaign-link size. */
-    text-decoration: none; /* Removes the browser's link underline. */
-} /* Ends the campaign link rule. */
+.header-logo { /* Bestemmer udseendet for .header-logo. */
+    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
+    justify-content: center; /* Fordeler elementerne langs layoutets hovedretning: center. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Draws the campaign link's right-facing arrow. */
-.right-arrow { /* Starts the campaign-arrow rule. */
-    width: 7px; /* Sets the arrow's horizontal size. */
-    height: 7px; /* Sets the arrow's vertical size. */
-    border-top: 1px solid currentColor; /* Draws the upper arrow stroke. */
-    border-right: 1px solid currentColor; /* Draws the right arrow stroke. */
-    transform: rotate(45deg); /* Turns the strokes into a chevron. */
-} /* Ends the campaign-arrow rule. */
+
+.header-logo img { /* Bestemmer udseendet for .header-logo img. */
+    width: clamp(90px, 12vw, 140px); /* Sætter elementets bredde: clamp(90px, 12vw, 140px). */
+    height: auto; /* Sætter elementets højde: auto. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.header-right { /* Bestemmer udseendet for .header-right. */
+    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
+    justify-content: flex-end; /* Fordeler elementerne langs layoutets hovedretning: flex-end. */
+    gap: clamp(10px, 2vw, 24px); /* Sætter afstanden mellem elementerne: clamp(10px, 2vw, 24px). */
+    font-size: 0.8rem; /* Sætter tekstens størrelse: 0.8rem. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.hero { /* Bestemmer udseendet for .hero. */
+    height: 100vh; /* Sætter elementets højde: 100vh. */
+    height: 100svh; /* Sætter elementets højde: 100svh. */
+    min-height: 480px; /* Sætter elementets mindste højde: 480px. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.hero img { /* Bestemmer udseendet for .hero img. */
+    display: block; /* Bestemmer hvordan elementets indhold placeres: block. */
+    width: 100%; /* Sætter elementets bredde: 100%. */
+    height: 100%; /* Sætter elementets højde: 100%. */
+    object-fit: cover; /* Bestemmer hvordan billedet tilpasses sin ramme uden at strække billedet: cover. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.product-section { /* Bestemmer udseendet for .product-section. */
+    background: #f5f5f5; /* Sætter elementets baggrund: #f5f5f5. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.product-list { /* Bestemmer udseendet for .product-list. */
+    display: grid; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet i et gitter: grid. */
+    grid-template-columns: repeat(3, minmax(0, 1fr)); /* Bestemmer antallet og størrelsen på gitterets kolonner: repeat(3, minmax(0, 1fr)). */
+    list-style: none; /* Bestemmer udseendet på listens markeringer: none. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.product { /* Bestemmer udseendet for .product. */
+    min-width: 0; /* Sætter elementets mindste bredde: 0. */
+    border-right: 5px solid #fff; /* Sætter elementets højre kant: 5px solid #fff. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.product-card { /* Bestemmer udseendet for .product-card. */
+    position: relative; /* Bestemmer hvordan elementet placeres i forhold til elementets normale placering: relative. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.product:last-child { /* Bestemmer udseendet for .product:last-child. */
+    border-right: 0; /* Sætter elementets højre kant: 0. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.product-image { /* Bestemmer udseendet for .product-image. */
+    position: relative; /* Bestemmer hvordan elementet placeres i forhold til elementets normale placering: relative. */
+    aspect-ratio: 1 / 1; /* Bestemmer forholdet mellem bredde og højde: 1 / 1. */
+    overflow: hidden; /* Bestemmer hvad der sker med indhold uden for elementet ved at skjule det, der rager ud: hidden. */
+    background: #f5f5f5; /* Sætter elementets baggrund: #f5f5f5. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.product-image > img { /* Bestemmer udseendet for .product-image > img. */
+    width: 100%; /* Sætter elementets bredde: 100%. */
+    height: 100%; /* Sætter elementets højde: 100%. */
+    object-fit: cover; /* Bestemmer hvordan billedet tilpasses sin ramme uden at strække billedet: cover. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.product-label { /* Bestemmer udseendet for .product-label. */
+    position: absolute; /* Bestemmer hvordan elementet placeres i forhold til nærmeste placerede forælder: absolute. */
+    top: 15px; /* Sætter afstanden fra toppen: 15px. */
+    left: 18px; /* Sætter afstanden fra venstre side: 18px. */
+    z-index: 1; /* Bestemmer elementets lag foran eller bag andre elementer: 1. */
+    font-size: 0.875rem; /* Sætter tekstens størrelse: 0.875rem. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.product-info { /* Bestemmer udseendet for .product-info. */
+    position: absolute; /* Bestemmer hvordan elementet placeres i forhold til nærmeste placerede forælder: absolute. */
+    right: 12px; /* Sætter afstanden fra højre side: 12px. */
+    bottom: 18px; /* Sætter afstanden fra bunden: 18px. */
+    left: 18px; /* Sætter afstanden fra venstre side: 18px. */
+    z-index: 1; /* Bestemmer elementets lag foran eller bag andre elementer: 1. */
+    color: #232323; /* Sætter tekstens farve: #232323. */
+    font-size: 0.8rem; /* Sætter tekstens størrelse: 0.8rem. */
+    line-height: 1.25; /* Sætter afstanden mellem tekstlinjer: 1.25. */
+    font-family: "Monument Grotesk Semi-Mono"; /* Vælger skrifttypen: "Monument Grotesk Semi-Mono". */
+    src: url("fonts/ABCMonumentGroteskSemiMono.woff2") format("woff2"); /* Sætter CSS-egenskaben src: url("fonts/ABCMonumentGroteskSemiMono.woff2") format("woff2"). */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.product-info h3 { /* Bestemmer udseendet for .product-info h3. */
+    margin: 0; /* Sætter afstanden uden om elementet: 0. */
+    font-size: 0.8rem; /* Sætter tekstens størrelse: 0.8rem. */
+    font-weight: 400; /* Sætter tekstens tykkelse: 400. */
+    font-style: normal; /* Sætter CSS-egenskaben font-style: normal. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.product-info p { /* Bestemmer udseendet for .product-info p. */
+    margin: 0; /* Sætter afstanden uden om elementet: 0. */
+} /* Afslutter den aktuelle CSS-regel. */
 
 
 
-.pink-section {
-    background-color: #F8E3A7;
-    width: 100%;
-    min-height: 600px;
-
-    display: flex;
-    justify-content: center;
-    align-items: center;
-}
-
-.pink-section img {
-    width: 450px;
-    height: auto;
-    display: block;
-}
+.marquee { /* Bestemmer udseendet for .marquee. */
+    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
+    align-items: center; /* Justerer elementerne på tværs af layoutets retning: center. */
+    width: 100%; /* Sætter elementets bredde: 100%. */
+    min-height: clamp(280px, 42vw, 600px); /* Sætter elementets mindste højde: clamp(280px, 42vw, 600px). */
+    overflow: hidden; /* Bestemmer hvad der sker med indhold uden for elementet ved at skjule det, der rager ud: hidden. */
+    background: #fff; /* Sætter elementets baggrund: #fff. */
+} /* Afslutter den aktuelle CSS-regel. */
 
 
-/* Gives the footer a consistent type style and top inset. */
-.footer { /* Starts the footer rule. */
-    padding-top: clamp(48px, 8vw, 90px); /* Scales the space above footer content. */
-    font-size: 0.875rem; /* Sets a compact footer text size. */
-} /* Ends the footer rule. */
+.marquee-track { /* Bestemmer udseendet for .marquee-track. */
+    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
+    width: max-content; /* Sætter elementets bredde: max-content. */
+    will-change: transform; /* Sætter CSS-egenskaben will-change: transform. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Displays newsletter content in two balanced columns. */
-.newsletter { /* Starts the newsletter layout rule. */
-    display: grid; /* Creates text and input columns. */
-    grid-template-columns: repeat(2, minmax(0, 1fr)); /* Gives both columns equal width. */
-    gap: 30px; /* Separates the newsletter columns. */
-    min-height: 420px; /* Reserves room for the newsletter content. */
-    padding: clamp(24px, 4vw, 50px); /* Scales inner spacing with viewport width. */
-} /* Ends the newsletter layout rule. */
 
-/* Limits the newsletter introduction line length. */
-.newsletter-text { /* Starts the newsletter introduction rule. */
-    max-width: 450px; /* Keeps paragraph lines comfortably readable. */
-} /* Ends the newsletter introduction rule. */
+.marquee-text { /* Bestemmer udseendet for .marquee-text. */
+    flex: none; /* Bestemmer hvordan elementet vokser og krymper i flex-layoutet: none. */
+    padding-right: 50vw; /* Sætter CSS-egenskaben padding-right: 50vw. */
+    font-size: clamp(2rem, 5vw, 3.5rem); /* Sætter tekstens størrelse: clamp(2rem, 5vw, 3.5rem). */
+    font-weight: 400; /* Sætter tekstens tykkelse: 400. */
+    white-space: nowrap; /* Bestemmer hvordan mellemrum og linjeskift håndteres: nowrap. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Adds space between the newsletter title and its text. */
-.newsletter-text h2 { /* Targets the newsletter heading. */
-    margin-bottom: 24px; /* Separates the heading from the description. */
-    font-size: inherit; /* Matches the surrounding footer text size. */
-} /* Ends the newsletter heading rule. */
 
-/* Arranges newsletter labels, fields and button vertically. */
-.newsletter-form { /* Starts the newsletter control group rule. */
-    display: flex; /* Enables a vertical control layout. */
-    flex-direction: column; /* Stacks labels and controls top to bottom. */
-    gap: 12px; /* Separates adjacent form controls. */
-    width: 100%; /* Uses the available newsletter column width. */
-    max-width: 450px; /* Keeps the controls from becoming too wide. */
-} /* Ends the newsletter control group rule. */
+.campaign-section { /* Bestemmer udseendet for .campaign-section. */
+    position: relative; /* Bestemmer hvordan elementet placeres i forhold til elementets normale placering: relative. */
+    display: grid; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet i et gitter: grid. */
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* Bestemmer antallet og størrelsen på gitterets kolonner: repeat(2, minmax(0, 1fr)). */
+    width: 100%; /* Sætter elementets bredde: 100%. */
+    height: 800px; /* Sætter elementets højde: 800px. */
+    min-height: 350px; /* Sætter elementets mindste højde: 350px. */
+    overflow: hidden; /* Bestemmer hvad der sker med indhold uden for elementet ved at skjule det, der rager ud: hidden. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Styles newsletter text and email fields consistently. */
-.newsletter-form input { /* Targets both newsletter inputs. */
-    width: 100%; /* Fills the available control-group width. */
-    border: 0; /* Removes the browser's default input border. */
-    border-bottom: 1px solid #222; /* Uses a simple underline as the field boundary. */
-    border-radius: 0; /* Prevents browser-specific rounded input corners. */
-    padding: 10px 0; /* Makes the input easier to use. */
-    background: transparent; /* Keeps the input background consistent with the footer. */
-} /* Ends the newsletter input rule. */
 
-/* Adds breathing room to the privacy notice. */
-.newsletter-form p { /* Targets the newsletter privacy note. */
-    margin: 10px 0; /* Separates the note from nearby controls. */
-} /* Ends the newsletter privacy-note rule. */
+.campaign-image { /* Bestemmer udseendet for .campaign-image. */
+    min-width: 0; /* Sætter elementets mindste bredde: 0. */
+    overflow: hidden; /* Bestemmer hvad der sker med indhold uden for elementet ved at skjule det, der rager ud: hidden. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Styles the policy text without implying an unconfigured link. */
-.newsletter-form p span { /* Targets the plain-text policy label. */
-    text-decoration: underline; /* Preserves the existing visual cue. */
-    text-underline-offset: 2px; /* Separates the underline from the letters. */
-} /* Ends the policy-label rule. */
 
-/* Styles the newsletter action button. */
-.newsletter-form button { /* Targets the newsletter button. */
-    border: 0; /* Removes the browser's default button border. */
-    padding: 16px; /* Makes the button easy to tap. */
-    background: #111; /* Gives the button a high-contrast background. */
-    color: #fff; /* Keeps the button label readable. */
-    cursor: pointer; /* Indicates that the button is interactive. */
-} /* Ends the newsletter button rule. */
+.campaign-image img { /* Bestemmer udseendet for .campaign-image img. */
+    width: 100%; /* Sætter elementets bredde: 100%. */
+    height: 100%; /* Sætter elementets højde: 100%. */
+    object-fit: cover; /* Bestemmer hvordan billedet tilpasses sin ramme uden at strække billedet: cover. */
+    object-position: center top; /* Bestemmer billedets placering i rammen: center top. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Separates the footer navigation from the newsletter. */
-.footer-links { /* Starts the footer navigation layout. */
-    display: grid; /* Places footer groups in columns. */
-    grid-template-columns: repeat(4, minmax(0, 1fr)); /* Creates four equal desktop groups. */
-    gap: 30px; /* Adds space between footer groups. */
-    border-top: 1px solid #222; /* Separates navigation from newsletter content. */
-    padding: 40px clamp(24px, 5vw, 60px); /* Adds responsive footer insets. */
-} /* Ends the footer navigation layout. */
 
-/* Styles footer group headings. */
-.footer-links h2 { /* Targets headings within footer navigation groups. */
-    margin-bottom: 22px; /* Separates headings from their lists. */
-    font-size: inherit; /* Matches the surrounding footer type size. */
-    font-weight: 400; /* Keeps headings visually understated. */
-} /* Ends the footer heading rule. */
+.explore-button { /* Bestemmer udseendet for .explore-button. */
+    position: absolute; /* Bestemmer hvordan elementet placeres i forhold til nærmeste placerede forælder: absolute. */
+    top: 25px; /* Sætter afstanden fra toppen: 25px. */
+    right: 30px; /* Sætter afstanden fra højre side: 30px. */
+    z-index: 1; /* Bestemmer elementets lag foran eller bag andre elementer: 1. */
+    display: inline-flex; /* Bestemmer hvordan elementets indhold placeres: inline-flex. */
+    align-items: center; /* Justerer elementerne på tværs af layoutets retning: center. */
+    gap: 8px; /* Sætter afstanden mellem elementerne: 8px. */
+    color: #fff; /* Sætter tekstens farve: #fff. */
+    font-size: 0.8125rem; /* Sætter tekstens størrelse: 0.8125rem. */
+    text-decoration: none; /* Bestemmer tekstens dekoration: none. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Removes list markers from footer navigation lists. */
-.footer-links ul { /* Targets every footer link list. */
-    list-style: none; /* Removes default bullets. */
-} /* Ends the footer list rule. */
 
-/* Adds consistent spacing between footer list items. */
-.footer-links li { /* Targets each footer list item. */
-    margin-bottom: 6px; /* Separates adjacent footer labels. */
-} /* Ends the footer list-item rule. */
+.right-arrow { /* Bestemmer udseendet for .right-arrow. */
+    width: 7px; /* Sætter elementets bredde: 7px. */
+    height: 7px; /* Sætter elementets højde: 7px. */
+    border-top: 1px solid currentColor; /* Sætter elementets øverste kant: 1px solid currentColor. */
+    border-right: 1px solid currentColor; /* Sætter elementets højre kant: 1px solid currentColor. */
+    transform: rotate(45deg); /* Flytter eller ændrer elementets form: rotate(45deg). */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Gives the working footer link a clear hover treatment. */
-.footer-links a { /* Targets configured footer links. */
-    color: inherit; /* Uses the footer's text color. */
-    text-decoration: none; /* Removes the default link underline. */
-} /* Ends the footer link rule. */
 
-/* Underlines the working footer link when hovered or focused. */
-.footer-links a:hover, .footer-links a:focus-visible { /* Targets pointer and keyboard interaction. */
-    text-decoration: underline; /* Indicates the link's interactive state. */
-} /* Ends the footer link interaction rule. */
 
-/* Adapts product rows, campaign images and footer to tablet widths. */
-@media (max-width: 800px) { /* Applies the tablet layout changes. */
-    .product-list { /* Targets both product lists. */
-        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Displays two products per row. */
-    } /* Ends the tablet product-list rule. */
-    .product:nth-child(2n) { /* Targets the final card in each tablet row. */
-        border-right: 0; /* Removes an unnecessary row-edge separator. */
-    } /* Ends the tablet product separator rule. */
-    .footer-links { /* Targets the footer navigation groups. */
-        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Displays two footer groups per row. */
-        row-gap: 36px; /* Separates the two rows of footer groups. */
-    } /* Ends the tablet footer rule. */
-} /* Ends the tablet media query. */
+.pink-section { /* Bestemmer udseendet for .pink-section. */
+    background-color: #F8E3A7; /* Sætter baggrundsfarven: #F8E3A7. */
+    width: 100%; /* Sætter elementets bredde: 100%. */
+    min-height: 600px; /* Sætter elementets mindste højde: 600px. */
 
-/* Stacks major sections and navigation cleanly on phones. */
-@media (max-width: 600px) { /* Applies the phone layout changes. */
-    .header { /* Targets the overlaid header. */
-        padding: 14px 16px; /* Reduces header insets on narrow screens. */
-    } /* Ends the phone header rule. */
-    .header-right { /* Targets the compact right header labels. */
-        gap: 8px; /* Prevents the labels from wrapping too early. */
-        font-size: 0.65rem; /* Fits secondary labels on small screens. */
-    } /* Ends the phone right-navigation rule. */
-    .shop-link { /* Targets the shop link on phones. */
-        font-size: 0.65rem; /* Matches the other compact header labels. */
-    } /* Ends the phone shop-link rule. */
-    .header-right span:nth-child(2) { /* Targets the non-functional search label on phones. */
-        display: none; /* Frees room for the logo and remaining header labels. */
-    } /* Ends the phone search-label rule. */
-    .header-logo img { /* Targets the centered logo. */
-        width: clamp(72px, 20vw, 100px); /* Shrinks the logo on narrow screens. */
-    } /* Ends the phone logo rule. */
-    .hero { /* Targets the top campaign image. */
-        min-height: 520px; /* Preserves space for the campaign image on phones. */
-    } /* Ends the phone hero rule. */
-    .product-list { /* Targets each product grid. */
-        grid-template-columns: 1fr; /* Shows one product per row on phones. */
-    } /* Ends the phone product-list rule. */
-    .product { /* Targets each phone product card. */
-        border-right: 0; /* Removes desktop column separators. */
-        border-bottom: 4px solid #fff; /* Separates vertically stacked products. */
-    } /* Ends the phone product rule. */
-    .product:last-child { /* Targets the final card in each product list. */
-        border-bottom: 0; /* Removes the separator after the last product. */
-    } /* Ends the final phone product rule. */
-    .product-image { /* Targets each product photograph on phones. */
-        aspect-ratio: 4 / 5; /* Gives mobile product images a taller crop. */
-    } /* Ends the phone product-image rule. */
-    .campaign-section { /* Targets the campaign photo section. */
-        grid-template-columns: 1fr; /* Stacks campaign images vertically. */
-        height: auto; /* Lets the shorter image frames determine the section height. */
-        min-height: 0; /* Lets the stacked content determine section height. */
-    } /* Ends the phone campaign layout rule. */
-    .campaign-image { /* Targets each stacked campaign image. */
-        aspect-ratio: 4 / 3; /* Keeps each mobile campaign image wide and less tall. */
-    } /* Ends the phone campaign figure rule. */
-    .campaign-image img { /* Targets each mobile campaign photograph. */
-        height: 100%; /* Fills the fixed-ratio image frame. */
-    } /* Ends the phone campaign image rule. */
-    .explore-button { /* Targets the campaign link above the images. */
-        top: 18px; /* Reduces its top inset on phones. */
-        right: 16px; /* Reduces its right inset on phones. */
-        font-size: 0.75rem; /* Fits the label into a narrow viewport. */
-    } /* Ends the phone campaign-link rule. */
-    .newsletter { /* Targets the newsletter section. */
-        grid-template-columns: 1fr; /* Stacks its description and controls. */
-        min-height: 0; /* Removes the desktop minimum height. */
-        gap: 28px; /* Separates the stacked content. */
-    } /* Ends the phone newsletter rule. */
-    .footer-links { /* Targets the footer navigation groups. */
-        gap: 28px 18px; /* Adds balanced spacing for two columns. */
-        padding: 30px 24px; /* Reduces footer insets on phones. */
-    } /* Ends the phone footer rule. */
-} /* Ends the phone media query. */
+    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
+    justify-content: center; /* Fordeler elementerne langs layoutets hovedretning: center. */
+    align-items: center; /* Justerer elementerne på tværs af layoutets retning: center. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Gives very narrow screens a single-column footer. */
-@media (max-width: 360px) { /* Applies the smallest phone layout. */
-    .footer-links { /* Targets the footer navigation. */
-        grid-template-columns: 1fr; /* Stacks footer groups to avoid cramped text. */
-    } /* Ends the narrow-phone footer rule. */
-} /* Ends the narrow-phone media query. */
+.pink-section img { /* Bestemmer udseendet for .pink-section img. */
+    width: 450px; /* Sætter elementets bredde: 450px. */
+    height: auto; /* Sætter elementets højde: auto. */
+    display: block; /* Bestemmer hvordan elementets indhold placeres: block. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Stops the continuous marquee when reduced motion is requested. */
-@media (prefers-reduced-motion: reduce) { /* Applies the user's motion preference. */
-    .marquee-track { /* Targets the moving message track. */
-        transform: none !important; /* Keeps the message stationary. */
-    } /* Ends the reduced-motion marquee rule. */
-} /* Ends the reduced-motion media query. */
+
+
+.footer { /* Bestemmer udseendet for .footer. */
+    padding-top: clamp(48px, 8vw, 90px); /* Sætter CSS-egenskaben padding-top: clamp(48px, 8vw, 90px). */
+    font-size: 0.875rem; /* Sætter tekstens størrelse: 0.875rem. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.newsletter { /* Bestemmer udseendet for .newsletter. */
+    display: grid; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet i et gitter: grid. */
+    grid-template-columns: repeat(2, minmax(0, 1fr)); /* Bestemmer antallet og størrelsen på gitterets kolonner: repeat(2, minmax(0, 1fr)). */
+    gap: 30px; /* Sætter afstanden mellem elementerne: 30px. */
+    min-height: 420px; /* Sætter elementets mindste højde: 420px. */
+    padding: clamp(24px, 4vw, 50px); /* Sætter afstanden inden i elementet: clamp(24px, 4vw, 50px). */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.newsletter-text { /* Bestemmer udseendet for .newsletter-text. */
+    max-width: 450px; /* Begrænser elementets største bredde: 450px. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.newsletter-text h2 { /* Bestemmer udseendet for .newsletter-text h2. */
+    margin-bottom: 24px; /* Sætter CSS-egenskaben margin-bottom: 24px. */
+    font-size: inherit; /* Sætter tekstens størrelse: inherit. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.newsletter-form { /* Bestemmer udseendet for .newsletter-form. */
+    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
+    flex-direction: column; /* Bestemmer retningen på elementerne i flex-layoutet: column. */
+    gap: 12px; /* Sætter afstanden mellem elementerne: 12px. */
+    width: 100%; /* Sætter elementets bredde: 100%. */
+    max-width: 450px; /* Begrænser elementets største bredde: 450px. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.newsletter-form input { /* Bestemmer udseendet for .newsletter-form input. */
+    width: 100%; /* Sætter elementets bredde: 100%. */
+    border: 0; /* Sætter elementets kant: 0. */
+    border-bottom: 1px solid #222; /* Sætter elementets nederste kant: 1px solid #222. */
+    border-radius: 0; /* Afrunder elementets hjørner: 0. */
+    padding: 10px 0; /* Sætter afstanden inden i elementet: 10px 0. */
+    background: transparent; /* Sætter elementets baggrund: transparent. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.newsletter-form p { /* Bestemmer udseendet for .newsletter-form p. */
+    margin: 10px 0; /* Sætter afstanden uden om elementet: 10px 0. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.newsletter-form p span { /* Bestemmer udseendet for .newsletter-form p span. */
+    text-decoration: underline; /* Bestemmer tekstens dekoration: underline. */
+    text-underline-offset: 2px; /* Sætter CSS-egenskaben text-underline-offset: 2px. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.newsletter-form button { /* Bestemmer udseendet for .newsletter-form button. */
+    border: 0; /* Sætter elementets kant: 0. */
+    padding: 16px; /* Sætter afstanden inden i elementet: 16px. */
+    background: #111; /* Sætter elementets baggrund: #111. */
+    color: #fff; /* Sætter tekstens farve: #fff. */
+    cursor: pointer; /* Bestemmer musemarkørens udseende: pointer. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.footer-links { /* Bestemmer udseendet for .footer-links. */
+    display: grid; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet i et gitter: grid. */
+    grid-template-columns: repeat(4, minmax(0, 1fr)); /* Bestemmer antallet og størrelsen på gitterets kolonner: repeat(4, minmax(0, 1fr)). */
+    gap: 30px; /* Sætter afstanden mellem elementerne: 30px. */
+    border-top: 1px solid #222; /* Sætter elementets øverste kant: 1px solid #222. */
+    padding: 40px clamp(24px, 5vw, 60px); /* Sætter afstanden inden i elementet: 40px clamp(24px, 5vw, 60px). */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.footer-links h2 { /* Bestemmer udseendet for .footer-links h2. */
+    margin-bottom: 22px; /* Sætter CSS-egenskaben margin-bottom: 22px. */
+    font-size: inherit; /* Sætter tekstens størrelse: inherit. */
+    font-weight: 400; /* Sætter tekstens tykkelse: 400. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.footer-links ul { /* Bestemmer udseendet for .footer-links ul. */
+    list-style: none; /* Bestemmer udseendet på listens markeringer: none. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.footer-links li { /* Bestemmer udseendet for .footer-links li. */
+    margin-bottom: 6px; /* Sætter CSS-egenskaben margin-bottom: 6px. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.footer-links a { /* Bestemmer udseendet for .footer-links a. */
+    color: inherit; /* Sætter tekstens farve: inherit. */
+    text-decoration: none; /* Bestemmer tekstens dekoration: none. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.footer-links a:hover, .footer-links a:focus-visible { /* Bestemmer udseendet for .footer-links a:hover, .footer-links a:focus-visible. */
+    text-decoration: underline; /* Bestemmer tekstens dekoration: underline. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+@media (max-width: 800px) { /* Bruger disse regler, når (max-width: 800px). */
+    .product-list { /* Bestemmer udseendet for .product-list. */
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Bestemmer antallet og størrelsen på gitterets kolonner: repeat(2, minmax(0, 1fr)). */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .product:nth-child(2n) { /* Bestemmer udseendet for .product:nth-child(2n). */
+        border-right: 0; /* Sætter elementets højre kant: 0. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .footer-links { /* Bestemmer udseendet for .footer-links. */
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Bestemmer antallet og størrelsen på gitterets kolonner: repeat(2, minmax(0, 1fr)). */
+        row-gap: 36px; /* Sætter afstanden mellem rækkerne: 36px. */
+    } /* Afslutter den aktuelle CSS-regel. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+@media (max-width: 600px) { /* Bruger disse regler, når (max-width: 600px). */
+    .header { /* Bestemmer udseendet for .header. */
+        padding: 14px 16px; /* Sætter afstanden inden i elementet: 14px 16px. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .header-right { /* Bestemmer udseendet for .header-right. */
+        gap: 8px; /* Sætter afstanden mellem elementerne: 8px. */
+        font-size: 0.65rem; /* Sætter tekstens størrelse: 0.65rem. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .shop-link { /* Bestemmer udseendet for .shop-link. */
+        font-size: 0.65rem; /* Sætter tekstens størrelse: 0.65rem. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .header-right span:nth-child(2) { /* Bestemmer udseendet for .header-right span:nth-child(2). */
+        display: none; /* Bestemmer hvordan elementets indhold placeres og skjuler elementet: none. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .header-logo img { /* Bestemmer udseendet for .header-logo img. */
+        width: clamp(72px, 20vw, 100px); /* Sætter elementets bredde: clamp(72px, 20vw, 100px). */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .hero { /* Bestemmer udseendet for .hero. */
+        min-height: 520px; /* Sætter elementets mindste højde: 520px. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .product-list { /* Bestemmer udseendet for .product-list. */
+        grid-template-columns: 1fr; /* Bestemmer antallet og størrelsen på gitterets kolonner: 1fr. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .product { /* Bestemmer udseendet for .product. */
+        border-right: 0; /* Sætter elementets højre kant: 0. */
+        border-bottom: 4px solid #fff; /* Sætter elementets nederste kant: 4px solid #fff. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .product:last-child { /* Bestemmer udseendet for .product:last-child. */
+        border-bottom: 0; /* Sætter elementets nederste kant: 0. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .product-image { /* Bestemmer udseendet for .product-image. */
+        aspect-ratio: 4 / 5; /* Bestemmer forholdet mellem bredde og højde: 4 / 5. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .campaign-section { /* Bestemmer udseendet for .campaign-section. */
+        grid-template-columns: 1fr; /* Bestemmer antallet og størrelsen på gitterets kolonner: 1fr. */
+        height: auto; /* Sætter elementets højde: auto. */
+        min-height: 0; /* Sætter elementets mindste højde: 0. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .campaign-image { /* Bestemmer udseendet for .campaign-image. */
+        aspect-ratio: 4 / 3; /* Bestemmer forholdet mellem bredde og højde: 4 / 3. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .campaign-image img { /* Bestemmer udseendet for .campaign-image img. */
+        height: 100%; /* Sætter elementets højde: 100%. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .explore-button { /* Bestemmer udseendet for .explore-button. */
+        top: 18px; /* Sætter afstanden fra toppen: 18px. */
+        right: 16px; /* Sætter afstanden fra højre side: 16px. */
+        font-size: 0.75rem; /* Sætter tekstens størrelse: 0.75rem. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .newsletter { /* Bestemmer udseendet for .newsletter. */
+        grid-template-columns: 1fr; /* Bestemmer antallet og størrelsen på gitterets kolonner: 1fr. */
+        min-height: 0; /* Sætter elementets mindste højde: 0. */
+        gap: 28px; /* Sætter afstanden mellem elementerne: 28px. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .footer-links { /* Bestemmer udseendet for .footer-links. */
+        gap: 28px 18px; /* Sætter afstanden mellem elementerne: 28px 18px. */
+        padding: 30px 24px; /* Sætter afstanden inden i elementet: 30px 24px. */
+    } /* Afslutter den aktuelle CSS-regel. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+@media (max-width: 360px) { /* Bruger disse regler, når (max-width: 360px). */
+    .footer-links { /* Bestemmer udseendet for .footer-links. */
+        grid-template-columns: 1fr; /* Bestemmer antallet og størrelsen på gitterets kolonner: 1fr. */
+    } /* Afslutter den aktuelle CSS-regel. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+@media (prefers-reduced-motion: reduce) { /* Bruger disse regler, når (prefers-reduced-motion: reduce). */
+    .marquee-track { /* Bestemmer udseendet for .marquee-track. */
+        transform: none !important; /* Flytter eller ændrer elementets form: none !important. */
+    } /* Afslutter den aktuelle CSS-regel. */
+} /* Afslutter den aktuelle CSS-regel. */

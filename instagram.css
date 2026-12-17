@@ -1,529 +1,529 @@
-/* Centers the profile and preserves the requested space above the grid. */
-.instagram-profile { /* Starts the profile-header layout. */
-    width: calc(100% - 32px); /* Leaves a safe inset on narrow screens. */
-    max-width: 700px; /* Keeps the profile section compact on desktop. */
-    margin: 30px auto 50px; /* Centers the profile and separates it from the grid. */
-} /* Ends the profile-header layout. */
 
-/* Places the circular logo beside the profile details. */
-.profile-top { /* Starts the profile information grid. */
-    display: grid; /* Places the image and account details in columns. */
-    grid-template-columns: minmax(110px, 190px) minmax(0, 1fr); /* Allows the logo column to shrink on small screens. */
-    align-items: center; /* Vertically aligns the logo and account details. */
-    gap: clamp(16px, 3vw, 25px); /* Scales the gap between the profile columns. */
-} /* Ends the profile information grid. */
+.instagram-profile { /* Bestemmer udseendet for .instagram-profile. */
+    width: calc(100% - 32px); /* Sætter elementets bredde: calc(100% - 32px). */
+    max-width: 700px; /* Begrænser elementets største bredde: 700px. */
+    margin: 30px auto 50px; /* Sætter afstanden uden om elementet: 30px auto 50px. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Creates the round border around the profile logo. */
-.profile-picture { /* Starts the profile logo frame. */
-    width: 100%; /* Fills the available logo column. */
-    max-width: 190px; /* Prevents the logo from becoming oversized. */
-    aspect-ratio: 1; /* Keeps the logo frame square. */
-    padding: 3px; /* Separates the image from the outline. */
-    border: 1px solid #e5e5e5; /* Draws a subtle circular outline. */
-    border-radius: 50%; /* Rounds the frame into a circle. */
-    background: #fff; /* Keeps the frame interior white. */
-} /* Ends the profile logo frame. */
 
-/* Centers and clips the profile logo inside its frame. */
-.profile-picture-inner { /* Starts the inner profile image frame. */
-    display: flex; /* Enables two-axis image centering. */
-    width: 100%; /* Fills the outer logo frame. */
-    height: 100%; /* Fills the outer logo frame vertically. */
-    align-items: center; /* Centers the logo vertically. */
-    justify-content: center; /* Centers the logo horizontally. */
-    overflow: hidden; /* Clips the image to the circular frame. */
-    border-radius: 50%; /* Keeps the inner frame circular. */
-} /* Ends the inner profile image frame. */
+.profile-top { /* Bestemmer udseendet for .profile-top. */
+    display: grid; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet i et gitter: grid. */
+    grid-template-columns: minmax(110px, 190px) minmax(0, 1fr); /* Bestemmer antallet og størrelsen på gitterets kolonner: minmax(110px, 190px) minmax(0, 1fr). */
+    align-items: center; /* Justerer elementerne på tværs af layoutets retning: center. */
+    gap: clamp(16px, 3vw, 25px); /* Sætter afstanden mellem elementerne: clamp(16px, 3vw, 25px). */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Fits the brand logo inside the circular profile image. */
-.profile-picture-inner img { /* Targets the logo inside its frame. */
-    width: 85%; /* Leaves white space around the logo. */
-    height: 85%; /* Preserves room around the logo vertically. */
-    object-fit: contain; /* Keeps the logo's full shape visible. */
-} /* Ends the profile logo image rule. */
 
-/* Aligns the account name and decorative settings symbol. */
-.profile-header { /* Starts the profile title row. */
-    display: flex; /* Places the account name and symbol in a row. */
-    align-items: center; /* Aligns both items vertically. */
-    gap: 12px; /* Separates the account name from the symbol. */
-} /* Ends the profile title row. */
+.profile-picture { /* Bestemmer udseendet for .profile-picture. */
+    width: 100%; /* Sætter elementets bredde: 100%. */
+    max-width: 190px; /* Begrænser elementets største bredde: 190px. */
+    aspect-ratio: 1; /* Bestemmer forholdet mellem bredde og højde: 1. */
+    padding: 3px; /* Sætter afstanden inden i elementet: 3px. */
+    border: 1px solid #e5e5e5; /* Sætter elementets kant: 1px solid #e5e5e5. */
+    border-radius: 50%; /* Afrunder elementets hjørner: 50%. */
+    background: #fff; /* Sætter elementets baggrund: #fff. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Styles the account name without default heading spacing. */
-.profile-header h1 { /* Targets the profile's main heading. */
-    min-width: 0; /* Allows the heading to shrink in narrow columns. */
-    margin: 0; /* Removes browser-default heading spacing. */
-    overflow-wrap: anywhere; /* Prevents the long account name from overflowing. */
-    font-size: clamp(1.05rem, 3vw, 1.5rem); /* Scales the account name to screen width. */
-    font-weight: 500; /* Keeps the profile title visually balanced. */
-} /* Ends the profile heading rule. */
 
-/* Adds space around the short brand line under the username. */
-.profile-content > p { /* Targets the direct brand-description paragraph. */
-    margin: 12px 0; /* Separates the brand line from adjacent profile content. */
-} /* Ends the brand-description spacing rule. */
+.profile-picture-inner { /* Bestemmer udseendet for .profile-picture-inner. */
+    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
+    width: 100%; /* Sætter elementets bredde: 100%. */
+    height: 100%; /* Sætter elementets højde: 100%. */
+    align-items: center; /* Justerer elementerne på tværs af layoutets retning: center. */
+    justify-content: center; /* Fordeler elementerne langs layoutets hovedretning: center. */
+    overflow: hidden; /* Bestemmer hvad der sker med indhold uden for elementet ved at skjule det, der rager ud: hidden. */
+    border-radius: 50%; /* Afrunder elementets hjørner: 50%. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Arranges profile totals in a responsive row. */
-.profile-stats { /* Starts the profile statistics list. */
-    display: flex; /* Places the statistics side by side. */
-    flex-wrap: wrap; /* Allows totals to wrap on narrow screens. */
-    gap: 8px 20px; /* Adds row and column spacing between totals. */
-    margin: 15px 0 25px; /* Separates statistics from nearby profile content. */
-    padding: 0; /* Removes description-list browser spacing. */
-    font-size: 0.875rem; /* Keeps statistics compact. */
-} /* Ends the profile statistics list. */
 
-/* Places each statistic value beside its label. */
-.profile-stats div { /* Targets a value-label pair. */
-    display: flex; /* Places the value and label in a row. */
-    gap: 4px; /* Adds a small space between value and label. */
-    flex-direction: row-reverse; /* Shows the numeric value before its description. */
-} /* Ends each profile statistic pair. */
+.profile-picture-inner img { /* Bestemmer udseendet for .profile-picture-inner img. */
+    width: 85%; /* Sætter elementets bredde: 85%. */
+    height: 85%; /* Sætter elementets højde: 85%. */
+    object-fit: contain; /* Bestemmer hvordan billedet tilpasses sin ramme: contain. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Removes default description-list spacing. */
-.profile-stats dt, .profile-stats dd { /* Targets statistic terms and descriptions. */
-    margin: 0; /* Prevents browser-default description-list offsets. */
-} /* Ends the statistic-list spacing rule. */
 
-/* Styles the profile category label. */
-.profile-description > span { /* Targets the category above the description. */
-    color: #737373; /* Distinguishes the category from the main text. */
-} /* Ends the profile category rule. */
+.profile-header { /* Bestemmer udseendet for .profile-header. */
+    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
+    align-items: center; /* Justerer elementerne på tværs af layoutets retning: center. */
+    gap: 12px; /* Sætter afstanden mellem elementerne: 12px. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Adds a small gap around the brand description. */
-.profile-description p { /* Targets the brand description paragraph. */
-    margin: 5px 0; /* Separates the description from adjacent text. */
-} /* Ends the brand description spacing rule. */
 
-/* Keeps the website label compact. */
-.profile-description strong { /* Targets the profile website text. */
-    font-size: 0.875rem; /* Reduces emphasis compared with the username. */
-} /* Ends the profile website text rule. */
+.profile-header h1 { /* Bestemmer udseendet for .profile-header h1. */
+    min-width: 0; /* Sætter elementets mindste bredde: 0. */
+    margin: 0; /* Sætter afstanden uden om elementet: 0. */
+    overflow-wrap: anywhere; /* Sætter CSS-egenskaben overflow-wrap: anywhere. */
+    font-size: clamp(1.05rem, 3vw, 1.5rem); /* Sætter tekstens størrelse: clamp(1.05rem, 3vw, 1.5rem). */
+    font-weight: 500; /* Sætter tekstens tykkelse: 500. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Places the profile actions side by side. */
-.profile-buttons { /* Starts the profile action layout. */
-    display: flex; /* Places the follow and message buttons in one row. */
-    gap: 10px; /* Separates the two buttons. */
-    width: 100%; /* Fills the profile width. */
-    margin-top: 30px; /* Separates actions from the profile details. */
-} /* Ends the profile action layout. */
 
-/* Styles the profile action buttons consistently. */
-.profile-buttons button { /* Targets follow and message controls. */
-    flex: 1; /* Gives both controls equal width. */
-    min-width: 0; /* Allows controls to shrink on mobile. */
-    padding: 14px; /* Creates a comfortable touch target. */
-    border: 0; /* Removes browser-default button borders. */
-    border-radius: 12px; /* Rounds the button corners. */
-    background: #f0f0f3; /* Gives both actions a subtle background. */
-    cursor: pointer; /* Indicates that the controls are interactive. */
-} /* Ends the profile action button rule. */
+.profile-content > p { /* Bestemmer udseendet for .profile-content > p. */
+    margin: 12px 0; /* Sætter afstanden uden om elementet: 12px 0. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Displays the posts as a four-column grid on larger screens. */
-.instagram-grid { /* Starts the Instagram post-grid layout. */
-    display: grid; /* Arranges post buttons in rows and columns. */
-    grid-template-columns: repeat(4, minmax(0, 1fr)); /* Creates four equal desktop columns. */
-    gap: 2px; /* Separates adjacent post thumbnails. */
-    width: 100%; /* Uses all available page width. */
-    max-width: 1200px; /* Keeps the full grid from becoming too wide. */
-    margin: 0 auto 30px; /* Centers the grid and adds space below it. */
-    padding: 2px; /* Adds a narrow inset around the thumbnails. */
-} /* Ends the Instagram post-grid layout. */
 
-/* Makes each post button a portrait-shaped thumbnail. */
-.post { /* Starts the individual post button rule. */
-    position: relative; /* Anchors any post overlays to the thumbnail. */
-    display: block; /* Lets the button fill its grid cell. */
-    width: 100%; /* Fills the available grid-cell width. */
-    min-width: 0; /* Allows the button to shrink without grid overflow. */
-    padding: 0; /* Removes browser-default button padding. */
-    overflow: hidden; /* Clips each thumbnail to its fixed ratio. */
-    border: 0; /* Removes browser-default button borders. */
-    background: transparent; /* Keeps the grid background visible around the image. */
-    aspect-ratio: 3 / 4; /* Matches the requested 1080-by-1440 post ratio. */
-    cursor: pointer; /* Indicates that the post opens in a modal. */
-} /* Ends the individual post button rule. */
+.profile-stats { /* Bestemmer udseendet for .profile-stats. */
+    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
+    flex-wrap: wrap; /* Bestemmer om elementerne må gå om på næste linje: wrap. */
+    gap: 8px 20px; /* Sætter afstanden mellem elementerne: 8px 20px. */
+    margin: 15px 0 25px; /* Sætter afstanden uden om elementet: 15px 0 25px. */
+    padding: 0; /* Sætter afstanden inden i elementet: 0. */
+    font-size: 0.875rem; /* Sætter tekstens størrelse: 0.875rem. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Fills each post thumbnail without distorting its image. */
-.post img { /* Targets the image inside a post button. */
-    display: block; /* Removes the inline image baseline gap. */
-    width: 100%; /* Fills the thumbnail width. */
-    height: 100%; /* Fills the thumbnail height. */
-    object-fit: cover; /* Crops the image to the post ratio. */
-} /* Ends the post thumbnail image rule. */
 
-/* Styles the native dialog as a full-screen dimmed backdrop. */
-.post-modal { /* Starts the post dialog rule. */
-    position: fixed; /* Anchors the dialog to the viewport. */
-    inset: 0; /* Stretches the dialog across the viewport. */
-    display: none; /* Hides the dialog until it is opened. */
-    align-items: center; /* Centers the post content vertically. */
-    justify-content: center; /* Centers the post content horizontally. */
-    width: 100%; /* Fills the viewport width. */
-    height: 100vh; /* Provides a full-height fallback. */
-    height: 100dvh; /* Fills the dynamic mobile viewport. */
-    max-width: none; /* Removes the browser's default dialog width limit. */
-    max-height: none; /* Removes the browser's default dialog height limit. */
-    margin: auto; /* Centers the full-screen dialog box. */
-    padding: 24px; /* Keeps the post content away from the screen edges. */
-    overflow: hidden; /* Clips the dark overlay to the viewport. */
-    border: 0; /* Removes the browser's default dialog border. */
-    background: rgb(0 0 0 / 70%); /* Dims the page behind the post. */
-    color: #222; /* Sets the dialog's default foreground color. */
-} /* Ends the post dialog rule. */
+.profile-stats div { /* Bestemmer udseendet for .profile-stats div. */
+    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
+    gap: 4px; /* Sætter afstanden mellem elementerne: 4px. */
+    flex-direction: row-reverse; /* Bestemmer retningen på elementerne i flex-layoutet: row-reverse. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Shows the dialog only while it is open. */
-.post-modal[open] { /* Targets the native dialog's open state. */
-    display: flex; /* Enables centered dialog-content alignment. */
-} /* Ends the open-dialog rule. */
 
-/* Leaves the dialog's own dim layer in control of the backdrop. */
-.post-modal::backdrop { /* Targets the browser's native dialog backdrop. */
-    background: transparent; /* Prevents a second overlay from darkening the page. */
-} /* Ends the dialog-backdrop rule. */
+.profile-stats dt, .profile-stats dd { /* Bestemmer udseendet for .profile-stats dt, .profile-stats dd. */
+    margin: 0; /* Sætter afstanden uden om elementet: 0. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Places media and post details side by side in the modal. */
-.modal-content { /* Starts the modal content layout. */
-    display: flex; /* Places media and information in adjacent columns. */
-    width: max-content; /* Lets the media and info determine the content width. */
-    max-width: 95vw; /* Keeps the dialog content inside the viewport. */
-    height: min(85vh, 960px); /* Limits the desktop modal height. */
-    overflow: hidden; /* Clips overflowing content to the modal bounds. */
-    background: #fff; /* Gives the post details a white surface. */
-} /* Ends the modal content layout. */
 
-/* Centers selected media and provides its dark background. */
-.modal-media { /* Starts the modal media region. */
-    position: relative; /* Anchors the image carousel arrow over the media. */
-    display: flex; /* Centers the selected image or video. */
-    flex: 0 1 auto; /* Allows media width to fit its aspect ratio. */
-    align-items: center; /* Centers the media vertically. */
-    justify-content: center; /* Centers the media horizontally. */
-    min-width: 0; /* Allows the media region to shrink if necessary. */
-    height: 100%; /* Matches the modal content height. */
-    overflow: hidden; /* Clips media and controls to the media region. */
-    background: #111; /* Fills letterboxed areas with a dark color. */
-} /* Ends the modal media region. */
+.profile-description > span { /* Bestemmer udseendet for .profile-description > span. */
+    color: #737373; /* Sætter tekstens farve: #737373. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Fits image posts to the modal's portrait image ratio. */
-.modal-media img { /* Targets the selected image in the modal. */
-    width: auto; /* Lets the image preserve its natural width. */
-    height: 100%; /* Scales the image to the modal height. */
-    aspect-ratio: 3 / 4; /* Matches the portrait Instagram image shape. */
-    object-fit: contain; /* Shows the full image without cropping. */
-} /* Ends the modal image rule. */
 
-/* Fits videos to a vertical social-video ratio. */
-.modal-media video { /* Targets the selected video in the modal. */
-    width: auto; /* Lets the video preserve its natural width. */
-    height: 100%; /* Scales the video to the modal height. */
-    aspect-ratio: 9 / 16; /* Keeps vertical videos in their original format. */
-    object-fit: contain; /* Shows the full video without cropping. */
-} /* Ends the modal video rule. */
+.profile-description p { /* Bestemmer udseendet for .profile-description p. */
+    margin: 5px 0; /* Sætter afstanden uden om elementet: 5px 0. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Places the post details in a fixed-width information panel. */
-.modal-info { /* Starts the modal information column. */
-    display: flex; /* Enables the header, caption and footer column layout. */
-    flex: 0 1 450px; /* Keeps the details column near the original width. */
-    flex-direction: column; /* Stacks details from top to bottom. */
-    width: min(450px, 42vw); /* Adapts the information panel to desktop width. */
-    min-width: 300px; /* Preserves readable details on medium screens. */
-    height: 100%; /* Matches the media height. */
-    min-height: 0; /* Allows the information column to fit the modal. */
-    overflow: hidden; /* Clips overflow to the information panel. */
-    background: #fff; /* Keeps Instagram-like details on a white surface. */
-    color: #262626; /* Uses a near-black text color. */
-    font-family: Arial, sans-serif; /* Matches familiar social-media interface text. */
-    font-size: 0.875rem; /* Sets the panel's base text size. */
-} /* Ends the modal information column. */
 
-/* Aligns the account identity and more-options symbol. */
-.modal-header { /* Starts the modal header rule. */
-    display: flex; /* Places account details and options in a row. */
-    flex: 0 0 auto; /* Prevents the header from shrinking. */
-    align-items: center; /* Vertically aligns the header contents. */
-    justify-content: space-between; /* Separates account and options. */
-    padding: 14px 16px; /* Adds space around the header contents. */
-    border-bottom: 1px solid #efefef; /* Separates the header from the caption. */
-} /* Ends the modal header rule. */
+.profile-description strong { /* Bestemmer udseendet for .profile-description strong. */
+    font-size: 0.875rem; /* Sætter tekstens størrelse: 0.875rem. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Aligns the account logo and username. */
-.modal-profile { /* Starts the modal account identity rule. */
-    display: flex; /* Places logo and name side by side. */
-    align-items: center; /* Vertically centers the logo and name. */
-    gap: 12px; /* Separates the logo from the username. */
-    min-width: 0; /* Allows the username to shrink if necessary. */
-} /* Ends the modal account identity rule. */
 
-/* Frames the small account logo with a thin circular ring. */
-.modal-profile img, .modal-caption > img { /* Targets both logos in the modal. */
-    flex: 0 0 40px; /* Keeps each logo at a stable size. */
-    width: 40px; /* Sets the logo width. */
-    height: 40px; /* Sets the logo height. */
-    border: 1px solid #d9d9d9; /* Draws the requested thin logo ring. */
-    border-radius: 50%; /* Makes the logo frame circular. */
-    object-fit: cover; /* Fills the circular frame. */
-} /* Ends the modal logo rule. */
+.profile-buttons { /* Bestemmer udseendet for .profile-buttons. */
+    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
+    gap: 10px; /* Sætter afstanden mellem elementerne: 10px. */
+    width: 100%; /* Sætter elementets bredde: 100%. */
+    margin-top: 30px; /* Sætter CSS-egenskaben margin-top: 30px. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Keeps the account name from shrinking into the logo. */
-.modal-profile strong { /* Targets the username in the modal header. */
-    font-weight: 600; /* Adds modest emphasis to the account name. */
-} /* Ends the modal username rule. */
 
-/* Styles the decorative more-options symbol. */
-.modal-more { /* Targets the three-dot symbol. */
-    font-size: 1.375rem; /* Makes the symbol legible at a glance. */
-} /* Ends the more-options symbol rule. */
+.profile-buttons button { /* Bestemmer udseendet for .profile-buttons button. */
+    flex: 1; /* Bestemmer hvordan elementet vokser og krymper i flex-layoutet: 1. */
+    min-width: 0; /* Sætter elementets mindste bredde: 0. */
+    padding: 14px; /* Sætter afstanden inden i elementet: 14px. */
+    border: 0; /* Sætter elementets kant: 0. */
+    border-radius: 12px; /* Afrunder elementets hjørner: 12px. */
+    background: #f0f0f3; /* Sætter elementets baggrund: #f0f0f3. */
+    cursor: pointer; /* Bestemmer musemarkørens udseende: pointer. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Aligns the logo and caption text. */
-.modal-caption { /* Starts the caption article rule. */
-    display: flex; /* Places the logo beside the caption text. */
-    flex: 0 0 auto; /* Prevents caption content from shrinking vertically. */
-    align-items: flex-start; /* Aligns the logo with the caption's first line. */
-    gap: 12px; /* Separates the logo and caption text. */
-    width: 100%; /* Uses the full information-panel width. */
-    padding: 16px; /* Adds space around the caption. */
-} /* Ends the caption article rule. */
 
-/* Lets caption text use all remaining panel width. */
-.modal-caption-text { /* Starts the caption text column. */
-    flex: 1; /* Uses remaining horizontal space. */
-    min-width: 0; /* Allows long text to wrap instead of overflowing. */
-    line-height: 1.5; /* Improves readability of the caption. */
-} /* Ends the caption text column. */
+.instagram-grid { /* Bestemmer udseendet for .instagram-grid. */
+    display: grid; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet i et gitter: grid. */
+    grid-template-columns: repeat(4, minmax(0, 1fr)); /* Bestemmer antallet og størrelsen på gitterets kolonner: repeat(4, minmax(0, 1fr)). */
+    gap: 2px; /* Sætter afstanden mellem elementerne: 2px. */
+    width: 100%; /* Sætter elementets bredde: 100%. */
+    max-width: 1200px; /* Begrænser elementets største bredde: 1200px. */
+    margin: 0 auto 30px; /* Sætter afstanden uden om elementet: 0 auto 30px. */
+    padding: 2px; /* Sætter afstanden inden i elementet: 2px. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Separates the username from caption text. */
-.modal-caption-text strong { /* Targets the caption author name. */
-    margin-right: 4px; /* Adds a small gap after the username. */
-    font-weight: 600; /* Emphasizes the caption author. */
-} /* Ends the caption author rule. */
 
-/* Styles the example post hashtags. */
-.modal-hashtags { /* Targets the caption's hashtags. */
-    margin: 12px 0 8px; /* Separates hashtags from adjacent caption content. */
-    color: #5265bd; /* Uses a link-like blue-violet color. */
-    line-height: 1.5; /* Keeps hashtag lines easy to read. */
-} /* Ends the hashtag rule. */
+.post { /* Bestemmer udseendet for .post. */
+    position: relative; /* Bestemmer hvordan elementet placeres i forhold til elementets normale placering: relative. */
+    display: block; /* Bestemmer hvordan elementets indhold placeres: block. */
+    width: 100%; /* Sætter elementets bredde: 100%. */
+    min-width: 0; /* Sætter elementets mindste bredde: 0. */
+    padding: 0; /* Sætter afstanden inden i elementet: 0. */
+    overflow: hidden; /* Bestemmer hvad der sker med indhold uden for elementet ved at skjule det, der rager ud: hidden. */
+    border: 0; /* Sætter elementets kant: 0. */
+    background: transparent; /* Sætter elementets baggrund: transparent. */
+    aspect-ratio: 3 / 4; /* Bestemmer forholdet mellem bredde og højde: 3 / 4. */
+    cursor: pointer; /* Bestemmer musemarkørens udseende: pointer. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Styles the small date and translation text. */
-.modal-date { /* Targets the date below the caption. */
-    margin-top: 8px; /* Separates the date from the hashtags. */
-    color: #737373; /* Lowers emphasis for supporting text. */
-    font-size: 0.75rem; /* Keeps the date smaller than the caption. */
-} /* Ends the caption date rule. */
 
-/* Fills free space between the caption and post controls. */
-.modal-spacer { /* Starts the flexible spacer rule. */
-    flex: 1 1 auto; /* Pushes the footer to the bottom of the panel. */
-} /* Ends the flexible spacer rule. */
+.post img { /* Bestemmer udseendet for .post img. */
+    display: block; /* Bestemmer hvordan elementets indhold placeres: block. */
+    width: 100%; /* Sætter elementets bredde: 100%. */
+    height: 100%; /* Sætter elementets højde: 100%. */
+    object-fit: cover; /* Bestemmer hvordan billedet tilpasses sin ramme uden at strække billedet: cover. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Separates post interactions from the caption area. */
-.modal-footer { /* Starts the modal footer rule. */
-    flex: 0 0 auto; /* Keeps interaction content at its natural height. */
-    border-top: 1px solid #efefef; /* Adds a divider above the footer. */
-} /* Ends the modal footer rule. */
 
-/* Arranges the decorative interaction symbols in a row. */
-.modal-actions { /* Starts the interaction-symbol row. */
-    display: flex; /* Places symbols side by side. */
-    align-items: center; /* Vertically aligns each symbol. */
-    gap: 18px; /* Separates the symbols. */
-    padding: 12px 16px 8px; /* Adds space around the symbol row. */
-    font-size: 1.5625rem; /* Sets the symbols' visual size. */
-} /* Ends the interaction-symbol row. */
+.post-modal { /* Bestemmer udseendet for .post-modal. */
+    position: fixed; /* Bestemmer hvordan elementet placeres: fixed. */
+    inset: 0; /* Sætter afstandene til elementets kanter: 0. */
+    display: none; /* Bestemmer hvordan elementets indhold placeres og skjuler elementet: none. */
+    align-items: center; /* Justerer elementerne på tværs af layoutets retning: center. */
+    justify-content: center; /* Fordeler elementerne langs layoutets hovedretning: center. */
+    width: 100%; /* Sætter elementets bredde: 100%. */
+    height: 100vh; /* Sætter elementets højde: 100vh. */
+    height: 100dvh; /* Sætter elementets højde: 100dvh. */
+    max-width: none; /* Begrænser elementets største bredde: none. */
+    max-height: none; /* Begrænser elementets største højde: none. */
+    margin: auto; /* Sætter afstanden uden om elementet: auto. */
+    padding: 24px; /* Sætter afstanden inden i elementet: 24px. */
+    overflow: hidden; /* Bestemmer hvad der sker med indhold uden for elementet ved at skjule det, der rager ud: hidden. */
+    border: 0; /* Sætter elementets kant: 0. */
+    background: rgb(0 0 0 / 70%); /* Sætter elementets baggrund: rgb(0 0 0 / 70%). */
+    color: #222; /* Sætter tekstens farve: #222. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Pushes the bookmark symbol to the far edge. */
-.modal-bookmark { /* Targets the final decorative interaction symbol. */
-    margin-left: auto; /* Moves the symbol to the right of the row. */
-} /* Ends the bookmark symbol rule. */
 
-/* Styles the example like text. */
-.modal-likes { /* Targets the likes summary. */
-    margin: 0; /* Removes default paragraph spacing. */
-    padding: 0 16px 8px; /* Aligns the text with the interaction row. */
-    font-size: 0.8125rem; /* Sets a compact summary size. */
-} /* Ends the likes summary rule. */
+.post-modal[open] { /* Bestemmer udseendet for .post-modal[open]. */
+    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Styles the example date in the modal footer. */
-.modal-bottom-date { /* Targets the footer date. */
-    margin: 0; /* Removes default paragraph spacing. */
-    padding: 0 16px 12px; /* Aligns the date with nearby content. */
-    color: #737373; /* Uses a muted date color. */
-    font-size: 0.75rem; /* Keeps the date smaller than the caption. */
-} /* Ends the footer date rule. */
 
-/* Aligns the comment icon, label and text field. */
-.modal-comment { /* Starts the comment field row. */
-    display: flex; /* Places the icon and field in one row. */
-    align-items: center; /* Vertically centers the comment row contents. */
-    gap: 10px; /* Separates the decorative icon from the input. */
-    padding: 14px 16px; /* Makes the comment row comfortable to use. */
-    border-top: 1px solid #efefef; /* Separates the input from the footer details. */
-    color: #737373; /* Uses a muted color for the decorative icon. */
-} /* Ends the comment field row. */
+.post-modal::backdrop { /* Bestemmer udseendet for .post-modal::backdrop. */
+    background: transparent; /* Sætter elementets baggrund: transparent. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Lets the comment input fill the remaining row width. */
-.modal-comment input { /* Targets the comment text field. */
-    flex: 1; /* Uses remaining horizontal space. */
-    min-width: 0; /* Prevents the input from overflowing the panel. */
-    border: 0; /* Removes the browser-default input border. */
-    outline: none; /* Uses the shared keyboard focus outline instead. */
-    font-size: 0.8125rem; /* Sets the comment input size. */
-} /* Ends the comment input rule. */
 
-/* Styles the controls for switching between posts. */
-.modal-arrow { /* Starts the outer post-navigation button rule. */
-    position: absolute; /* Anchors the control to the dialog backdrop. */
-    top: 50%; /* Vertically centers the post-navigation control. */
-    z-index: 2; /* Places the control above the modal content. */
-    width: 42px; /* Sets a comfortable pointer target width. */
-    height: 42px; /* Sets a comfortable pointer target height. */
-    transform: translateY(-50%); /* Centers the button around the midpoint. */
-    border: 0; /* Removes the browser-default button border. */
-    border-radius: 50%; /* Gives the control a circular background. */
-    background: #fff; /* Makes the control visible on the dark overlay. */
-    color: #111; /* Contrasts the arrow with its white circle. */
-    font-size: 1.5rem; /* Sets the arrow size. */
-    cursor: pointer; /* Indicates that the control can be activated. */
-} /* Ends the post-navigation button rule. */
+.modal-content { /* Bestemmer udseendet for .modal-content. */
+    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
+    width: max-content; /* Sætter elementets bredde: max-content. */
+    max-width: 95vw; /* Begrænser elementets største bredde: 95vw. */
+    height: min(85vh, 960px); /* Sætter elementets højde: min(85vh, 960px). */
+    overflow: hidden; /* Bestemmer hvad der sker med indhold uden for elementet ved at skjule det, der rager ud: hidden. */
+    background: #fff; /* Sætter elementets baggrund: #fff. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Lightens post-navigation controls on hover. */
-.modal-arrow:hover { /* Targets post-navigation controls under a pointer. */
-    background: #eee; /* Adds a subtle hover state. */
-} /* Ends the post-navigation hover rule. */
 
-/* Positions the previous-post control on the left. */
-.modal-prev { /* Targets the previous-post button. */
-    left: 20px; /* Insets the button from the dialog edge. */
-} /* Ends the previous-post position rule. */
+.modal-media { /* Bestemmer udseendet for .modal-media. */
+    position: relative; /* Bestemmer hvordan elementet placeres i forhold til elementets normale placering: relative. */
+    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
+    flex: 0 1 auto; /* Bestemmer hvordan elementet vokser og krymper i flex-layoutet: 0 1 auto. */
+    align-items: center; /* Justerer elementerne på tværs af layoutets retning: center. */
+    justify-content: center; /* Fordeler elementerne langs layoutets hovedretning: center. */
+    min-width: 0; /* Sætter elementets mindste bredde: 0. */
+    height: 100%; /* Sætter elementets højde: 100%. */
+    overflow: hidden; /* Bestemmer hvad der sker med indhold uden for elementet ved at skjule det, der rager ud: hidden. */
+    background: #111; /* Sætter elementets baggrund: #111. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Positions the next-post control on the right. */
-.modal-next { /* Targets the next-post button. */
-    right: 20px; /* Inset the button from the dialog edge. */
-} /* Ends the next-post position rule. */
 
-/* Places the close control at the dialog's top-right corner. */
-.close-modal { /* Starts the dialog close button rule. */
-    position: absolute; /* Anchors the control to the dialog. */
-    top: 12px; /* Insets the button from the top edge. */
-    right: 16px; /* Insets the button from the right edge. */
-    z-index: 3; /* Keeps the button above all other dialog controls. */
-    width: 40px; /* Provides a comfortable touch target width. */
-    height: 40px; /* Provides a comfortable touch target height. */
-    border: 0; /* Removes the browser-default button border. */
-    background: transparent; /* Keeps the close control's background clear. */
-    color: #fff; /* Contrasts the close symbol with the dim backdrop. */
-    font-size: 2rem; /* Makes the close symbol easy to see. */
-    cursor: pointer; /* Indicates that the close control is interactive. */
-} /* Ends the dialog close button rule. */
+.modal-media img { /* Bestemmer udseendet for .modal-media img. */
+    width: auto; /* Sætter elementets bredde: auto. */
+    height: 100%; /* Sætter elementets højde: 100%. */
+    aspect-ratio: 3 / 4; /* Bestemmer forholdet mellem bredde og højde: 3 / 4. */
+    object-fit: contain; /* Bestemmer hvordan billedet tilpasses sin ramme: contain. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Places the carousel control over the right edge of image posts. */
-.gallery-arrow { /* Starts the image-carousel button rule. */
-    position: absolute; /* Anchors the button over the selected media. */
-    top: 50%; /* Centers the button vertically over the image. */
-    right: 4px; /* Places the button near the right image edge. */
-    z-index: 1; /* Keeps the button above the selected image. */
-    display: none; /* Hides the control when a post has one image. */
-    align-items: center; /* Centers the arrow vertically in its circle. */
-    justify-content: center; /* Centers the arrow horizontally in its circle. */
-    width: 24px; /* Sets a compact circular button width. */
-    height: 24px; /* Sets a compact circular button height. */
-    padding: 0; /* Removes browser-default button padding. */
-    transform: translateY(-50%); /* Centers the control on the image midpoint. */
-    border: 0; /* Removes the browser-default button border. */
-    border-radius: 50%; /* Draws the circular button background. */
-    background: rgb(255 255 255 / 80%); /* Adds a light translucent background. */
-    color: #555; /* Gives the arrow sufficient contrast. */
-    font-family: Arial, sans-serif; /* Keeps the arrow glyph predictable. */
-    font-size: 23px; /* Keeps the arrow large enough to see. */
-    line-height: 1; /* Removes excess line-height from the arrow. */
-    text-indent: -1px; /* Optically centers the right-chevron glyph. */
-    cursor: pointer; /* Indicates that the image can be changed. */
-} /* Ends the image-carousel button rule. */
 
-/* Brightens the carousel control when hovered. */
-.gallery-arrow:hover { /* Targets the image-carousel control under a pointer. */
-    background: rgb(255 255 255 / 95%); /* Makes the circle more opaque on hover. */
-} /* Ends the carousel hover rule. */
+.modal-media video { /* Bestemmer udseendet for .modal-media video. */
+    width: auto; /* Sætter elementets bredde: auto. */
+    height: 100%; /* Sætter elementets højde: 100%. */
+    aspect-ratio: 9 / 16; /* Bestemmer forholdet mellem bredde og højde: 9 / 16. */
+    object-fit: contain; /* Bestemmer hvordan billedet tilpasses sin ramme: contain. */
+} /* Afslutter den aktuelle CSS-regel. */
 
-/* Reduces grid columns and profile spacing on tablets. */
-@media (max-width: 700px) { /* Applies the tablet and phone Instagram layout. */
-    .instagram-profile { /* Targets the profile header on narrow screens. */
-        margin-bottom: 36px; /* Keeps clear separation before the post grid. */
-    } /* Ends the narrow profile spacing rule. */
-    .instagram-grid { /* Targets the post grid on narrow screens. */
-        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Shows two posts per row. */
-    } /* Ends the narrow post-grid rule. */
-    .modal-content { /* Targets the selected post and its details. */
-        flex-direction: column; /* Stacks media above post information. */
-        width: 100%; /* Uses the dialog's available width. */
-        max-width: 500px; /* Keeps mobile post content from becoming too wide. */
-        height: min(94dvh, 900px); /* Fits the content within the dynamic viewport. */
-        max-height: 94dvh; /* Prevents content from exceeding the screen. */
-        overflow-y: auto; /* Allows post details to scroll when they are taller than the screen. */
-        overflow-x: hidden; /* Prevents horizontal scrolling in the mobile modal. */
-        scrollbar-width: none; /* Hides the scrollbar without disabling scrolling. */
-    } /* Ends the narrow modal-content rule. */
-    .modal-content::-webkit-scrollbar { /* Targets the mobile modal scrollbar in WebKit browsers. */
-        display: none; /* Hides the scrollbar while preserving touch scrolling. */
-    } /* Ends the narrow modal scrollbar rule. */
-    .modal-media { /* Targets the selected media on narrow screens. */
-        flex: 0 0 auto; /* Preserves the media's aspect ratio. */
-        width: 100%; /* Fills the modal width. */
-        height: auto; /* Lets the selected media determine its height. */
-        aspect-ratio: 3 / 4; /* Reserves a portrait frame for image posts. */
-    } /* Ends the narrow modal-media rule. */
-    .modal-media.video-media { /* Targets the media region when a video post is open. */
-        aspect-ratio: 9 / 16; /* Reserves a matching vertical video frame. */
-    } /* Ends the narrow video-media rule. */
-    .modal-media img { /* Targets the selected image on narrow screens. */
-        width: 100%; /* Fills the portrait frame width. */
-        height: auto; /* Preserves the image ratio. */
-        aspect-ratio: 3 / 4; /* Keeps image posts in the portrait ratio. */
-    } /* Ends the narrow modal-image rule. */
-    .modal-media video { /* Targets the selected video on narrow screens. */
-        width: 100%; /* Fills the available modal width. */
-        height: auto; /* Preserves the video's intrinsic height. */
-        aspect-ratio: 9 / 16; /* Keeps vertical videos in their original ratio. */
-    } /* Ends the narrow modal-video rule. */
-    .modal-info { /* Targets the post details below media. */
-        flex: 1 0 auto; /* Allows the details to fill leftover modal height. */
-        width: 100%; /* Fills the modal width. */
-        min-width: 0; /* Removes the desktop minimum width. */
-        min-height: 320px; /* Preserves room for the caption and footer. */
-        height: auto; /* Allows the details to grow with their content. */
-    } /* Ends the narrow modal-info rule. */
-    .modal-arrow { /* Targets the previous- and next-post controls on mobile. */
-        display: none; /* Hides the large post-navigation arrows on mobile. */
-    } /* Ends the narrow modal-arrow rule. */
-    .modal-prev { /* Targets the previous-post control on small screens. */
-        left: 6px; /* Moves the control away from the phone's edge. */
-    } /* Ends the narrow previous-post rule. */
-    .modal-next { /* Targets the next-post control on small screens. */
-        right: 6px; /* Moves the control away from the phone's edge. */
-    } /* Ends the narrow next-post rule. */
-} /* Ends the tablet and phone media query. */
 
-/* Tightens the profile layout on very narrow phones. */
-@media (max-width: 420px) { /* Applies the smallest phone layout. */
-    .modal-content { /* Shrinks the post popup on phone-sized screens. */
-        width: calc(100% - 32px); /* Leaves extra space at the sides of the popup. */
-        max-width: 300px; /* Keeps the popup compact on phones. */
-        height: min(75dvh, 620px); /* Reduces the popup height on phones. */
-        max-height: 75dvh; /* Keeps the popup within the phone viewport. */
-    } /* Ends the narrow-phone modal rule. */
-    .profile-top { /* Targets the profile picture and content columns. */
-        grid-template-columns: 82px minmax(0, 1fr); /* Shrinks the logo column to protect text width. */
-        gap: 12px; /* Reduces the gap between profile columns. */
-    } /* Ends the narrow profile grid rule. */
-    .profile-stats { /* Targets the profile totals. */
-        gap: 6px 12px; /* Fits totals into smaller available width. */
-        font-size: 0.8rem; /* Reduces statistics text size slightly. */
-    } /* Ends the narrow profile-statistics rule. */
-    .profile-picture { /* Targets the profile logo frame. */
-        padding: 2px; /* Reduces the logo frame inset. */
-    } /* Ends the narrow profile-picture rule. */
-    .profile-buttons button { /* Targets profile actions on very small screens. */
-        padding: 12px 8px; /* Preserves usable buttons without crowding the row. */
-    } /* Ends the narrow profile-button rule. */
-} /* Ends the narrow-phone media query. */
+.modal-info { /* Bestemmer udseendet for .modal-info. */
+    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
+    flex: 0 1 450px; /* Bestemmer hvordan elementet vokser og krymper i flex-layoutet: 0 1 450px. */
+    flex-direction: column; /* Bestemmer retningen på elementerne i flex-layoutet: column. */
+    width: min(450px, 42vw); /* Sætter elementets bredde: min(450px, 42vw). */
+    min-width: 300px; /* Sætter elementets mindste bredde: 300px. */
+    height: 100%; /* Sætter elementets højde: 100%. */
+    min-height: 0; /* Sætter elementets mindste højde: 0. */
+    overflow: hidden; /* Bestemmer hvad der sker med indhold uden for elementet ved at skjule det, der rager ud: hidden. */
+    background: #fff; /* Sætter elementets baggrund: #fff. */
+    color: #262626; /* Sætter tekstens farve: #262626. */
+    font-family: Arial, sans-serif; /* Vælger skrifttypen: Arial, sans-serif. */
+    font-size: 0.875rem; /* Sætter tekstens størrelse: 0.875rem. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-header { /* Bestemmer udseendet for .modal-header. */
+    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
+    flex: 0 0 auto; /* Bestemmer hvordan elementet vokser og krymper i flex-layoutet: 0 0 auto. */
+    align-items: center; /* Justerer elementerne på tværs af layoutets retning: center. */
+    justify-content: space-between; /* Fordeler elementerne langs layoutets hovedretning: space-between. */
+    padding: 14px 16px; /* Sætter afstanden inden i elementet: 14px 16px. */
+    border-bottom: 1px solid #efefef; /* Sætter elementets nederste kant: 1px solid #efefef. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-profile { /* Bestemmer udseendet for .modal-profile. */
+    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
+    align-items: center; /* Justerer elementerne på tværs af layoutets retning: center. */
+    gap: 12px; /* Sætter afstanden mellem elementerne: 12px. */
+    min-width: 0; /* Sætter elementets mindste bredde: 0. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-profile img, .modal-caption > img { /* Bestemmer udseendet for .modal-profile img, .modal-caption > img. */
+    flex: 0 0 40px; /* Bestemmer hvordan elementet vokser og krymper i flex-layoutet: 0 0 40px. */
+    width: 40px; /* Sætter elementets bredde: 40px. */
+    height: 40px; /* Sætter elementets højde: 40px. */
+    border: 1px solid #d9d9d9; /* Sætter elementets kant: 1px solid #d9d9d9. */
+    border-radius: 50%; /* Afrunder elementets hjørner: 50%. */
+    object-fit: cover; /* Bestemmer hvordan billedet tilpasses sin ramme uden at strække billedet: cover. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-profile strong { /* Bestemmer udseendet for .modal-profile strong. */
+    font-weight: 600; /* Sætter tekstens tykkelse: 600. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-more { /* Bestemmer udseendet for .modal-more. */
+    font-size: 1.375rem; /* Sætter tekstens størrelse: 1.375rem. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-caption { /* Bestemmer udseendet for .modal-caption. */
+    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
+    flex: 0 0 auto; /* Bestemmer hvordan elementet vokser og krymper i flex-layoutet: 0 0 auto. */
+    align-items: flex-start; /* Justerer elementerne på tværs af layoutets retning: flex-start. */
+    gap: 12px; /* Sætter afstanden mellem elementerne: 12px. */
+    width: 100%; /* Sætter elementets bredde: 100%. */
+    padding: 16px; /* Sætter afstanden inden i elementet: 16px. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-caption-text { /* Bestemmer udseendet for .modal-caption-text. */
+    flex: 1; /* Bestemmer hvordan elementet vokser og krymper i flex-layoutet: 1. */
+    min-width: 0; /* Sætter elementets mindste bredde: 0. */
+    line-height: 1.5; /* Sætter afstanden mellem tekstlinjer: 1.5. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-caption-text strong { /* Bestemmer udseendet for .modal-caption-text strong. */
+    margin-right: 4px; /* Sætter CSS-egenskaben margin-right: 4px. */
+    font-weight: 600; /* Sætter tekstens tykkelse: 600. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-hashtags { /* Bestemmer udseendet for .modal-hashtags. */
+    margin: 12px 0 8px; /* Sætter afstanden uden om elementet: 12px 0 8px. */
+    color: #5265bd; /* Sætter tekstens farve: #5265bd. */
+    line-height: 1.5; /* Sætter afstanden mellem tekstlinjer: 1.5. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-date { /* Bestemmer udseendet for .modal-date. */
+    margin-top: 8px; /* Sætter CSS-egenskaben margin-top: 8px. */
+    color: #737373; /* Sætter tekstens farve: #737373. */
+    font-size: 0.75rem; /* Sætter tekstens størrelse: 0.75rem. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-spacer { /* Bestemmer udseendet for .modal-spacer. */
+    flex: 1 1 auto; /* Bestemmer hvordan elementet vokser og krymper i flex-layoutet: 1 1 auto. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-footer { /* Bestemmer udseendet for .modal-footer. */
+    flex: 0 0 auto; /* Bestemmer hvordan elementet vokser og krymper i flex-layoutet: 0 0 auto. */
+    border-top: 1px solid #efefef; /* Sætter elementets øverste kant: 1px solid #efefef. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-actions { /* Bestemmer udseendet for .modal-actions. */
+    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
+    align-items: center; /* Justerer elementerne på tværs af layoutets retning: center. */
+    gap: 18px; /* Sætter afstanden mellem elementerne: 18px. */
+    padding: 12px 16px 8px; /* Sætter afstanden inden i elementet: 12px 16px 8px. */
+    font-size: 1.5625rem; /* Sætter tekstens størrelse: 1.5625rem. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-bookmark { /* Bestemmer udseendet for .modal-bookmark. */
+    margin-left: auto; /* Sætter CSS-egenskaben margin-left: auto. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-likes { /* Bestemmer udseendet for .modal-likes. */
+    margin: 0; /* Sætter afstanden uden om elementet: 0. */
+    padding: 0 16px 8px; /* Sætter afstanden inden i elementet: 0 16px 8px. */
+    font-size: 0.8125rem; /* Sætter tekstens størrelse: 0.8125rem. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-bottom-date { /* Bestemmer udseendet for .modal-bottom-date. */
+    margin: 0; /* Sætter afstanden uden om elementet: 0. */
+    padding: 0 16px 12px; /* Sætter afstanden inden i elementet: 0 16px 12px. */
+    color: #737373; /* Sætter tekstens farve: #737373. */
+    font-size: 0.75rem; /* Sætter tekstens størrelse: 0.75rem. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-comment { /* Bestemmer udseendet for .modal-comment. */
+    display: flex; /* Bestemmer hvordan elementets indhold placeres og placerer indholdet fleksibelt: flex. */
+    align-items: center; /* Justerer elementerne på tværs af layoutets retning: center. */
+    gap: 10px; /* Sætter afstanden mellem elementerne: 10px. */
+    padding: 14px 16px; /* Sætter afstanden inden i elementet: 14px 16px. */
+    border-top: 1px solid #efefef; /* Sætter elementets øverste kant: 1px solid #efefef. */
+    color: #737373; /* Sætter tekstens farve: #737373. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-comment input { /* Bestemmer udseendet for .modal-comment input. */
+    flex: 1; /* Bestemmer hvordan elementet vokser og krymper i flex-layoutet: 1. */
+    min-width: 0; /* Sætter elementets mindste bredde: 0. */
+    border: 0; /* Sætter elementets kant: 0. */
+    outline: none; /* Tegner en markering rundt om elementet: none. */
+    font-size: 0.8125rem; /* Sætter tekstens størrelse: 0.8125rem. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-arrow { /* Bestemmer udseendet for .modal-arrow. */
+    position: absolute; /* Bestemmer hvordan elementet placeres i forhold til nærmeste placerede forælder: absolute. */
+    top: 50%; /* Sætter afstanden fra toppen: 50%. */
+    z-index: 2; /* Bestemmer elementets lag foran eller bag andre elementer: 2. */
+    width: 42px; /* Sætter elementets bredde: 42px. */
+    height: 42px; /* Sætter elementets højde: 42px. */
+    transform: translateY(-50%); /* Flytter eller ændrer elementets form: translateY(-50%). */
+    border: 0; /* Sætter elementets kant: 0. */
+    border-radius: 50%; /* Afrunder elementets hjørner: 50%. */
+    background: #fff; /* Sætter elementets baggrund: #fff. */
+    color: #111; /* Sætter tekstens farve: #111. */
+    font-size: 1.5rem; /* Sætter tekstens størrelse: 1.5rem. */
+    cursor: pointer; /* Bestemmer musemarkørens udseende: pointer. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-arrow:hover { /* Bestemmer udseendet for .modal-arrow:hover. */
+    background: #eee; /* Sætter elementets baggrund: #eee. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-prev { /* Bestemmer udseendet for .modal-prev. */
+    left: 20px; /* Sætter afstanden fra venstre side: 20px. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.modal-next { /* Bestemmer udseendet for .modal-next. */
+    right: 20px; /* Sætter afstanden fra højre side: 20px. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.close-modal { /* Bestemmer udseendet for .close-modal. */
+    position: absolute; /* Bestemmer hvordan elementet placeres i forhold til nærmeste placerede forælder: absolute. */
+    top: 12px; /* Sætter afstanden fra toppen: 12px. */
+    right: 16px; /* Sætter afstanden fra højre side: 16px. */
+    z-index: 3; /* Bestemmer elementets lag foran eller bag andre elementer: 3. */
+    width: 40px; /* Sætter elementets bredde: 40px. */
+    height: 40px; /* Sætter elementets højde: 40px. */
+    border: 0; /* Sætter elementets kant: 0. */
+    background: transparent; /* Sætter elementets baggrund: transparent. */
+    color: #fff; /* Sætter tekstens farve: #fff. */
+    font-size: 2rem; /* Sætter tekstens størrelse: 2rem. */
+    cursor: pointer; /* Bestemmer musemarkørens udseende: pointer. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.gallery-arrow { /* Bestemmer udseendet for .gallery-arrow. */
+    position: absolute; /* Bestemmer hvordan elementet placeres i forhold til nærmeste placerede forælder: absolute. */
+    top: 50%; /* Sætter afstanden fra toppen: 50%. */
+    right: 4px; /* Sætter afstanden fra højre side: 4px. */
+    z-index: 1; /* Bestemmer elementets lag foran eller bag andre elementer: 1. */
+    display: none; /* Bestemmer hvordan elementets indhold placeres og skjuler elementet: none. */
+    align-items: center; /* Justerer elementerne på tværs af layoutets retning: center. */
+    justify-content: center; /* Fordeler elementerne langs layoutets hovedretning: center. */
+    width: 24px; /* Sætter elementets bredde: 24px. */
+    height: 24px; /* Sætter elementets højde: 24px. */
+    padding: 0; /* Sætter afstanden inden i elementet: 0. */
+    transform: translateY(-50%); /* Flytter eller ændrer elementets form: translateY(-50%). */
+    border: 0; /* Sætter elementets kant: 0. */
+    border-radius: 50%; /* Afrunder elementets hjørner: 50%. */
+    background: rgb(255 255 255 / 80%); /* Sætter elementets baggrund: rgb(255 255 255 / 80%). */
+    color: #555; /* Sætter tekstens farve: #555. */
+    font-family: Arial, sans-serif; /* Vælger skrifttypen: Arial, sans-serif. */
+    font-size: 23px; /* Sætter tekstens størrelse: 23px. */
+    line-height: 1; /* Sætter afstanden mellem tekstlinjer: 1. */
+    text-indent: -1px; /* Sætter CSS-egenskaben text-indent: -1px. */
+    cursor: pointer; /* Bestemmer musemarkørens udseende: pointer. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+.gallery-arrow:hover { /* Bestemmer udseendet for .gallery-arrow:hover. */
+    background: rgb(255 255 255 / 95%); /* Sætter elementets baggrund: rgb(255 255 255 / 95%). */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+@media (max-width: 700px) { /* Bruger disse regler, når (max-width: 700px). */
+    .instagram-profile { /* Bestemmer udseendet for .instagram-profile. */
+        margin-bottom: 36px; /* Sætter CSS-egenskaben margin-bottom: 36px. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .instagram-grid { /* Bestemmer udseendet for .instagram-grid. */
+        grid-template-columns: repeat(2, minmax(0, 1fr)); /* Bestemmer antallet og størrelsen på gitterets kolonner: repeat(2, minmax(0, 1fr)). */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .modal-content { /* Bestemmer udseendet for .modal-content. */
+        flex-direction: column; /* Bestemmer retningen på elementerne i flex-layoutet: column. */
+        width: 100%; /* Sætter elementets bredde: 100%. */
+        max-width: 500px; /* Begrænser elementets største bredde: 500px. */
+        height: min(94dvh, 900px); /* Sætter elementets højde: min(94dvh, 900px). */
+        max-height: 94dvh; /* Begrænser elementets største højde: 94dvh. */
+        overflow-y: auto; /* Sætter CSS-egenskaben overflow-y: auto. */
+        overflow-x: hidden; /* Sætter CSS-egenskaben overflow-x: hidden. */
+        scrollbar-width: none; /* Sætter CSS-egenskaben scrollbar-width: none. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .modal-content::-webkit-scrollbar { /* Bestemmer udseendet for .modal-content::-webkit-scrollbar. */
+        display: none; /* Bestemmer hvordan elementets indhold placeres og skjuler elementet: none. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .modal-media { /* Bestemmer udseendet for .modal-media. */
+        flex: 0 0 auto; /* Bestemmer hvordan elementet vokser og krymper i flex-layoutet: 0 0 auto. */
+        width: 100%; /* Sætter elementets bredde: 100%. */
+        height: auto; /* Sætter elementets højde: auto. */
+        aspect-ratio: 3 / 4; /* Bestemmer forholdet mellem bredde og højde: 3 / 4. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .modal-media.video-media { /* Bestemmer udseendet for .modal-media.video-media. */
+        aspect-ratio: 9 / 16; /* Bestemmer forholdet mellem bredde og højde: 9 / 16. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .modal-media img { /* Bestemmer udseendet for .modal-media img. */
+        width: 100%; /* Sætter elementets bredde: 100%. */
+        height: auto; /* Sætter elementets højde: auto. */
+        aspect-ratio: 3 / 4; /* Bestemmer forholdet mellem bredde og højde: 3 / 4. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .modal-media video { /* Bestemmer udseendet for .modal-media video. */
+        width: 100%; /* Sætter elementets bredde: 100%. */
+        height: auto; /* Sætter elementets højde: auto. */
+        aspect-ratio: 9 / 16; /* Bestemmer forholdet mellem bredde og højde: 9 / 16. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .modal-info { /* Bestemmer udseendet for .modal-info. */
+        flex: 1 0 auto; /* Bestemmer hvordan elementet vokser og krymper i flex-layoutet: 1 0 auto. */
+        width: 100%; /* Sætter elementets bredde: 100%. */
+        min-width: 0; /* Sætter elementets mindste bredde: 0. */
+        min-height: 320px; /* Sætter elementets mindste højde: 320px. */
+        height: auto; /* Sætter elementets højde: auto. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .modal-arrow { /* Bestemmer udseendet for .modal-arrow. */
+        display: none; /* Bestemmer hvordan elementets indhold placeres og skjuler elementet: none. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .modal-prev { /* Bestemmer udseendet for .modal-prev. */
+        left: 6px; /* Sætter afstanden fra venstre side: 6px. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .modal-next { /* Bestemmer udseendet for .modal-next. */
+        right: 6px; /* Sætter afstanden fra højre side: 6px. */
+    } /* Afslutter den aktuelle CSS-regel. */
+} /* Afslutter den aktuelle CSS-regel. */
+
+
+@media (max-width: 420px) { /* Bruger disse regler, når (max-width: 420px). */
+    .modal-content { /* Bestemmer udseendet for .modal-content. */
+        width: calc(100% - 32px); /* Sætter elementets bredde: calc(100% - 32px). */
+        max-width: 300px; /* Begrænser elementets største bredde: 300px. */
+        height: min(75dvh, 620px); /* Sætter elementets højde: min(75dvh, 620px). */
+        max-height: 75dvh; /* Begrænser elementets største højde: 75dvh. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .profile-top { /* Bestemmer udseendet for .profile-top. */
+        grid-template-columns: 82px minmax(0, 1fr); /* Bestemmer antallet og størrelsen på gitterets kolonner: 82px minmax(0, 1fr). */
+        gap: 12px; /* Sætter afstanden mellem elementerne: 12px. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .profile-stats { /* Bestemmer udseendet for .profile-stats. */
+        gap: 6px 12px; /* Sætter afstanden mellem elementerne: 6px 12px. */
+        font-size: 0.8rem; /* Sætter tekstens størrelse: 0.8rem. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .profile-picture { /* Bestemmer udseendet for .profile-picture. */
+        padding: 2px; /* Sætter afstanden inden i elementet: 2px. */
+    } /* Afslutter den aktuelle CSS-regel. */
+    .profile-buttons button { /* Bestemmer udseendet for .profile-buttons button. */
+        padding: 12px 8px; /* Sætter afstanden inden i elementet: 12px 8px. */
+    } /* Afslutter den aktuelle CSS-regel. */
+} /* Afslutter den aktuelle CSS-regel. */
